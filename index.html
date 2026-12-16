@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffebcd">
-<title>貓咪小日子 · 笑眼小屋 0.4</title>
+<title>貓咪小日子 · 笑眼小屋 0.5</title>
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{color-scheme:light;--ink:#553522;--paper:#fff7e6;--edge:#784c32;--peach:#ffd3ad}
 body,html{margin:0;width:100%;height:100%;overflow:hidden}
@@ -615,6 +615,35 @@ function icon(name) {
 })();
 
 ;
+// Ground coordinates are local to a cat facing left. One full stride is the
+// distance between successive landings of *one* paw, not between any two steps.
+function pawCycle(legs,distance,front,far){
+  const stride=legs==='short'?48:legs==='long'?56:52;
+  const stance=.635, delay=.75, track=far?-1.65:1.65;
+  const anchor=-17+track+(front?0:delay*stride);
+  const turns=distance/stride+(far?0:.5)+(front?0:1-delay);
+  const phase=turns-Math.floor(turns);
+  const progress=Math.max(0,(phase-stance)/(1-stance));
+  // Clear the leading toes early and keep the trailing hock folded until
+  // there is space for its paw, especially on the short-legged cats.
+  const swing=progress+(front?.25:-.2)*progress*(1-progress);
+  const advance=swing*swing*(3-2*swing);
+  // During stance the contact point stays fixed on the floor. Three beats
+  // later the hind paw lands at the front paw's previous world coordinate.
+  const x=anchor+stride*(phase-stance*.5-advance);
+  const flex=Math.sin(Math.PI*swing);
+  const lift=(legs==='short'?5:legs==='long'?8.5:6.7)*flex*flex*(1.26-.54*swing);
+  return {x,lift,flex,swing,phase,stride,anchor,ground:phase<=stance};
+}
+function groundPaw(p,direction,far){
+  const side=Math.sqrt(Math.max(0,1-direction*direction));
+  const track=far?-1:1;
+  return {
+    x:p.x*side+track*9.5*Math.abs(direction),
+    y:-p.x*direction/2.65-(far?2.55*side:0)
+  };
+}
+
 // Original miniature cat rig. Origin = floor below the torso. Mirror the context to face right.
 var drawCat = (() => {
   const coats = {
@@ -637,28 +666,8 @@ var drawCat = (() => {
     if (!shape) { shape=new Path2D(s); paths.set(s,shape); }
     return shape;
   }
-  // Track phase from travel, independent of the refresh rate. A longer stride at
-  // a trot must not move an already travelling cat to a new place in its cycle.
-  const gaits=new WeakMap();
   const clamp01=x=>Math.max(0,Math.min(1,x));
   const smooth=x=>x*x*(3-2*x);
-  function walking(cat,a,t,pace,seed) {
-    const distance=a.distance??t*54;
-    const speed=Math.max(0,a.speed??54);
-    const trot=smooth(clamp01((speed-64)/96));
-    const stride=pace*(1+.40*trot);
-    let g=gaits.get(cat);
-    if(!g || t<g.t || distance<g.d || t-g.t>.5) {
-      g={cycle:seed/(PI*2)+distance/stride,stride,trot,d:distance,t};
-      gaits.set(cat,g);
-    }
-    const alpha=1-Math.exp(-12*(t-g.t));
-    g.stride+=(stride-g.stride)*alpha;
-    g.trot+=(trot-g.trot)*alpha;
-    g.cycle+=(distance-g.d)/g.stride;
-    g.d=distance;g.t=t;
-    return g;
-  }
   return function drawCat(ctx,cat,pose='idle',t=0,animation={}) {
     const coat=cat.coat, [fur,mark,shade]=coats[coat] || coats.ginger;
     const tux=coat==='tux', point=coat==='point', patch=coat==='calico', ginger=coat==='ginger';
@@ -675,20 +684,21 @@ var drawCat = (() => {
     const scratch=pose==='scratch', warn=pose==='warn'||scratch;
     const seed=String(cat.id||cat.name||coat||'g');
     const phase=(seed.charCodeAt(seed.length-1)%97)*.12;
-    const pace=height===7?29:height===18?40:34;
-    const gait=walk?walking(cat,animation,t,pace,phase):null;
+    const distance=animation.travel??animation.distance??t*44;
+    const gait=walk?pawCycle(cat.legs,distance,true,true):null;
     const jump=walk?clamp01((animation.hop||0)/34):0;
     const amount=walk?clamp01(animation.ease??1)*(1-jump):0;
-    const step=walk?2*PI*gait.cycle:0;
+    const step=walk?2*PI*gait.phase:0;
     const tilt=Math.max(-.16,Math.min(.16,animation.tilt||0));
     const age=animation.age??t;
     const focusY=2*clamp01(.5+.5*(animation.focusY??.5))-1;
     const follow=track?smooth(clamp01(age/.16)):0;
     const ease01=x=>smooth(clamp01(x));
     const tuck=hug?ease01(age/.46):0;
-    const sleepyDip=sleepy ? .57-.21*cos(age*.74+phase)-.13*cos(age*1.22+phase) : 0;
+    const sleepyDip=sleepy ? .59-.19*cos(age*.41+phase)-.09*cos(age*.61+phase) : 0;
     const behind=glance?ease01(age/.36)*(1-ease01((age-1.08)/.32)):0;
-    const breath=sin(t*(nap?2.1:3.2)+phase), sway=sin(4.5*t+phase);
+    const quiet=curled||pose==='idle';
+    const breath=sin(t*(quiet?1.68:3.2)+phase), sway=quiet?.19*sin(1.6*t+phase):sin(4.5*t+phase);
     const dip=slowBlink?pow(.5-.5*cos(4.4*age),.72):0;
     const strike=scratch?pow((sin(14*t)+1)*.5,1.5):0;
     const tap=play?pow(max(0,sin(8*t+phase)),1.6):0;
@@ -716,7 +726,8 @@ var drawCat = (() => {
     // A single flexible curve with concentric strokes avoids seams in the tail.
     function tail(x,y,angle,style='up') {
       local(x,y,angle);
-      const wave=2.5*sin(2.18*t+phase)+1.7*sin(4.1*t+phase)+2.5*amount*sin(step-.85);
+      const wave=quiet?.67*sin(1.25*t+phase):walk?1.15*sin(step-.85)+.7*sin(2*t+phase):
+         2.5*sin(2.18*t+phase)+1.7*sin(4.1*t+phase);
       const points=style==='side'?[13,1,19+.32*wave,-11,15+.75*wave,-17]:
         style==='hook'?[-12,-15,-8+.4*wave,-28,6+wave,-26+.45*wave]:
         [15,-13,11+.42*wave,-25,7+wave,-29-.35*wave];
@@ -766,14 +777,14 @@ var drawCat = (() => {
       }
     }
     function expression() {
-      const happy=flip||nuzzle||knead||tuck>.44||dip>.16||pose==='loaf'||pose==='stretch'||eat;
+      const happy=flip||nuzzle||knead||tuck>.44||dip>.16||pose==='stretch'||eat;
       const faceInk=coat==='black'?'#fff1dc':point?'#3f2618':ink;
       const round=cat.eyes==='blue'||cat.eyes==='green'||tux||point;
       for (const sign of [-1,1]) {
         local(11.25*sign,0);
         if(sign<0)ctx.scale(-1,1);
         if(nuzzle||knead||slowBlink||tuck>.37)stamp(4.6,4.6,3.45,1.84,point||coat==='black'?'#ffafa997':'#ff978594',-.1);
-        if(nap) paint('M-3.1 0 Q0 3.4 3.1 0',null,faceInk,1.7);
+        if(nap||pose==='loaf') paint('M-3.3 0 Q0 2.1 3.3 0',null,faceInk,1.58);
         else if(sleepy) {
           const open=.19+.58*ease01(1.03-sleepyDip*1.23);
           local(0,1.15+.38*sleepyDip,.055);
@@ -799,7 +810,10 @@ var drawCat = (() => {
         ctx.restore();
       }
       local(0,3);
-      if(nap) paint('M-1.8 0 Q0 2 1.8 0',null,faceInk,1.3);
+      if(curled){
+        stamp(0,-.64,1.1,.72,faceInk);
+        paint('M-1.9 1.84 L1.9 1.84',null,faceInk,1.24);
+      }
       else if(warn){
         if(scratch)paint('M-3 2 Q0 -4 3 2 Q0 4 -3 2Z',coral,faceInk,1.5);
         else paint('M-2.7 1 Q0 -1.2 2.7 1',null,faceInk,1.55);
@@ -816,15 +830,21 @@ var drawCat = (() => {
       if (ginger) stamp(18.2,4,2.1,1.52,milk);
     }
     // Partial outline on the walking head makes the cheek flow into the body.
-    function face(x,y,angle=0,size=1,full=false) {
+    function face(x,y,angle=0,size=1,full=false,away=false) {
       local(x,y,angle,size);
-      const twitch=sleepy?-.53:sin(11*t+phase)*pow(max(0,cos(1.68*t+phase)),12);
+      const twitch=curled?-.39:sin(11*t+phase)*pow(max(0,cos((quiet?.57:1.68)*t+phase)),12)*(quiet?.47:1);
       const earH=point?-24:-21;
       const ears='C-22 -13 -32 -9 -29 -15 Q-28 -20 -7 -15 Q-1 -16 5 -15 Q32 -21 29 -13 L21 -8';
       const top=warn?ears:('C-15 '+(earH-4+twitch*5)+' -11 '+(earH-1+twitch*4)+' -4 -16 Q0 -16 5 -15 C16 '+(earH-4)+' 18 '+(earH-2)+' 22 -7');
       const d=new Path2D('M-6 16 Q-28 14 -25 0 Q-24 -6 -19 -10 '+top+(fluff?'Q30 3 25 4 L27 8 L23 8 L23 11 L19 11':' Q29 6 21 11')+(full?' Q15 17 -6 16Z':''));
       paint(d,fur,null);
       under(d,()=>{
+        if(away){
+          if(point){stamp(-13,-21,11,7,mark,-.45);stamp(15,-20,11,7,mark,.45)}
+          if(patch)stamp(17,-14,14,14,mark);
+          if(stripe)paint('M-6 -18 L-6 -10 M1 -17 L1 -8 M8 -17 L7 -10',null,mark,2.8);
+          return
+        }
         if(point) {
           stamp(-12,-21,25,7.2,mark,-.35);stamp(16,-21,20,8.8,mark,.31);
           stamp(-2,1.6,18.3,11.25,mark,.03);
@@ -836,9 +856,12 @@ var drawCat = (() => {
         if(boots)paint('M-9 -18 Q-3 -9 -5 -7 Q-6 -11 -15 -18Z',coat==='white'?'#f4d2af':milk,null);
       });
       paint(d,null,ink);
-      local(glance?-3+10*behind:full?0:-4,nuzzle?-3.8*ease01(age/.5)-.72*sin(3*age):0);
-      expression();
-      ctx.restore();accessory();
+      if(!away){
+        local(glance?-3+10*behind:full?0:-4,nuzzle?-3.8*ease01(age/.5)-.72*sin(3*age):0);
+        expression();
+        ctx.restore()
+      }
+      accessory();
       ctx.restore();
     }
     function coatMarks(body) {
@@ -865,6 +888,33 @@ var drawCat = (() => {
         if(boots)stamp(fx,fy+2,13,point?9:height+6,coat==='white'?'#f6d9bc':milk);
       });
       paint(p,null,ink);
+    }
+    // The elbow follows the loaded shoulder. On the hind leg the knee goes
+    // forward while the hock folds back. Draw a continuous outline down to the toes.
+    function walkingLeg(front,far,sx,sy,px,py,flex,swing,side){
+      const col=far?shade:fur;
+      const w=height>15?4.75:height>8?5.05:5.25;
+      const pad=w+.45, toe=side*((front?1.45:1.1)-flex*(front?3.5:1.85));
+      const ankleX=px+toe,ankleY=py-5.6;
+      const ext=ankleX-sx,span=ankleY-sy;
+      const elbowX=sx+.35*ext+side*(front?2.8+3*flex:-4-4.3*flex);
+      const elbowY=sy+.37*span-(front?0:2.1*flex);
+      const hockX=sx+.78*ext+side*(front?-.6-2.6*flex:4.9+2.8*flex);
+      const hockY=sy+.71*span;
+      const width=w+(front?.6:2.25);
+      const tiltToe=side*flex*(.5-swing)*3;
+      const path=new Path2D();
+      path.moveTo(sx-width,sy);
+      path.bezierCurveTo(elbowX-width,elbowY,hockX-w-.2,hockY,ankleX-w+.7,ankleY);
+      path.bezierCurveTo(px-pad-1,py-4.55,px-pad-.5,py-1-tiltToe,px-2,py-.15-tiltToe);
+      path.bezierCurveTo(px+2,py+.2+tiltToe,px+pad+.18,py-.25,ankleX+w-.45,ankleY);
+      path.bezierCurveTo(hockX+w+.85,hockY,elbowX+width+1,elbowY,sx+width,sy);
+      paint(path,col,null);
+      if(socks||point)under(path,()=>{
+        const shoe=point?mark:far?'#e5d7c7':milk;
+        stamp(px,py+1,12,point?12:boots?11:7,shoe,-.13*ext/10);
+      });
+      paint(path,null,ink,1.69)
     }
     function toeBeans(x,y,angle,size=1) {
       local(x,y,angle,size);
@@ -1005,15 +1055,15 @@ var drawCat = (() => {
         if(stripe)paint('M-30 -3 L-25 0 M-32 4 L-25 7 M30 -3 L25 0 M32 4 L25 7',null,mark,2.72);
       });
       paint(loaf,null);
-      face(0,-10+5.1*sleepyDip+.09*breath,.02*sleepyDip,1.067,true);
+      face(0,-9+2.7*sleepyDip+.06*breath,.012*sleepyDip,1.067,true);
       ctx.restore();
     } else if (curled) {
-      local(0,-18+.55*breath);
+      local(0,-18+.19*breath);
       const b='M-29 -7 C-14 -25 39 -28 42 -2 C45 16 34 17 13 17 L-24 17 Q-44 13 -29 -7Z';
       paint(b,fur);coatMarks(b);paint(b,null);
       stamp(-27,11,10,6,socks?milk:fur,-.03,ink);
       stamp(-13,11.9,11,5.75,socks?milk:fur,-.05,ink);
-      face(-20,-4+.61*breath,.035*breath,1.01);
+      face(-20,(nap?-1.6:-4)-.12*breath,nap?-.042:.006*breath,1.01);
       const wrap=nap?'M33 4 C29 14 6 15 -11 11':'M34 3 Q26 13 14 12';
       paint(wrap,null,ink,15.4);paint(wrap,null,point?mark:fur,11.7);
       ctx.restore();
@@ -1080,36 +1130,89 @@ var drawCat = (() => {
         under(paw,()=>stamp(-41-6*tap,-2,11,10,mark));paint(paw,null);
       }
       face(-17,-26+breath*1.25-2*tap,.05*sway,.96);
+    } else if(walk){
+      const slope=Math.max(-1,Math.min(1,animation.direction||0));
+      const across=Math.sqrt(max(0,1-slope*slope));
+      const depth=(.46*(1-across)+.54*smooth(clamp01((abs(slope)-.81)/.19)))*amount;
+      const side=1-.82*depth, toward=depth*Math.sign(slope);
+      const roll=amount*(.008*sin(2*step+.54)+tilt*.28)+jump*tilt;
+      const bob=amount*.46*cos(2*step-.7);
+      const center=-height-16+bob;
+      const liftFront=amount*.93*sin(step+.44),liftRear=-amount*.87*sin(step-.62);
+      const shoulder=-16*side,hip=(gait.stride*.75-17)*side;
+      const bank=slope*amount;
+      const backY=center-7.8*bank,neckY=center+6.2*bank;
+      const weightShift=amount*.66*sin(step-.1);
+      const away=toward<-.49;
+      function foot(front,far){
+        const p=pawCycle(cat.legs,distance,front,far);
+        const lane=front?(far?-25:-9):(far?16:33);
+        const track=(far?-1:1)*depth*9.1;
+        const gap=far?-2.55:0;
+        const contact=groundPaw(p,slope,far);
+        const wave=(far?-1:1)*(front?liftFront:liftRear);
+        const root=(front?shoulder:hip)+track+(far?-1:1)*(2.6*side)+wave*.81;
+        const sy=(front?neckY:backY)+(far?0:front?5:3.6)+wave+gap;
+        const ground=gap+(contact.y-gap)*amount;
+        const dx=jump*(front?(far?-8:-11):(far?-3:-7));
+        const x=lane+(contact.x-lane)*amount+dx;
+        const y=ground-p.lift*amount-(4+height*.34)*jump;
+        walkingLeg(front,far,root,sy,x,y,p.flex*amount,p.swing,side);
+      }
+      function head(){
+        const x=-24*side+weightShift*.4;
+        const y=-height-24+.21*bob+5*bank+Math.min(0,toward)*8-tilt*3;
+        face(x,y,amount*.015*sin(2*step-.25)+.2*tilt,1,depth>.5,away);
+      }
+      function walkingTail(){
+        const angle=-.045+.055*sin(step-.9)+.044*sin(t*2.06+phase)+.35*jump;
+        tail(hip+9*side+weightShift,backY-5,angle,'up')
+      }
+      if(!away)walkingTail();
+      foot(true,true);
+      if(!away)foot(false,true);
+      if(away){foot(true,false);head()}
+      // The centre of the back stays level as weight passes between paws.
+      const body=new Path2D(),left=shoulder-13,right=hip+17;
+      const rear=backY+.45*liftRear,fore=neckY+.49*liftFront;
+      if(away)body.ellipse(hip*.48,center-1,20+7*side,22,.24*side,0,PI*2);
+      else{
+        body.moveTo(left,fore-1);
+        body.bezierCurveTo(left-1,fore-21,hip-7,rear-20,right-6,rear-13);
+        body.bezierCurveTo(right+6,rear-4,right+1,rear+14,hip+4,rear+15);
+        body.bezierCurveTo(hip-6,rear+16,shoulder+6,fore+15,left+4,fore+11);
+        body.quadraticCurveTo(left-1,fore+8,left,fore-1);
+      }
+      local(0,0,roll);paint(body,fur);
+      under(body,()=>{
+        if(!away&&(socks||patch))stamp(shoulder,fore+17,16,13,milk);
+        if(patch){stamp(0,center-12,13,12,mark);stamp(hip+6,rear-1,12,12,'#555059')}
+        if(stripe)for(const i of [-1,0,1]){
+          const xx=hip*.62+i*(8-depth*2.2);
+          const line=new Path2D();line.moveTo(xx-3,rear-21);line.quadraticCurveTo(xx-1,rear-15,xx,rear-9+abs(i)*1.4);
+          paint(line,null,mark,3.38)
+        }
+        if(tux&&!away)stamp(0,center+20,33,11,milk);
+      });
+      paint(body,null);ctx.restore();
+      if(away)foot(false,true);
+      foot(false,false);
+      if(away)walkingTail();
+      else {foot(true,false);head()}
     } else {
-      const bob=walk?amount*(1.24+.64*gait.trot)*cos(2*step-.72):eat?1.3*sin(13*t):breath*.8;
+      const bob=eat?1.3*sin(13*t):breath*(quiet?.22:.8);
       const center=-height-16+bob+1.2*dip;
-      const roll=amount*(.042*sin(2*step+.54)+tilt*.52)+2.5*jump*tilt;
-      const shift=amount*1.23*sin(step);
-      // Stance advances at exactly the inverse ground velocity. The unloaded
-      // limb then folds and swings forward, meeting the floor without a jerk.
       function foot(front,far) {
         const lane=front?(far?-25:-9):(far?16:33);
         const shoulder=front?(far?-21:-9):(far?16:32);
         const depth=far?-2:0;
-        const y=center+(far?0:front?10:7)+roll*shoulder-(far?0:3*amount+4*jump);
-        if(!walk)return leg(shoulder,y,lane,depth,far);
-        const trot=gait.trot;
-        const duty=.594-.092*trot;
-        const cycle=(gait.cycle+(far ? .5 : 0)+(front ? .76-.21*trot : 0))%1;
-        const airborne=clamp01((cycle-duty)/(1-duty));
-        const travel=amount*gait.stride*(cycle-.5*duty-smooth(airborne));
-        const fold=amount*pow(sin(PI*airborne),2);
-        const lift=fold*(3.4+.19*height+trot)+(3+height*.34)*jump;
-        const joint=(front?1:-1)*(1.05*amount+4.6*fold+4*jump);
-        const pressure=cycle<duty?amount*sin(cycle*PI/duty):0;
-        const narrow=(far?1:-1)*4*amount;
-        const reach=jump*(front?(far?-8:-11):(far?-3:-7));
-        leg(shoulder+shift+.4*narrow,y,lane+travel+narrow+reach,depth-lift,far,joint,.47*pressure);
+        const y=center+(far?0:front?10:7);
+        leg(shoulder,y,lane,depth,far)
       }
       if(glance)tail(31,center-6,.17+.19*behind+.1*sway,'hook');
-      else tail(32+shift,center-6+28*roll,warn?-.7+.15*sin(t*14):.17*sway-.14+amount*(.32+.14*sin(step-.75))+.63*jump);
+      else tail(32,center-6,warn?-.7+.15*sin(t*14):.17*sway-.14);
       foot(true,true);foot(false,true);
-      local(shift,center,roll);
+      local(0,center);
       const b=fluff
         ?'M-28 0 Q-24 -21 19 -17 Q39 -15 38 -1 L41 4 L37 4 L39 10 L34 8 Q23 18 1 16 Q-26 18 -28 0Z'
         :'M-28 0 Q-25 -21 22 -16 Q39 -13 38 7 Q31 17 4 16 Q-27 17 -28 0Z';
@@ -1117,10 +1220,10 @@ var drawCat = (() => {
       ctx.restore();
       foot(false,false);
       if(!scratch)foot(true,false);
-      const nod=eat?height+5+1.3*sin(t*13):walk?amount*(.78*sin(2*step-.24)-tilt*8)-jump*tilt*44:4.1*dip;
-      const yaw=eat?-.22:walk?amount*(.061*sin(2*step-.7)+tilt*.35)+jump*tilt:.035*sway-.16*dip;
+      const nod=eat?height+5+1.3*sin(t*13):4.1*dip;
+      const yaw=eat?-.22:.035*sway-.16*dip;
       if(glance)face(-23+12*behind,center-8-11*behind,-.15*behind+.06*sin(7*age),1,true);
-      else face(-23-strike*3-1.6*dip+shift*.53,center-8+nod,yaw,1,eat);
+      else face(-23-strike*3-1.6*dip,center-8+nod,yaw,1,eat);
       if(scratch) {
         const x=-16-25*strike,y=center+6-8*strike;
         const arm=new Path2D();arm.moveTo(-9,center+16);
@@ -1372,7 +1475,7 @@ function makeWorld(canvas,S,ui){
  const ctx=canvas.getContext('2d'),PI=Math.PI;
  let actors=[],fx=[],finger=null,drag=null,mode='',last=0,home=null,preview=null,shot=null,paused=false,redraw=true;
  let toy=[330,335],bowl=[46,483],playing=null;
- let bird=null,ballSpeed=0,ballDrift=0,ballSpin=0;
+ let bird=null,ballSpeed=0,ballDrift=0,ballSpin=0,nextOuting=0;
  const between=(lo,hi)=>lo+(hi-lo)*Math.random();
  const art={};
  for(const k of ['den_strawberry','den_orange','den_whale','food','tin','fish','wand','brush','heart','box','ball','coin','paw','kitchen']){
@@ -1389,11 +1492,11 @@ function makeWorld(canvas,S,ui){
   return r==='inn'?[193,216]:r==='sea'?[192,190]:[144,190]
  }
  function add(c,i){
-  const places=[[102,477,'idle',false],[...S.housePos,'loaf',false],[...spot(),'drowsy',false],[277,342,'watch',true],[298,535,'idle',false],[191,413,'idle',true]];
+  const places=[[102,477,'idle',false],[...S.housePos,'sleep',false],[...spot(),'drowsy',false],[277,342,'watch',true],[298,535,'idle',false],[191,413,'idle',true]];
   const [x,y,pose,flip]=places[i],saved=S.positions[c.id],t=performance.now()/1000;
   const den=saved?Math.hypot(saved[0]-S.housePos[0],saved[1]-S.housePos[1])<2:i===1;
   const ledge=saved?saved[1]<260:i===2;
-  const watching=!saved&&i===3, wait=saved?19:ledge?between(16,23):den?between(3,7):watching?between(.84,1.72):i===0?between(4.1,6):between(5,11);
+  const watching=!saved&&i===3, wait=saved?between(28,55):ledge?between(46,75):den?between(56,96):watching?between(1.6,2.15):i===0?between(7,11):between(20,40);
   return {c,x:saved?.[0]??x,y:saved?.[1]??y,pose:saved?(ledge?'drowsy':den?'loaf':'idle'):pose,flip,seq:i,
    until:t+wait,first:!saved&&i===0,aim:watching?'toy':null,focusY:watching?.9:0,
    next:watching?{kind:'bat',what:'toy'}:null,target:null,den,ledge,heat:0,lastPet:-20,reward:-10,stop:0,spawn:0,
@@ -1402,14 +1505,14 @@ function makeWorld(canvas,S,ui){
  const cache=new Map();
  function sync(){
   const old=actors,swapped=old.length&&!old.some(a=>S.inRoom.includes(a.c.id));
-  if(swapped){fx=[];bird=null;ballSpeed=ballDrift=0;shot=null;finger=null;drag=null}
+  if(swapped){fx=[];bird=null;ballSpeed=ballDrift=nextOuting=0;shot=null;finger=null;drag=null}
   const t=performance.now()/1000;
   actors=S.inRoom.map((id,i)=>{
    const a=cache.get(id)||add(S.cats.find(c=>c.id===id),i);
    cache.set(id,a);
    if(!old.includes(a)&&old.length){
-    if(!swapped){a.den=a.ledge=false;a.spawn=t;at(a,'idle',t,6)}
-    else {a.hop=0;at(a,a.den||a.ledge?'loaf':'idle',t,5+i*1.1)}
+    if(!swapped){a.den=a.ledge=false;a.spawn=t;at(a,'idle',t,between(18,31))}
+    else {a.hop=0;at(a,a.den?'sleep':a.ledge?'drowsy':'idle',t,between(17,45))}
    }
    return a
   });
@@ -1450,8 +1553,8 @@ function makeWorld(canvas,S,ui){
  const relaxed=['pet','nuzzle','knead','blink'];
  function walk(a,x,y,finish='idle',d=2.3,fast=false){
   const dx=x-a.x,dy=y-a.y,len=Math.hypot(dx,dy)||.1;
-  const personality=a.c.mood==='親人'?52:a.c.mood==='慢熱'?44:62;
-  const speed=(fast?121:personality*(.82+Math.random()*.38))*(secondsLeft(a.c.adult)? .84:1);
+  const personality=a.c.mood==='親人'?42:a.c.mood==='慢熱'?36:48;
+  const speed=(fast?103:personality*between(.91,1.11))*(secondsLeft(a.c.adult)? .84:1);
   const jump=a.ledge?-1:finish==='ledge'?1:0;
   // A quadratic arc bows away from the nearest obstruction in the path.
   let bow=len>80?(Math.random()-.5)*len*.18:0,strongest=0;
@@ -1464,16 +1567,26 @@ function makeWorld(canvas,S,ui){
   }
   const cx=clamp((a.x+x)*.5-dy*bow/len,48,352),cy=clamp((a.y+y)*.5+dx*bow/len,jump?201:290,571);
   const estimate=(len*2+Math.hypot(cx-a.x,cy-a.y)+Math.hypot(x-cx,y-cy))/3;
-  const duration=Math.max(.23,estimate/speed+(fast? .12:.26));
+  const duration=Math.max(.23,estimate/speed*(1+(fast?.38:.71)*Math.pow(dy/len,4))+(fast? .12:.26));
   a.first=false;a.next=null;a.aim=null;a.ledge=a.den=false;
   a.target={x,y,finish,d,speed,hesitate:!fast&&!jump&&len>48?between(-.24,.32):0,jump,cx,cy,ox:a.x,oy:a.y,elapsed:0,duration,ramp:Math.min(.36,(fast? .13:.28)/duration)};
+  a.travel=0;a.direction=dy/len;
   a.age=performance.now()/1000;a.pose='walk';a.hop=0;if(Math.abs(cx-a.x)>3)a.flip=cx>a.x
  }
  // Small decisions sit between walks. They can be interrupted at any time by the player.
  const reach=a=>54*.94*zoom(a);
  const nearPaw=a=>!a.ledge&&!a.den&&Math.abs(a.y-8-toy[1])<22&&Math.abs(Math.abs(toy[0]-a.x)-reach(a))<24;
  const vacant=where=>!actors.some(b=>b[where]||b.target?.finish===where);
- const busy=()=>actors.filter(b=>b.target).length>=2;
+ // Only unsolicited activity waits its turn. A touch or a treat works immediately.
+ const busy=()=>actors.some(b=>b.target||b.next||b.pose==='bat'||b.pose==='held');
+ function rest(a,t){
+   const shy=a.c.mood==='慢熱',curious=a.c.mood==='好奇';
+   const pose=a.den?'sleep':a.ledge?'drowsy':
+      roll(shy?['drowsy','sleep','loaf','idle']:['idle','loaf','idle','drowsy']);
+   const seconds=pose==='sleep'?between(51,91):pose==='drowsy'?between(38,76):
+      curious?between(16,33):between(26,51);
+   at(a,pose,t,seconds)
+ }
  function study(a,t,what){
   at(a,'watch',t,between(.47,1.61));a.next={kind:'bat',what};a.aim=what;
   if(what==='toy')a.flip=toy[0]>a.x;
@@ -1540,47 +1653,52 @@ function makeWorld(canvas,S,ui){
       return
     }
   }
-  walk(a,x,y,roll(['idle','stretch','loaf','idle','lookback']),between(1.72,5.2))
+  walk(a,x,y,roll(['idle','loaf','idle','drowsy']),between(21,46))
  }
  function wander(a,t){
   if(a.c.nap>Date.now()){at(a,'sleep',t,1);return}
   if(a.pose==='walk')return;
   const plan=a.next;
+  if(plan?.kind==='settle'){at(a,'idle',t,between(14,24));return}
   if(plan?.kind==='bat'){bat(a,t,plan.what);return}
-  if(plan?.kind==='resume'&&!busy()){
-    walk(a,...free(a,plan.x,plan.y,true),roll(['idle','stretch','loaf']),between(2.1,6.7));return
+  if(plan?.kind==='resume'){
+    walk(a,...free(a,plan.x,plan.y,true),roll(['idle','idle','loaf']),between(23,48));return
   }
   if(a.pose==='scratch'||a.pose==='warn'){at(a,'idle',t,1.3);return}
-  if(relaxed.includes(a.pose)||a.pose==='eat'||a.pose==='play'){at(a,a.ledge||a.den?'loaf':roll(['stretch','idle','idle']),t,between(1.5,3.6));return}
+  if(relaxed.includes(a.pose)||a.pose==='eat'||a.pose==='play'){
+    at(a,a.ledge||a.den?'loaf':'idle',t,between(14,29));return
+  }
   const r=Math.random(),shy=a.c.mood==='慢熱',curious=a.c.mood==='好奇';
   if(a.pose==='bat'){
-   if(a.chase&&a.aim==='toy'&&a.anchor<t&&!busy()&&r<.53&&approachToy(a))return;
-   at(a,roll(['blink','idle','loaf']),t,between(2.5,6.2));return
+   if(a.chase&&a.aim==='toy'&&a.anchor<t&&t>nextOuting&&r<.15&&
+      !actors.some(b=>b!==a&&(b.target||b.next))&&approachToy(a))return;
+   at(a,roll(['idle','loaf']),t,between(19,35));return
   }
-  if(a.aim==='sky'){at(a,'drowsy',t,between(6,16));return}
-  if(a.anchor>t){at(a,a.ledge||a.den?'drowsy':roll(['idle','loaf','stretch','drowsy']),t,between(5,9));return}
-  if(a.first&&!busy()){stroll(a,true);return}
+  if(a.aim==='sky'||a.anchor>t){rest(a,t);return}
+  // Stagger decisions even after the tab has been hidden for a while.
+  if(t<nextOuting||busy()||finger||drag){a.until=Math.max(t,nextOuting)+between(4,13);return}
+  if(a.first){nextOuting=t+between(15,23);stroll(a,true);return}
   if(a.ledge||a.den){
-   if(a.pose==='loaf'||r<.23||busy()){at(a,'drowsy',t,between(12,29));return}
-   if(a.ledge&&r<.48){visitBird(t);return}
+   if(r<.55){rest(a,t);return}
+   nextOuting=t+between(14,24);
+   if(a.ledge&&r<.76){visitBird(t);return}
    stroll(a,false);return
   }
-  if(a.pose==='drowsy'||a.pose==='sleep'){at(a,'stretch',t,between(1.4,2.4));return}
-  if(a.pose==='stretch'&&!busy()){stroll(a,false);return}
-  if(r<(shy?.26:.13)){at(a,'drowsy',t,between(14,38));return}
-  if(r<.33&&nearPaw(a)){study(a,t,'toy');return}
-  if(r<(curious?.42:.32)&&!actors.some(b=>b.aim==='moth')){study(a,t,'moth');return}
-  if(!busy()){
-   if(r<.5&&approachToy(a))return;
-   if(r<.57&&vacant('den')){walk(a,...S.housePos,'den',between(4,11));return}
-   if(r<.64&&vacant('ledge')){walk(a,...spot(),'ledge',between(4,9));return}
-   if(r<.91){stroll(a,false);return}
+  if(a.pose==='sleep'||a.pose==='drowsy'){
+   at(a,'stretch',t,between(1.6,2.4));a.next={kind:'settle'};return
   }
-  at(a,roll(['stretch','loaf','idle','blink']),t,between(2.7,7.5))
+  if(r<(shy?.54:curious?.19:.32)){rest(a,t);return}
+  nextOuting=t+between(14,24);
+  if(r<.45&&nearPaw(a)){study(a,t,'toy');return}
+  if(r<(curious?.37:.4)){study(a,t,'moth');return}
+  if(r<.53&&approachToy(a))return;
+  if(r<.59&&vacant('den')){walk(a,...S.housePos,'den',between(38,74));return}
+  if(r<.68&&vacant('ledge')){walk(a,...spot(),'ledge',between(34,67));return}
+  stroll(a,false)
  }
  function step(a,t,dt){
   if(finger?.a===a||mode==='position')return;
-  if(a.c.nap>Date.now()){at(a,'sleep',t,.2);return}
+  if(a.c.nap>Date.now()){if(a.pose!=='sleep')at(a,'sleep',t,.2);return}
   if(a.pose==='bat'&&!a.struck&&t-a.age>.46)strike(a,t);
   if(a.aim==='sky'&&bird){
     const horizontal=sky()[0]+bird.dir*((t-bird.t)/1.6-1)*44-a.x;
@@ -1597,6 +1715,11 @@ function makeWorld(canvas,S,ui){
   const q=1-u,x=q*q*d.ox+2*q*u*d.cx+u*u*d.x,y=q*q*d.oy+2*q*u*d.cy+u*u*d.y;
   const dx=x-a.x,dy=y-a.y,dist=Math.hypot(dx,dy)/(.94*zoom(a));
   a.speed=dist/Math.max(dt,.001);a.distance+=dist;a.ease=clamp(Math.min(v,1-v)/r,0,1);
+  // The illustrated floor recedes in depth. Measure paws in floor space so
+  // that a planted paw also stays put during an approach towards the camera.
+  const ground=Math.hypot(dx,dy*2.65);
+  a.travel+=ground/(.94*zoom(a));
+  if(ground>.01)a.direction=dy*2.65/ground;
   if(Math.abs(dx)>Math.max(.07,Math.abs(dy)*.13))a.flip=dx>0;
   a.tilt=-.065*dy/Math.max(.1,Math.hypot(dx,dy));
   a.hop=d.jump?Math.sin(PI*clamp((d.jump===1?1-v:v)*d.duration/.59,0,1))*34:0;
@@ -1645,15 +1768,20 @@ function makeWorld(canvas,S,ui){
     if(held){x=clamp(x,74,321);y=clamp(y,211,551)+26*(1-rise)}
     ctx.fillStyle=finger?.relocate?'rgba(67,34,13,.035)':'rgba(67,34,13,.10)';ctx.fillRect(0,0,400,760);
     oval(x,y+(finger?.relocate?7:12),31,6,'#72320f23')
-   }else if(!a.den)oval(x,y,41*scale,6*scale,'#7e3e171d');
+   }else if(!a.den){
+    const z=nextPose==='walk'?clamp(a.direction,-1,1)*a.ease:0;
+    const side=Math.sqrt(1-z*z);
+    ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(z/2.65,side)*(a.flip?1:-1));
+    oval(0,0,(20+21*side)*scale,(6+4*z*z)*scale,'#7e3e171d');ctx.restore()
+   }
    ctx.save();ctx.translate(x,y-a.hop);
    if(held)ctx.rotate(.065*f.swing);
    let flip=lift?1:(a.flip?-1:1);
    ctx.scale(flip*scale,scale);
-   drawCat(ctx,a.c,nextPose,t+a.c.id*.17,{swing:f?.swing||0,lift:elapsed,focusY:a.focusY,distance:a.distance,speed:a.speed,ease:a.ease,tilt:a.tilt,hop:a.hop,age:Math.max(0,t-(f?.hugAt||a.age))});
+   drawCat(ctx,a.c,nextPose,t+a.c.id*.17,{swing:f?.swing||0,lift:elapsed,focusY:a.focusY,distance:a.distance,travel:a.travel,direction:a.direction,speed:a.speed,ease:a.ease,tilt:a.tilt,hop:a.hop,age:Math.max(0,t-(f?.hugAt||a.age))});
    ctx.restore();
-   if(a.pose==='sleep'&&!lift){
-    ctx.save();ctx.fillStyle='#614231';ctx.globalAlpha=.7;ctx.font='700 15px sans-serif';ctx.fillText('z',x+21,y-36+Math.sin(t*3)*3);ctx.font='700 11px sans-serif';ctx.fillText('z',x+30,y-45+Math.sin(t*3)*3);ctx.restore()
+   if(a.pose==='sleep'&&a.c.nap>Date.now()&&!lift){
+    ctx.save();ctx.fillStyle='#614231';ctx.globalAlpha=.65;ctx.font='700 13px sans-serif';ctx.fillText('z',x+21,y-36);ctx.font='700 10px sans-serif';ctx.fillText('z',x+30,y-44);ctx.restore()
    }
  }
  function sky(){
@@ -1943,7 +2071,7 @@ function makeWorld(canvas,S,ui){
  sync();requestAnimationFrame(loop);
  return {sync,care,tool,position,focus,drawScene,pause(v){if(v){drag=null;if(finger)release({pointerId:finger.id,clientX:NaN,clientY:NaN},true)}paused=v;redraw=true},
   preview(p){preview=p;sync()},pet(id){let a=actors.find(a=>a.c.id===id);if(a)contact(a,performance.now()/1000)},
-  reset(){cache.clear();actors=[];finger=drag=shot=home=bird=playing=null;toy=[330,335];ballSpeed=ballDrift=ballSpin=0;fx=[];sync()},
+  reset(){cache.clear();actors=[];finger=drag=shot=home=bird=playing=null;toy=[330,335];nextOuting=ballSpeed=ballDrift=ballSpin=0;fx=[];sync()},
   get list(){return actors}};
 }
 
@@ -2099,7 +2227,7 @@ function makeWorld(canvas,S,ui){
    if(view==='birth'){const c=currentBirth.cat;return ['小貓出世喇！','heart','<div style="width:50%;margin:auto">'+sample(c,'pet','sample')+'</div><h2 style="text-align:center">'+who(c)+'</h2>'+note(kind(c)+' · '+trait(c)+'<br>一分鐘後長大'+(currentBirth.bonus?' · 新花色 +60 銀貓幣':''))+big('profile:'+c.id,'幫小貓改名')+big('close','返屋企','','soft')]}
    return ['設定與玩法','settings','<div class="fact">貓叫同音效'+cta('audio',S.sound?'開啟中':'已關閉')+'</div><div class="fact">背景音樂'+cta('bgm',S.music?'開啟中':'已關閉')+'</div>'+
     '<div class="fact">輕觸或小幅來回掃<span>摸貓</span></div><div class="fact">直接拖去地板或窗台<span>移位</span></div><div class="fact">按住半秒抱起<span>左右輕移可以攬手</span></div><div class="fact">拖道具到貓身上<span>餵食、玩、梳毛</span></div><div class="fact">貓屋<span>揀貓、改名、小睡</span></div>'+note('見到感嘆號就俾佢抖一抖。梳毛可以增加信任。<br>每間房住 6 隻，撳左上角房號或「貓屋」轉房。<br>撳空地叫貓過嚟，撳窗睇雀仔。')+
-    '<div class="split">'+big('export','匯出存檔','book','soft')+big('import','匯入存檔','back','soft')+'</div>'+note(!safe||loadError?'未能自動儲存，請匯出進度':'進度自動儲存喺呢個瀏覽器 · 笑眼版 0.4')+big('close','返去玩','home')]
+     '<div class="split">'+big('export','匯出存檔','book','soft')+big('import','匯入存檔','back','soft')+'</div>'+note(!safe||loadError?'未能自動儲存，請匯出進度':'進度自動儲存喺呢個瀏覽器 · 笑眼版 0.5')+big('close','返去玩','home')]
  }
  function open(k,keep=false){
    let scroll=keep?sheet.querySelector('.body')?.scrollTop||0:0;

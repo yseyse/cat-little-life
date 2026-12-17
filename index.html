@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffebcd">
-<title>貓咪小日子 · 笑眼小屋 0.8</title>
+<title>貓咪小日子 · 笑眼小屋 0.9</title>
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{color-scheme:light;--ink:#553522;--paper:#fff7e6;--edge:#784c32;--peach:#ffd3ad}
 body,html{margin:0;width:100%;height:100%;overflow:hidden}
@@ -182,6 +182,90 @@ svg{width:100%;height:100%;display:block;pointer-events:none}svg *{pointer-event
 .week .stamp svg{height:10cqw;width:10cqw}
 .week .stamp.now{background:#ffdb80;border-color:#86452e;box-shadow:0 .86cqw #c48449;transform:translateY(-.8cqw)}
 .week .stamp.got{background:#e0f2da;border-color:#98be93;color:#45714b}
+
+/* Room count and expansion */
+#hud{gap:1.8cqw}
+#money{margin-right:0;min-width:0;font-size:4.2cqw;padding-right:2.2cqw}
+#money svg{width:7.25cqw;height:7.25cqw}
+#money .denom+.denom{padding-left:1.1cqw;margin-left:1.1cqw}
+#hud .round{flex:none}
+#space{display:flex;align-items:center;justify-content:center;gap:.85cqw;flex:none;margin-right:auto;background:#fff7dc;border:.54cqw solid var(--ink);border-radius:6cqw;height:9.6cqw;padding:.7cqw 1.4cqw;box-shadow:inset 0 .54cqw #fff8,0 .7cqw #9756275c;font:800 3.9cqw/1 system-ui}
+#space svg{width:6.3cqw;height:6.3cqw}
+#space i{background:#99d4a5;border:.35cqw solid #754527;border-radius:50%;width:4.8cqw;line-height:4.05cqw;font:800 4cqw/4.05cqw system-ui}
+#money.long{font-size:3.25cqw;padding-right:1cqw}
+#money.long svg{width:5.7cqw;height:5.7cqw}
+.extension{display:grid;justify-items:center;gap:2cqw;text-align:center;background:linear-gradient(#c8e6db,#f5edb8);border-radius:4cqw;padding:3cqw}
+.extension>svg{width:36cqw;height:31cqw}
+.extension>b{font-size:5cqw}
+.paws{display:grid;grid-template-columns:repeat(6,1fr);gap:1.5cqw;padding:1.8cqw}
+.paws span{display:grid;place-items:center;width:10.9cqw;height:10.9cqw;padding:1cqw;background:#fffae6;border-radius:35%;border:.4cqw solid #b48554}
+.paws span:not(.filled) svg{opacity:.28}
+.paws .gain{padding:0;font:900 7.5cqw/1 system-ui;color:#31604b;background:#a7dead;border-color:#49704e}
+/* Market awning, cubbies, brass price plates */
+.storefront{border:.55cqw solid #77442a;background:linear-gradient(#d69657,#bd7542);padding:0 1.8cqw 2.5cqw;border-radius:4.2cqw;box-shadow:inset 0 -1cqw #82462555,0 .7cqw #8a4e2b33;overflow:hidden}
+.canopy{display:flex;margin:0 -1.8cqw 1.1cqw;position:relative;z-index:1;filter:drop-shadow(0 1cqw .15cqw #5b281c42)}
+.canopy i{flex:1;background:linear-gradient(#ffb29b,#ee7663 74%,#db594c);height:8.4cqw;border-radius:0 0 55% 55%;border-bottom:.44cqw solid #744025}
+.canopy i:nth-child(even){background:linear-gradient(#fffbe6,#fff0cb 74%,#f8c991)}
+.stalls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.2cqw 1.5cqw}
+.booth{display:flex;position:relative;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:37cqw;border-radius:40% 40% 2.7cqw 2.7cqw / 24% 24% 2cqw 2cqw;border:.54cqw solid #855233;box-shadow:0 .6cqw #f5c888,inset 0 1.8cqw 0 #ab673b35;overflow:hidden;padding:1.2cqw 0 1.6cqw;background:linear-gradient(#ffe7b6 0%,#fff1ce 56%,#f0c695 56.2%,#ffebce 75%)}
+.vacant::before{content:"";position:absolute;width:75%;height:12%;bottom:21%;border-radius:50%;background:#c790623d}
+.vacant i{position:relative;width:12cqw;height:12cqw;display:grid;place-items:center;border-radius:100%;background:#fffbee;border:.55cqw dashed #ab7450;font:800 8cqw/1 system-ui;color:#9f6541;box-shadow:0 .8cqw #91502f29}
+.vacant:active i{background:#c1ecb8;color:#396247}
+.busy{gap:.42cqw;background:linear-gradient(#f4d19d,#ffeac4 35%,#ffe0ac 35.3%,#fff8df 53%)}
+.busy canvas{width:88%;height:16.5cqw;object-fit:contain}
+.busy b{font-size:3.5cqw;max-width:95%}
+.busy .denom{font-size:3.5cqw}
+.busy small{font-size:3.2cqw;color:#866044;font-variant-numeric:tabular-nums}
+.busy .small{margin-top:1cqw;padding:.5cqw 3cqw;background:#ffdac1;min-height:9cqw;border-radius:6cqw;font-size:3.45cqw;color:#843d2a;border:.32cqw solid #e7a77c}
+.split .big{padding-inline:1.1cqw;font-size:4cqw}
+.truncate{display:block}
+/* Pocket collector's book */
+.storybook{border:.56cqw solid #845335;box-shadow:inset 0 0 0 .9cqw #fff9e5,0 1cqw #ce9965,0 1.65cqw #7d482a;border-radius:3.4cqw;background:linear-gradient(112deg,#fff7e2,#ffedc9);padding:1.2cqw 1.8cqw 2.8cqw}
+.volumeTop,.volumes{display:flex;align-items:center;justify-content:space-between}
+.volumeTop{height:10cqw;font-size:4.35cqw}
+.volumeTop strong{border-radius:6cqw;background:#f7daab;padding:.7cqw 5cqw}
+.volumeTop button{height:11cqw;width:13cqw;padding:2.4cqw;color:#825336}
+.volumeTop button:last-child svg{transform:rotate(180deg)}
+.volumes{padding:.1cqw 0 1cqw;gap:.5cqw;margin-top:4cqw}
+.volumes button{position:relative;flex:1;border:.42cqw solid #c78a51;background:#f5d6a5;padding:.5cqw;height:12cqw;border-radius:2.6cqw;box-shadow:inset 0 .7cqw 0 #ffedc7,0 .6cqw #be8959}
+.volumes button[aria-pressed=true]{background:#ffe080;border-color:#824424;translate:0 -1cqw;box-shadow:inset 0 0 0 .6cqw #fff4ac,0 1.1cqw #d58540}
+.specimens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqw 1.15cqw;padding:1.3cqw 0 0}
+.specimen{display:flex;position:relative;flex-direction:column;align-items:center;justify-content:center;padding:0 0 1.6cqw;gap:.4cqw;min-width:0;border-radius:2.7cqw}
+.specimen.found{background:#fffdf1;box-shadow:inset 0 0 0 .42cqw #efcb93,0 .42cqw #e4b57a}
+.specimen.mystery{opacity:1;background:#f3e2c3a6}
+.specimen canvas{display:block;width:100%;height:min(11.9cqh,21.8cqw);object-fit:contain}
+.specimen.mystery canvas{filter:brightness(0);opacity:.18}
+.specimen .label{font-size:3.37cqw;line-height:1.28;white-space:nowrap}
+.mystery .label{color:#987858}
+.rating{display:flex;align-items:center;justify-content:center;gap:.38cqw;margin:.2cqw 0}
+.rating i{display:block;width:3.85cqw;height:3.85cqw;clip-path:polygon(50% 0,65% 31%,100% 36%,75% 61%,81% 97%,50% 80%,18% 97%,25% 61%,0 36%,35% 31%);background:#ec8843}
+.rating.r3 i{background:#f46e53}
+.rating.r4 i{background:#da5584}
+.rating.r5 i{background:#9a60c9}
+.rating .dim.dim{background:#d8c9ac}
+.welcome .rating{gap:.55cqw;margin:1cqw auto}
+.welcome .rating i{width:5.3cqw;height:5.3cqw}
+.newMark,#nav-book.unread:after{content:"!";font:900 3.65cqw/5cqw system-ui;color:white;position:absolute;right:.45cqw;top:.45cqw;width:5.9cqw;height:5.9cqw;background:#ee5748;border-radius:50%;border:.41cqw solid #fff8e3;box-shadow:0 .36cqw #703e2938}
+.volumes .newMark{width:4.7cqw;height:4.7cqw;font-size:3.14cqw;line-height:3.9cqw;top:-1.55cqw;right:-.4cqw}
+#nav-book.unread:after{right:1.7cqw;top:-.8cqw}
+/* A little paper shower travels up from both sides. */
+#sheet{position:relative}
+.burst{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.burst i{position:absolute;left:var(--x);top:44%;width:1.5cqw;height:3.3cqw;opacity:0;background:#f16760;border-radius:.3cqw}
+.burst i:nth-child(3n){background:#59baa5;border-radius:2cqw}
+.burst i:nth-child(3n+1){background:#ffb123}
+.burst i:nth-child(5n){background:#af7be5;height:2.5cqw}
+@media(prefers-reduced-motion:no-preference){
+ .burst i{animation:popper 1.6s var(--delay) both}
+ @keyframes popper{
+  0%{opacity:0;transform:translate(0,7cqw) rotate(0);animation-timing-function:cubic-bezier(.12,.72,.3,1)}
+  7%{opacity:1}
+  39%{transform:translate(calc(var(--dx)*.8),var(--dy)) rotate(var(--turn));animation-timing-function:ease-in}
+  68%{opacity:1}
+  100%{opacity:0;transform:translate(var(--dx),36cqw) rotate(calc(var(--turn)*2))}
+ }
+}
+@container (max-aspect-ratio: 1/2){.specimen canvas{height:22cqw}}
 </style>
 </head>
 <body><main id="game" aria-label="貓咪小日子">
@@ -336,6 +420,17 @@ function icon(name) {
     art.den_whale=slim(art.whale);
     art.sound=speaker+line('M43 23Q51 32 43 41M50 15Q67 32 50 49',ink,4.5);
     art.mute=speaker+line('M44 24L59 40M59 24L44 40',ink,4.5);
+    // Tiny coat portraits for the eight thumb tabs.
+    const head='M8 28 Q6 5 13 9 L25 17 Q32 15 39 17 L51 9 Q58 6 56 28 C68 54 49 58 32 58 C15 58 -4 54 8 28Z';
+    for(const [k,fur] of Object.entries({ginger:'#ffb34f',white:'#fffbf2',smoke:'#a0a7ba',tux:'#554d50',point:'#f7e3c7',calico:'#fffbf2',black:'#4f4950',cream:'#ffda9f'})){
+      const dark=['point','black','tux'].includes(k),eye=dark?milk:ink;
+      let marks='';
+      if(k==='ginger')marks=fill('M20 15 Q22 31 26 20 L27 16 M29 16 Q32 38 35 16 M38 17 Q43 31 44 14','#de762d');
+      if(k==='tux')marks=fill('M9 51 Q26 54 32 28 Q38 54 55 51 Q47 60 32 58 Q17 60 9 51',milk);
+      if(k==='point')marks=fill('M8 27 L9 9 L14 9 L24 17Z M40 17 L51 9 L55 9 L56 27Z','#926343')+E(32,39,20,15,'#936f59');
+      if(k==='calico')marks=fill('M8 30 L9 10 L14 10 L24 16 L32 16 Q26 38 8 30','#ef9945')+fill('M39 17 L51 10 L56 11 L56 27 Q43 32 39 17','#554d50');
+      art['coat-'+k]=fill(head,fur)+marks+P(head,'none',ink,3.4)+E(21,37,3.2,3.9,eye)+E(43,37,3.2,3.9,eye)+line('M26 44 Q29 49 32 44 Q35 49 38 44',k==='tux'?ink:eye,2.5)+E(14,43,4,2.1,'#ffad92')+E(50,43,4,2.1,'#ffad92');
+    }
     icon.gallery=Object.create(null);
     for (const [key,drawing] of Object.entries(art))
       icon.gallery[key]='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round">'+drawing+'</svg>';
@@ -353,18 +448,26 @@ function icon(name) {
   const ease = x => {x=clamp(x);return x*x*(3-2*x)};
   const rnd = () => Math.random()*2-1;
   const lengths={purr:4.3,meow:.92,chirp:.342,scratch:.34,nibble:.58,bell:.64,coins:.62,
-    adopt:1.39,birth:1.87,tap:.155,ball:.85,box:.87,wand:.87,fish:.76,drop:.22,brush:.354,pom:.64};
+    adopt:1.35,birth:1.60,growth:1.88,tap:.155,ball:.85,box:.87,wand:.87,fish:.76,drop:.22,brush:.354,pom:.64};
   const volumes={purr:.126,meow:.134,chirp:.116,tap:.094,drop:.105,wand:.099,box:.138,
-    pom:.071,fish:.132,brush:.122,ball:.130,scratch:.103,adopt:.141,birth:.151};
+    pom:.071,fish:.132,brush:.122,ball:.130,scratch:.103,adopt:.148,birth:.154,growth:.16};
   const toys=['ball','wand','box','fish','pom'];
   // Short, original phrases played on round wooden keys with a glimmer of glass.
   // Seconds, MIDI note, velocity. The last notes of each welcome land as a chord.
   const tunes={
     bell:[[0,84,1]],
     coins:[[0,87,.82],[.079,91,.93],[.151,96,.76]],
-    adopt:[[0,72,1],[.085,76,.84],[.17,79,.94],[.32,84,1],[.32,72,.59],[.469,88,.7],[.488,79,.61],[.62,91,.26]],
-    birth:[[0,79,.85],[.101,84,.78],[.205,88,.76],[.379,86,.65],[.56,88,.87],[.67,91,.91],
-      [.906,96,.68],[.906,88,.61],[.923,84,.87],[.939,72,.57],[1.14,100,.205]]
+    // Two little hops onto a high C, then a quiet answering sparkle.
+    adopt:[[0,72,.78],[.083,79,.88],[.165,84,.81],[.315,81,.75],[.396,79,.74],
+      [.54,72,.8],[.54,84,1],[.566,88,.68],[.652,91,.44],[.734,96,.28]],
+    // A rocking major sixth and a climbing run for a newborn.
+    birth:[[0,72,.79],[.022,81,.84],[.179,79,.76],[.286,76,.7],[.466,79,.94],
+      [.552,81,.79],[.637,84,.85],[.83,72,.84],[.83,88,.91],[.858,84,.75],
+      [.98,91,.38],[1.065,96,.28]],
+    // A longer drumless flourish accompanies the adult reveal.
+    growth:[[0,67,.83],[.069,72,.85],[.14,76,.85],[.214,79,.88],[.29,84,.87],
+      [.425,81,.84],[.505,84,.85],[.585,88,.95],[.738,86,.65],[.82,88,.72],
+      [.985,72,.78],[.985,91,.85],[1.006,79,.74],[1.022,88,.68],[1.196,96,.3],[1.314,100,.17]]
   };
   const cache=new Map(), voices=new Map(), repeats=new Map();
   let ctx, unlocked=false, enabled=true, musical=true, visible=true, musicBuffer, musicVoice, score, pending=false, offset=0;
@@ -466,14 +569,29 @@ function icon(name) {
     }
   }
   function jingle(data,name){
+    const party=name==='adopt'||name==='birth'||name==='growth';
     for(const [at,midi,gain] of tunes[name]){
-      const hz=440*pow(2,(midi-69)/12), damp=name==='bell'||name==='coins'?9:midi>=90?5.8:4.3;
+      const hz=440*pow(2,(midi-69)/12), damp=party?(midi>=90?7.1:5.6):9;
       const first=Math.round(at*rate);
-      for(let i=first;i<data.length;i++){
+      const end=party?min(data.length,first+Math.round(rate*.8)):data.length;
+      for(let i=first;i<end;i++){
         const t=(i-first)/rate, phase=hz*t+.008*exp(-42*t), level=exp(-damp*t);
         const key=sin(phase)+.24*sin(2.006*phase)*level+.16*sin(3.974*phase)*exp(-29*t);
         const glass=.215*sin(1.0039*phase)+.158*sin(2.73*phase)*exp(-9*t);
-        data[i]+=gain*(key+glass)*level*ease(t/.006)*ease((data.length-i)/(rate*.146));
+        // A soft plucked note an octave under the bell keeps it round on phones.
+        const pluck=party?.48*sin(phase*.5)*exp(-8*t):0;
+        data[i]+=gain*(key+glass+pluck)*level*ease(t/.006)*ease((end-i)/(rate*.146));
+      }
+    }
+    if(!party)return;
+    // Two gently pitched paper pops, timed to the ribbon burst.
+    let paper=137;
+    for(const [at,pitch] of [[.008,290],[.072,384]]){
+      const first=Math.round(rate*at);
+      for(let j=0;j<rate*.22;j++){
+        const t=j/rate;
+        paper=(Math.imul(1664525,paper)+1013904223)>>>0;
+        data[first+j]+=(sin(pitch*t+3.8*(1-exp(-73*t)))+.23*(paper/2147483648-1))*.72*ease(t/.003)*exp(-30*t)
       }
     }
   }
@@ -758,6 +876,7 @@ function icon(name) {
     }
   }
   function play(name,cat,variant){
+    if(name==='birth'&&cat?.adult===0)name='growth';
     if(!enabled||!visible||!unlocked||!Object.prototype.hasOwnProperty.call(lengths,name))return;
     if(!ctx||ctx.state!=='running')unlock();
     if(!ctx||ctx.state==='closed')return;
@@ -792,9 +911,9 @@ function icon(name) {
 // Ground coordinates are local to a cat facing left. One full stride is the
 // distance between successive landings of *one* paw, not between any two steps.
 function pawCycle(legs,distance,front,far){
-  const stride=legs==='short'?48:legs==='long'?56:52;
+  const stride=legs==='baby'?38:legs==='short'?48:legs==='long'?56:52;
   const stance=.635, delay=.75, track=far?-1.65:1.65;
-  const anchor=-17+track+(front?0:delay*stride);
+  const anchor=(legs==='baby'?-13:-17)+track+(front?0:delay*stride);
   const turns=distance/stride+(far?0:.5)+(front?0:1-delay);
   const phase=turns-Math.floor(turns);
   const progress=Math.max(0,(phase-stance)/(1-stance));
@@ -806,7 +925,7 @@ function pawCycle(legs,distance,front,far){
   // later the hind paw lands at the front paw's previous world coordinate.
   const x=anchor+stride*(phase-stance*.5-advance);
   const flex=Math.sin(Math.PI*swing);
-  const lift=(legs==='short'?5:legs==='long'?8.5:6.7)*flex*flex*(1.26-.54*swing);
+  const lift=(legs==='baby'?4.25:legs==='short'?5:legs==='long'?8.5:6.7)*flex*flex*(1.26-.54*swing);
   return {x,lift,flex,swing,phase,stride,anchor,ground:phase<=stance};
 }
 function groundPaw(p,direction,far){
@@ -844,10 +963,10 @@ var drawCat = (() => {
   const clamp01=x=>Math.max(0,Math.min(1,x));
   const smooth=x=>x*x*(3-2*x);
   return function drawCat(ctx,cat,pose='idle',t=0,animation={}) {
-    // Only the little star identifies a kitten. Never leak inherited colour,
-    // hair, legs, iris, or clothes into any preview, including a belly rub.
-    const baby=typeof isKitten==='function'?isKitten(cat):cat.adult>Date.now();
-    if(baby)cat={id:cat.id,coat:'moon',legs:'short',eyes:'blue'};
+    // The same star kitten plays every role until the growth event, even
+    // if a preview is drawn between a clock tick and the next model update.
+    const baby=typeof isKitten==='function'?isKitten(cat):cat.adult>0;
+    if(baby)cat={id:cat.id,coat:'moon',legs:'baby',eyes:'blue'};
     const role=cat.role||'plain';
     const stroke=animation.pat;
     const pressure=(x,y,rx=21,ry=17)=>stroke?clamp01(stroke.pressure)*
@@ -862,7 +981,11 @@ var drawCat = (() => {
     const boots=cat.pattern==='socks', socks=tux||ginger||boots;
     const stripe=cat.pattern==='stripes'||(!cat.pattern&&ginger);
     const fluff=!!cat.fluffy;
-    const height=cat.legs==='long'?18:cat.legs==='short'?7:12;
+    const height=baby?5.5:cat.legs==='long'?18:cat.legs==='short'?7:12;
+    // Use the same landmarks in a still stance, a landing and a walk.
+    const chestX=baby?-12:-16, faceX=baby?-12:-24;
+    const foreToe=far=>baby?(far?-21:-6):(far?-25:-9);
+    const rearToe=far=>baby?(far?11:25):(far?16:33);
     const walk=pose==='walk', eat=pose==='eat', play=pose==='play';
     const sniff=pose==='sniff', lean=pose==='lean', pounce=pose==='pounce';
     const sleepy=pose==='drowsy', bat=pose==='bat', track=pose==='watch'||bat, glance=pose==='lookback';
@@ -949,18 +1072,21 @@ var drawCat = (() => {
       local(x,y,angle);
       const wave=quiet?(1-amount)*.67*sin(1.25*t+phase)+amount*(1.15*sin(step-.85)+.7*sin(2*t+phase)):
          2.5*sin(2.18*t+phase)+1.7*sin(4.1*t+phase);
-      const points=style==='side'?[13,1,19+.32*wave,-11,15+.75*wave,-17]:
+      const points=baby?(style==='side'?[13,2,17+.3*wave,-5,13+.68*wave,-10]:
+        style==='hook'?[-7,-7,-3+.52*wave,-18,6+.78*wave,-15]:
+        [13,-3,20+.42*wave,-13,14+.62*wave,-18-.25*wave]):
+        style==='side'?[13,1,19+.32*wave,-11,15+.75*wave,-17]:
         style==='hook'?[-12,-15,-8+.4*wave,-28,6+wave,-26+.45*wave]:
         [15,-13,11+.42*wave,-25,7+wave,-29-.35*wave];
       const d=new Path2D();d.moveTo(0,0);d.bezierCurveTo(...points);
-      const width=fluff?15:10.2, col=point?mark:patch?'#5b5052':fur;
+      const width=baby?8.95:fluff?15:10.2, col=point?mark:patch?'#5b5052':fur;
       paint(d,null,ink,width+weight*2);paint(d,null,col,width);
       if (style==='up' && stripe && !point && !patch) {
         local(.18*wave,0,.008*wave);
         paint('M4 -11 Q7 -9.8 10.6 -8.6 M5.6 -17 Q9 -16 12.7 -16',null,mark,2.5);
         ctx.restore();
       }
-      if (boots||patch||tux) {
+      if (baby||boots||patch||tux) {
         stamp(points[4],points[5],width/2,width/2,milk);
       }
       ctx.restore();
@@ -1033,7 +1159,7 @@ var drawCat = (() => {
       ctx.restore()
     }
     function costume(){
-      if(baby){star(0,-10,1.05);return}
+      if(baby){star(0,-11,1.15);return}
       if(role==='knight'){
         // Curved plume, polished casque and a raised visor.
         local(0,-.9,0,1.065);
@@ -1100,9 +1226,12 @@ var drawCat = (() => {
       const faceInk=coat==='black'?'#fff1dc':point?'#3f2618':ink;
       const round=cat.eyes==='blue'||cat.eyes==='green'||tux||point;
       for (const sign of [-1,1]) {
-        local(11.25*sign,0);
+        local((baby?10.85:11.25)*sign,0);
         if(sign<0)ctx.scale(-1,1);
-        if(content)stamp(4.6,4.6,3.45,1.84,point||coat==='black'?'#ffafa997':'#ff978594',-.1);
+        if(baby){
+          stamp(5.9,5,3.83,2.05,content?'#ff958b':'#ffb19f',-.09);
+          stamp(5.45,4.54,.86,.55,'#ffdfcc');
+        }else if(content)stamp(4.6,4.6,3.45,1.84,point||coat==='black'?'#ffafa997':'#ff978594',-.1);
         if(nap||pose==='loaf'||slowBlink&&dip>.16||limp&&tuck>=.38) paint('M-3.3 0 Q0 2.1 3.3 0',null,faceInk,1.58);
         else if(sleepy||sleepyHold||squirm) {
           const open=squirm?.8:sleepyHold?.26+.21*cos(length*2.1):.19+.58*ease01(1.03-sleepyDip*1.23);
@@ -1118,7 +1247,7 @@ var drawCat = (() => {
           paint('M-3.7 .4 L3.6 -2 Q3.8 3.2 .5 3.2 Q-2.7 3 -3.7 .4Z',faceInk,null);
           paint('M-3.8 .4 L3.9 -2',null,faceInk,1.2);
         } else {
-          const r=(baby?3.79:round?3.18:2.9)+follow*.44+(pounce||peek ? .46 : 0)+.45*catchUp;
+          const r=(baby?4.62:round?3.18:2.9)+follow*.44+(pounce||peek ? .46 : 0)+.45*catchUp;
           if(catchUp)ctx.translate(-sign*1.54*catchUp,-1.46*catchUp);
           if(peek)ctx.translate(sign*(tuck*2.5-1.6*reach),-reach*.62-tuck*.81);
           if(wiggle)ctx.translate(-sign*fidget*1.8,-.5);
@@ -1128,12 +1257,19 @@ var drawCat = (() => {
           if(glance)ctx.translate(sign*1.65*behind,-.84*behind);
           if(coat==='black') stamp(0,0,r+.55,r+.85,'#eac18c');
           stamp(0,0,r,r+(round?.52:0),'#392218');
-          if(round) stamp(0,1.73,2.05,1.43,iris[cat.eyes]||(point?iris.blue:iris.amber));
-          stamp(-sign*.94,-1.28,.91,.98,'#fffef9');
+          if(baby){
+            stamp(0,2.1,3.29,2.13,'#77afbd');
+            stamp(0,1.13,3.33,1.82,'#392218');
+            stamp(-sign*1.48,-1.76,1.49,1.49,'#fffef9');
+            stamp(sign*1.32,2.34,.72,.72,'#fffef9');
+          }else{
+            if(round) stamp(0,1.73,2.05,1.43,iris[cat.eyes]||(point?iris.blue:iris.amber));
+            stamp(-sign*.94,-1.28,.91,.98,'#fffef9');
+          }
         }
         ctx.restore();
       }
-      local(0,3);
+      local(0,baby?3.8:3);
       if(curled||slowBlink||sniff||limp||wiggle||pounce||peek||catchUp){
         stamp(0,-.64-inhale*.95,1.1+inhale*.46,.72+.32*inhale,faceInk);
         paint('M-1.9 1.84 L1.9 1.84',null,faceInk,1.24);
@@ -1149,19 +1285,54 @@ var drawCat = (() => {
           ctx.restore();
         }
         paint('M-4.65 -.6 C-5 2.4 -.5 2.8 0 -.8 C.2 2.5 4.7 2.6 4.65 -.6',null,faceInk,1.72);
+        if(baby)paint('M-1.51 -1.95 Q0 -2.95 1.51 -1.95 Q.17 .79 -1.51 -1.95Z','#ff947b',ink,.74);
       }
       ctx.restore();
       if (ginger) stamp(18.2,4,2.1,1.52,milk);
-      if (baby)for(const s of [-1,1])stamp(17*s,4,2.6,1.5,'#ffa692');
+    }
+    // Low, rounded ears, tiny tufts and a broad soft jaw distinguish
+    // the kitten at room scale. The cheeks stay clear of the toes.
+    function kittenFace(x,y,angle,size,full,away,twitch) {
+      const flat=warn||wiggle&&tuck<.37;
+      const ears=flat?
+        'Q-35 -15 -12 -15 Q0 -21 12 -15 Q35 -15 21 -6':
+        'C-24 '+(-21+4*twitch)+' -18 '+(-25+2*twitch)+' -9 -16 '+
+        'Q-5 -17 -4 -17 Q-4 -20 1 -20 L.1 -18 Q5 -19 9 -16 C18 -25 24 -21 21 -6';
+      const round=new Path2D('M-21 -6 '+ears+' C31 10 22 17 0 17 C-22 17 -31 10 -21 -6Z');
+      paint(round,fur,null);
+      under(round,()=>{
+        if(!flat&&!away)for(const sign of [-1,1]){
+          local(0,sign<0?2.8*twitch:0);
+          ctx.scale(sign,1);
+          paint('M12 -14 Q20 -23 19 -8 Q16 -12 12 -14Z','#ffb09c',null);
+          ctx.restore();
+        }
+        if(!away){
+          paint('M-27 8 Q-19 13 -12 7 Q-5 0 0 1 Q5 0 12 7 Q19 13 27 8 L27 20 H-27Z','#fffdf5',null);
+          const side=glance?-2+6*behind:peek?2.4*tuck-2.3*reach*(1-tuck):sniff?-3*sniffDip:full?0:-1.6;
+          local(side,1.4-(nuzzle?2.4*ease01(age/.5):lean?2.2*rubIn:0));
+          expression();ctx.restore();
+        }
+        ripple(x,y,angle,size,true);
+      });
+      paint(round,null,ink,1.65);
+      if(!away)accessory();
     }
     // Partial outline on the walking head makes the cheek flow into the body.
     function face(x,y,angle=0,size=1,full=false,away=false) {
+      if(baby){
+        size*=1.245;
+        y-=curled?6.35:knead?6.82:5.4;
+      }
       const touch=pressure(x,y,24,20);
-      local(x,y+2.5*touch,angle+(touch?Math.tanh((x-stroke.x)/15)*touch*.108:0),size*(baby?1.095:1));
+      local(x,y+2.5*touch,angle+(touch?Math.tanh((x-stroke.x)/15)*touch*.108:0),size);
       if(touch>.015)ctx.scale(1+.027*touch,1-.049*touch);
       if(!away)bib();
       const twitch=sniff?sniffDip*(1.25-.87*inhale):curled?-.39:sin(11*t+phase)*pow(max(0,cos((quiet?.57:1.68)*t+phase)),12)*(quiet?.47:1);
-      const earH=baby?-18:point?-24:-21;
+      if(baby){
+        kittenFace(x,y,angle,size,full,away,twitch);ctx.restore();return;
+      }
+      const earH=point?-24:-21;
       const ears='C-22 -13 -32 -9 -29 -15 Q-28 -20 -7 -15 Q-1 -16 5 -15 Q32 -21 29 -13 L21 -8';
       const top=warn||wiggle&&tuck<.37&&cat.hat!=='bucket'?ears:('C-15 '+(earH-4+twitch*5)+' -11 '+(earH-1+twitch*4)+' -4 -16 Q0 -16 5 -15 C16 '+(earH-4)+' 18 '+(earH-2)+' 22 -7');
       const d=new Path2D('M-6 16 Q-28 14 -25 0 Q-24 -6 -19 -10 '+top+(fluff?'Q30 3 25 4 L27 8 L23 8 L23 11 L19 11':' Q29 6 21 11')+(full?' Q15 17 -6 16Z':''));
@@ -1204,7 +1375,7 @@ var drawCat = (() => {
       });
     }
     // Cuddles and kneading have their own bends but share the cat's leg width.
-    const legWidth=height>15?4.75:height>8?5.05:5.25;
+    const legWidth=baby?4.77:height>15?4.75:height>8?5.05:5.25;
     function leg(x,y,fx,fy,far=false,bend=0,pressure=0) {
       const w=legWidth;
       const paw=w+.45+pressure*.62, c=far?shade:fur;
@@ -1298,13 +1469,13 @@ var drawCat = (() => {
       const wave=.5-.5*cos(huggingTime*3.24);
       const dangleX=7.5*swing-6.5*twist+2*watch;
       const dangleY=-23-3.65*twist+3.5*settle+4.2*stretchOut-4*bundle;
-      const rearX=gait.stride*.75-17;
+      const rearX=chestX-1+gait.stride*.75;
       const hipX=catchUp?mix(6,rearX,balance):mix(dangleX,rearX,balance);
       const hipY=catchUp?mix(-19,h,balance)+dip:mix(dangleY,h,balance)+dip*.69;
-      const neckX=mix(catchUp?7.5:2*twist,-16,unfold);
+      const neckX=mix(catchUp?7.5:2*twist,chestX,unfold);
       const neckY=mix(catchUp?-55:-44+.41*breath,h,lower)+dip;
       const bend=Math.sin(unfold*PI);
-      const headX=mix(catchUp?15:1.2*swing-3+5*twist-4*watch+2*squirm,-24,unfold);
+      const headX=mix(catchUp?15:1.2*swing-3+5*twist-4*watch+2*squirm,faceX,unfold);
       const headY=mix(catchUp?-60:-64-.47*breath+(2.3+1.8*wave)*twist+
         3.1*stretchOut+1.8*bundle-2*watch-(peek||wiggle?2.8*tuck:0),h-8,lower)+dip;
       const angle=mix(catchUp?.41:-.045*sway+.09*drag-(.17+.11*wave)*twist+.16*stretchOut-
@@ -1316,7 +1487,7 @@ var drawCat = (() => {
           toeBeans(hipX+(far?-8:7)+twist,hipY+(far?13:12),far?2.83:-2.89,far?.83:.79);
           return
         }
-        const footX=mix(catchUp?(far?-3:20):dangleX+(far?-10:10)+5*swing+(far?7:3)*twist+5*squirm,far?16:33,catchUp?balance:feet);
+        const footX=mix(catchUp?(far?-3:20):dangleX+(far?-10:10)+5*swing+(far?7:3)*twist+5*squirm,rearToe(far),catchUp?balance:feet);
         const raised=snug?dangleY+15:hipLift+(far?kick-6*twist:-kick-7*twist);
         const footY=mix(raised,far?-2.55:0,feet);
         const shoulderX=hipX+(far?-1:1)*mix(8,2.6,unfold);
@@ -1331,7 +1502,7 @@ var drawCat = (() => {
         const rootY=neckY+mix(-6,far?-2.55:5,unfold);
         const swingX=side>0?2.8*swing-1.4*twist-4.3*bundle*(1-tuck)-7*squirm:
           2*swing-4*twist+4*bundle*(1-tuck)-17*watch-5*squirm;
-        const fx=mix(side*13+swingX+side*3.9*twist,far?-25:-9,unfold);
+        const fx=mix(side*13+swingX+side*3.9*twist,foreToe(far),unfold);
         const fy=mix(down+side*(.8*sway+4*squirm+9*watch)+(side===1?-9*watch:0),
                      far?-2.55:0,catchUp?unfold:ease01((p-(far?.13:.18))/.54));
         if(unfold<.02){
@@ -1342,7 +1513,7 @@ var drawCat = (() => {
         const side=far?1:-1;
         // Both paws lift with different timing, before closing on the string.
         const v=ease01((up-(far?0:.06))/(far?.95:.94));
-        const x=mix(far?-25:-9,-18+side*7,v)-sin(PI*v)*(far?18:30);
+        const x=mix(foreToe(far),-18+side*7,v)-sin(PI*v)*(far?18:30);
         const y=mix(far?-6.5:-4,-84,v);
         const a=new Path2D();
         a.moveTo(neckX+side*(6+4*v),neckY+10);
@@ -1352,7 +1523,7 @@ var drawCat = (() => {
       }
       const end=hipX+17,fore=neckY,rear=hipY,left=neckX-13;
       tail(hipX+mix(catchUp?4:2,9,unfold),hipY+mix(4,-5,unfold),
-           mix(catchUp?1.17:1.31-.28*swing+.41*twist,.17*sway-.14,unfold),'up');
+           mix((catchUp?1.17:1.31-.28*swing+.41*twist)-(baby?.51:0),.17*sway-.14,unfold),'up');
       if(catchUp)grab(true);
       else if(unfold>=.57)front(true);
       if(catchUp||land>=.15)hind(true);
@@ -1369,7 +1540,7 @@ var drawCat = (() => {
       torso.quadraticCurveTo(left-mix(7,1,u),fore+mix(13,8,u),left-3*base,fore-1);
       paint(torso,fur);
       under(torso,()=>{
-        if(socks||patch)stamp(mix(hipX*.62,neckX,u),mix(hipY-9,fore+17,u),mix(11.8,16,u),mix(20,13,u),milk,(-.27*swing+.37*twist)*base);
+        if(socks||patch||baby)stamp(mix(hipX*.62,neckX,u),mix(hipY-9,fore+17,u),mix(11.8,16,u),mix(20,13,u),milk,(-.27*swing+.37*twist)*base);
         if(patch){stamp(hipX+6,rear-1,12,12,'#555059');stamp(0,fore-12,13,12,mark)}
         if(stripe){
           local(hipX,hipY);ctx.globalAlpha=base;
@@ -1513,7 +1684,7 @@ var drawCat = (() => {
       const coil=3.9*wind-5*pointOut;
       const chest=-height*.57-16+1.4*crouch+.4*breath;
       const hip=-height*.67-15;
-      tail(29,hip-4,.37+.18*wind+.19*sin(t*3.5+phase)-.23*pointOut);
+      tail(baby?26:29,hip-4,(baby?.08:.37)+.18*wind+.19*sin(t*3.5+phase)-.23*pointOut);
       groundedLeg(false,true,21,hip,18,-2);
       groundedLeg(true,true,-19+coil,chest+3,-25,-1);
       local(coil*.55,chest,.035*coil);
@@ -1532,7 +1703,7 @@ var drawCat = (() => {
         paint(h,null,ink,14.3);paint(h,null,fur,10.8);
         stamp(px,py,5.85,5.32,socks?milk:point?mark:fur,.1*wind);
       }
-      face(-20+coil,chest-8+look+.3*pointOut-.87*wind,
+      face((baby?-14:-20)+coil,chest-8+look+.3*pointOut-.87*wind,
            -.10*focusY+.065*wind-.045*pointOut,1.01);
     } else if(stretch) {
       const hip=-height-17-2*breath, torso=new Path2D();
@@ -1584,8 +1755,8 @@ var drawCat = (() => {
       const launch=pounce?ease01((age-.22)/.24)*(1-ease01((age-.72)/.45)):0;
       const airborne=pounce?sin(PI*clamp01((age-.24)/.22)):0;
       const sink=pounce?ease01((age-.43)/.11)*(1-ease01((age-.54)/.23)):0;
-      const shoulder=-16*side+3*coil-11*launch+2*rubIn-3*sniffDip;
-      const hip=(gait.stride*.75-17)*side+2*coil-9*launch;
+      const shoulder=chestX*side+3*coil-11*launch+2*rubIn-3*sniffDip;
+      const hip=(chestX-1+gait.stride*.75)*side+2*coil-9*launch;
       const bank=slope*amount;
       const backY=center-7.8*bank+3*coil-9*airborne+sink-2.2*rubIn;
       const neckY=center+6.2*bank+6*coil-12*airborne+3*launch+2*sink+5*sniffDip-1.5*rubIn;
@@ -1593,7 +1764,7 @@ var drawCat = (() => {
       const away=toward<-.49;
       function foot(front,far){
         const p=front&&far?gait:pawCycle(cat.legs,distance,front,far);
-        const lane=front?(far?-25:-9):(far?16:33);
+        const lane=front?foreToe(far):rearToe(far);
         const track=(far?-1:1)*depth*9.1;
         const gap=far?-2.55:0;
         const contact=groundPaw(p,slope,far);
@@ -1618,15 +1789,15 @@ var drawCat = (() => {
         groundedLeg(front,far,root,sy,x,y,p.flex*amount,p.swing,side);
       }
       function head(){
-        if(sniff)return face(-24-4*sniffDip,center-8+(height+3.8)*sniffDip-1.4*inhale,
+        if(sniff)return face(faceX-4*sniffDip,center-8+(height+3.8)*sniffDip-1.4*inhale,
                              -.28*sniffDip-.044*inhale,1,true);
-        if(lean)return face(-24+6*rubIn,center-8-5*rubIn,.37*rubIn,1.02,true);
-        if(pounce)return face(shoulder-8+4*launch,neckY-8+3*coil-1.2*airborne,
+        if(lean)return face(faceX+6*rubIn,center-8-5*rubIn,.37*rubIn,1.02,true);
+        if(pounce)return face(shoulder+(faceX-chestX)+4*launch,neckY-8+3*coil-1.2*airborne,
                               -.16*coil+.12*airborne-.1*launch,1,true);
-        if(glance)return face(-24+12*behind,center-8-11*behind,-.15*behind+.06*sin(7*age),1,true);
+        if(glance)return face(faceX+12*behind,center-8-11*behind,-.15*behind+.06*sin(7*age),1,true);
         const nod=eat?height+5+1.3*sin(t*13):4.1*dip;
         const yaw=eat?-.22:.035*sway-.16*dip;
-        const x=-24*side+weightShift*.4-strike*3-1.6*dip;
+        const x=faceX*side+weightShift*.4-strike*3-1.6*dip;
         const y=center-8+nod-.79*bob*amount+5*bank+Math.min(0,toward)*8-tilt*3*amount;
         face(x,y,amount*(.015*sin(2*step-.25)+.2*tilt)+(1-amount)*yaw,1,eat||depth>.5,away);
       }
@@ -1658,7 +1829,7 @@ var drawCat = (() => {
       }
       local(0,0,roll);paint(body,fur);
       under(body,()=>{
-        if(!away&&(socks||patch))stamp(shoulder,fore+17,16,13,milk);
+        if(!away&&(socks||patch||baby))stamp(shoulder,fore+17,16,13,milk);
         if(patch){stamp(0,center-12,13,12,mark);stamp(hip+6,rear-1,12,12,'#555059')}
         if(stripe)for(const i of [-1,0,1]){
           const xx=hip*.62+i*(8-depth*2.2);
@@ -1687,8 +1858,10 @@ var drawCat = (() => {
 
 ;
 // 貓咪小日子 · 笑眼小屋 | All timers are absolute wall-clock timestamps.
+// maxCats is the original save ceiling. Old families retain every extra cat
+// in foster care, but new arrivals use the purchased capacity plus one place.
 const storageKey='cat-little-life.smiles.v1', maxCats=20;
-const roomSize=6, saveVersion=3, retiredThemes=['inn','sea'];
+const roomSize=6, maxHomeSlots=12, marketSlots=6, saveVersion=4, retiredThemes=['inn','sea'];
 const coatNames={ginger:'橘糖',white:'白雪',smoke:'藍灰',tux:'禮服',point:'暹羅',calico:'三花',black:'黑芝麻',cream:'杏仁'};
 const patternNames={plain:'原色',stripes:'虎斑',socks:'白襪'},eyeNames={amber:'琥珀',blue:'晴藍',green:'翡翠'},legNames={short:'短腳',normal:'標準',long:'長腳'};
 const traits=['親人','好奇','慢熱'],coatKeys=Object.keys(coatNames),markKeys=Object.keys(patternNames);
@@ -1712,6 +1885,10 @@ const coatLore={
  cream:'好似舊啱啱出爐嘅麵包。搓兩搓，仲會搓返你。'
 };
 const costumes=Object.keys(roles).filter(k=>k!=='plain');
+const starsByForm={plain:1,stripes:2,socks:2,chef:3,pirate:3,knight:4,witch:4,egypt:5,astronaut:5};
+function rarity(key){return starsByForm[key.split('-')[1]]}
+const albumKeys=coatKeys.flatMap(coat=>markKeys.concat(costumes).map(k=>coat+'-'+k));
+const costumeDraw=costumes.flatMap(k=>Array([0,0,0,6,3,1][starsByForm[k]]).fill(k));
 const isKitten=c=>c.adult>0;
 const buyers=['花店阿晴','茶餐廳波叔','插畫師阿澄','麵包師傅小麥','電車迷阿樂','圖書館慧姨','花農冬冬','攝影師小瞳'];
 const merchandise={
@@ -1746,9 +1923,10 @@ function surprise(s,parents=[]){
  const costumesInFamily=parents.map(c=>c.role).filter(k=>costumes.includes(k));
  if(costumesInFamily.length&&Math.random()<.33)return roll(costumesInFamily);
  const first=s.roles.length===1&&!s.cats.some(c=>c.role!=='plain')&&!s.nursery?.cat?.role;
- if(!first&&Math.random()<.35)return 'plain';
- const unseen=costumes.filter(k=>!s.roles.includes(k));
- return roll(unseen.length&&Math.random()<.48?unseen:costumes)
+ // A first costume is guaranteed. Later non-inherited rolls have a 35%
+ // costume chance. Within the costume pool 3, 4 and 5 stars weigh 6:3:1.
+ if(!first&&Math.random()<.65)return 'plain';
+ return roll(costumeDraw)
 }
 // The gifts follow seven claimed days. A missed day never resets a player's card.
 const dailyGifts=[150,180,0,200,220,250,0];
@@ -1765,7 +1943,7 @@ function claimGift(s){
 }
 function fresh(){
  const s={version:saveVersion,seq:1,cats:[],archive:[],arrivals:[],grown:[],sold:[],roles:['plain'],coins:1280,daily:'',sound:true,music:true,room:'sun',toy:'ball',house:'strawberry',housePos:[73,344],active:1,inRoom:[],positions:{},nursery:null,seen:[],owned:['sun','ball','wand','pom','strawberry','none','bucket'],tin:3,fishmeal:0,meal:'tin',last:Date.now(),help:true};
- s.stamps=0;s.tickets=0;
+ s.stamps=0;s.tickets=0;s.homeSlots=roomSize;s.album=[];s.unread=[];
  const starters=[
  ['橘子','ginger','stripes','short','親人',true,65,'bucket','amber'],
  ['豆花','white','plain','normal','親人',false,55,'','blue'],
@@ -1778,18 +1956,45 @@ function fresh(){
  }
  return s;
 }
+function albumCards(c){
+ const keys=[c.coat+'-'+c.pattern];
+ if(c.role&&c.role!=='plain')keys.push(c.coat+'-'+c.role);
+ return keys
+}
 function discover(s,c,reward=true){
  if(isKitten(c))return false;
  if(c.role&&!s.roles.includes(c.role))s.roles.push(c.role);
+ for(const key of albumCards(c))if(!s.album.includes(key)){
+  s.album.push(key);
+  if(reward)s.unread.push(key)
+ }
  let code=c.coat+'-'+c.pattern;
  if(s.seen.includes(code))return false;
  s.seen.push(code);if(reward)s.coins+=60;return true
+}
+function capacity(s){return s.homeSlots}
+function canWelcome(s){return s.cats.length+Number(!!s.nursery)<=capacity(s)}
+function expandCost(s){
+ return capacity(s)<maxHomeSlots?500+250*(capacity(s)-roomSize):0
+}
+function fillHome(s){
+ for(const c of s.cats){
+  if(s.inRoom.length>=capacity(s))break;
+  if(!s.inRoom.includes(c.id))s.inRoom.push(c.id)
+ }
+}
+function expandHome(s){
+ const fee=expandCost(s);
+ if(!fee||s.coins<fee)return false;
+ s.coins-=fee;s.homeSlots++;
+ fillHome(s);
+ return true
 }
 // The roster owns every cat. Only a player-selected swap can displace a visible one.
 function focusCat(s,c,replaceId){
  if(!s.cats.includes(c))return false;
  if(!s.inRoom.includes(c.id)){
-  if(s.inRoom.length<roomSize)s.inRoom.push(c.id);
+  if(s.inRoom.length<capacity(s))s.inRoom.push(c.id);
   else{
    const slot=s.inRoom.indexOf(replaceId);
    if(slot<0)return false;
@@ -1804,9 +2009,36 @@ function setCatPosition(s,id,x,y){
  s.positions[id]=[clamp(x,35,365),clamp(y,155,585)];
  return true
 }
+// Preserve outstanding offers even when the previous store had more than
+// six cats listed. Only migrated listings can occupy overflow slots.
+function upgradeHome(next,legacyOffers=[]){
+ try{
+  next.homeSlots=roomSize;
+  let slot=0;
+  next.cats=next.cats.map(c=>{
+   if(c.listing===undefined)return c;
+   const listing={...c.listing,slot:slot++};
+   if(listing.slot>=marketSlots)listing.legacy=true;
+   return {...c,listing}
+  });
+  // Older versions recorded colours and roles separately. Only recover
+  // combinations we can actually prove from living or archived adults.
+  const cards=new Set(next.seen);
+  for(const c of [...next.cats,...next.archive]){
+   if(!isKitten(c))for(const key of albumCards(c))cards.add(key)
+  }
+  next.album=[...cards];next.unread=[];
+  return validSave(next,legacyOffers)
+ }catch{return false}
+}
 // Check old room membership before discarding it. Keep the visible group in
 // order and fill vacancies from the roster. Never overwrite an invalid save.
 function upgradeSave(s){
+ if(s?.version===3){
+  const next={...s,version:saveVersion};
+  if(upgradeHome(next))Object.assign(s,next);
+  return s
+ }
  if(!s||![1,2].includes(s.version))return s;
  if(!Array.isArray(s.cats)||!s.cats.length||s.cats.length>maxCats||
     !Array.isArray(s.inRoom)||!s.inRoom.includes(s.active)||
@@ -1845,14 +2077,15 @@ function upgradeSave(s){
  };
  next.cats=s.cats.map(c=>legacyCat(c));
  if(s.nursery?.cat)next.nursery={...s.nursery,cat:legacyCat(s.nursery.cat,true)};
- if(!validSave(next,offers.map(c=>({...c,role:'plain'}))))return s;
+ if(!upgradeHome(next,offers.map(c=>({...c,role:'plain'}))))return s;
  delete s.rooms;delete s.roomIndex;delete s.offers;
  Object.assign(s,next);
  return s
 }
 function drawStar(s,now=Date.now(),useTicket=false){
- if(s.cats.length+Number(!!s.nursery)>=maxCats||(useTicket?!s.tickets:s.coins<100))return null;
- const c=makeCat(s,{trust:40,role:surprise(s)});
+ if(!canWelcome(s)||(useTicket?!s.tickets:s.coins<100))return null;
+ const r=Math.random(),pattern=r<.6?'plain':r<.8?'stripes':'socks';
+ const c=makeCat(s,{trust:40,role:surprise(s),pattern});
  c.adult=now+60000;
  if(useTicket)s.tickets--;else s.coins-=100;
  s.cats.push(c);focusCat(s,c);
@@ -1878,7 +2111,7 @@ function catPairIssue(c){
 }
 function pairIssue(s,a,b){
  if(s.nursery)return '有小貓就快出世喇';
- if(s.cats.length>=maxCats)return '屋企已經住滿貓咪';
+ if(!canWelcome(s))return '暫託已滿，擴屋或賣出成貓先啦';
  if(!s.cats.includes(a)||!s.cats.includes(b)||a.female===b.female||a.id===b.id)return '揀一隻女仔同一隻男仔';
  if(related(s,a,b))return '同一家族嘅貓咪唔可以配對';
  const issue=catPairIssue(a)||catPairIssue(b);
@@ -1907,15 +2140,20 @@ function saleIssue(s,c){
  if(!s.cats.includes(c))return '請揀自己嘅貓咪';
  if(c.listing)return '已經掛咗牌';
  if(isKitten(c))return '等佢大個先啦';
+ if(!s.inRoom.includes(c.id))return '接返屋企先啦';
  if(s.nursery?.cat.parents.includes(c.id))return '等小貓出世先啦';
  if(!s.cats.some(b=>b!==c&&!b.listing))return '屋企要留低最少一隻貓';
+ if(s.cats.filter(b=>b.listing).length>=marketSlots)return '擺檔位已滿';
  return ''
 }
-function listCat(s,c,now=Date.now()){
+function listCat(s,c,now=Date.now(),slot){
  if(saleIssue(s,c))return false;
+ const occupied=new Set(s.cats.filter(c=>c.listing).map(c=>c.listing.slot));
+ if(slot===undefined){slot=0;while(occupied.has(slot))slot++}
+ if(!Number.isInteger(slot)||slot<0||slot>=marketSlots||occupied.has(slot))return false;
  const u=Math.random();
  const wait=u<.2?0:u<.6?1+Math.floor((u-.2)*150):61+Math.floor((u-.6)*8850);
- c.listing={at:now,due:now+1000*wait,price:salePrice(c),buyer:roll(buyers)};
+ c.listing={slot,at:now,due:now+1000*wait,price:salePrice(c),buyer:roll(buyers)};
  return true
 }
 function cancelSale(s,c,now=Date.now()){
@@ -1937,7 +2175,7 @@ function settleSales(s,now){
  s.arrivals=s.arrivals.filter(a=>!leaving.has(a.id));
  s.grown=s.grown.filter(a=>!leaving.has(a.id));
  s.inRoom=s.inRoom.filter(id=>!leaving.has(id));
- for(const c of s.cats)if(s.inRoom.length<roomSize&&!s.inRoom.includes(c.id))s.inRoom.push(c.id);
+ fillHome(s);
  if(leaving.has(s.active))s.active=s.inRoom[0];
  // Keep every ancestor back to generation one, as well as all receipts awaiting
  // acknowledgement. Unrelated cats no longer needed can leave local storage.
@@ -2007,8 +2245,9 @@ function validSave(s,legacyOffers=[]){
     const c=archived.get(a.id);
     return c&&a.name===c.name&&buyers.includes(a.buyer)&&a.price===salePrice(c)
   }))return false;
-  if(s.rooms!==undefined||s.roomIndex!==undefined||!unique(s.inRoom,roomSize)||
-     s.inRoom.length!==Math.min(roomSize,s.cats.length)||!s.inRoom.includes(s.active)||
+  if(!count(s.homeSlots,maxHomeSlots)||capacity(s)<roomSize)return false;
+  if(s.rooms!==undefined||s.roomIndex!==undefined||!unique(s.inRoom,capacity(s))||
+     s.inRoom.length!==Math.min(capacity(s),s.cats.length)||!s.inRoom.includes(s.active)||
      !s.inRoom.every(id=>residents.has(id)))return false;
   if(!s.positions||typeof s.positions!=='object'||Array.isArray(s.positions))return false;
   for(const [key,pos] of Object.entries(s.positions)){
@@ -2027,13 +2266,27 @@ function validSave(s,legacyOffers=[]){
   if(!s.seen.every(v=>coatKeys.some(k=>markKeys.some(m=>k+'-'+m===v))))return false;
   if(!unique(s.roles,Object.keys(roles).length)||!s.roles.includes('plain')||
      !s.roles.every(k=>Object.hasOwn(roles,k)))return false;
+  if(!unique(s.album,albumKeys.length)||!unique(s.unread,s.album.length)||
+     !s.unread.every(k=>s.album.includes(k))||!s.seen.every(k=>s.album.includes(k)))return false;
+  for(const key of s.album){
+   if(!albumKeys.includes(key))return false;
+   const [coat,form]=key.split('-');
+   if(markKeys.includes(form)){if(!s.seen.includes(key))return false}
+   else if(!s.roles.includes(form)||!s.seen.some(k=>k.startsWith(coat+'-')))return false
+  }
+  const occupied=new Set();
   for(const c of family.values()){
    if(isKitten(c)){
     if(!residents.has(c.id))return false
-   }else if(!s.roles.includes(c.role)||!s.seen.includes(c.coat+'-'+c.pattern))return false;
+   }else if(!s.roles.includes(c.role)||!albumCards(c).every(k=>s.album.includes(k)))return false;
    const post=c.listing;
    if(post!==undefined&&(!post||!residents.has(c.id)||isKitten(c)||post.price!==salePrice(c)||
       !buyers.includes(post.buyer)||!num(post.at)||!num(post.due)||post.due<post.at||post.due-post.at>3600000))return false
+   if(post){
+    if(!count(post.slot,maxCats-2)||occupied.has(post.slot)||
+       (post.slot>=marketSlots?post.legacy!==true:post.legacy!==undefined))return false;
+    occupied.add(post.slot)
+   }
   }
 
   const all=s.cats.concat(s.archive,legacyOffers,s.nursery?[s.nursery.cat]:[]);
@@ -2068,6 +2321,103 @@ function validSave(s,legacyOffers=[]){
 }
 
 ;
+// Each volume is ordered by rarity. Each entry gets its own story, even within a coat.
+const albumStyles=['plain','stripes','socks','chef','pirate','knight','witch','egypt','astronaut'];
+const albumStories={
+ ginger:[
+ '聽唔到自己個名，聽到隔籬屋開罐頭。',
+ '打橫瞓喺多士爐旁邊。今朝有人搽咗牛油喺佢背脊。',
+ '對白襪日日都換。你唔見咗嗰幾對就係咁解。',
+ '整咗十二個蛋撻，出爐得十一個。鬚邊有啲證據。',
+ '藏寶圖畫到好仔細，終點係雪櫃第二格。',
+ '拔唔出石中劍，順手拔走咗隔籬串魚蛋。',
+ '話要變走你嘅煩惱。變走咗你份雞髀飯。',
+ '金字塔本來係方形。佢喺四邊磨咗幾年爪。',
+ '第一次登月就報告，個鹹蛋黃冇乜味。'
+ ],
+ white:[
+ '趁你着黑衫，幫你織多件白色冷衫。',
+ '喺被窩入面扮斑馬，等咗成晚都冇人過馬路。',
+ '有個秘密。其實著緊四隻襪，你睇唔到啫。',
+ '最叻打蛋白。試過成隻跌咗落去，攪咗三圈先畀人發現。',
+ '出海第一日，個個見到佢企上桅杆就以為投降。',
+ '巡完雪山返到城堡，守衛淨係見到頂頭盔飄過。',
+ '想落雪，唸錯咒語。成間屋落咗半個鐘椰絲。',
+ '陪法老玩捉迷藏，匿喺繃帶堆入面瞓到今日。',
+ '執行太空任務期間，全船人用咗半日先搵齊佢同一袋棉花糖。'
+ ],
+ smoke:[
+ '望住窗外好似有心事。其實計緊仲有幾耐開飯。',
+ '扮百葉簾扮得太似。有人拉佢條尾想睇風景。',
+ '出門口踩咗兩嚿雲返嚟。落雨嗰日，行到邊濕到邊。',
+ '焗燶咗個蛋糕，企喺旁邊扮一縷輕煙。',
+ '每次出海都撞正大霧。後來先知佢坐咗喺望遠鏡前面。',
+ '鎧甲同毛一樣色。去沖涼先發現今日冇着過。',
+ '識得召喚雷聲。靠近啲聽，原來佢打緊鼻鼾。',
+ '人哋考古掘到石像，掃走啲塵，佢打咗個乞嗤。',
+ '返到地球重咗半斤，堅持話係月球啲塵。'
+ ],
+ tux:[
+ '晚晚着禮服出席凌晨三點嘅走廊短跑賽。',
+ '返工第一日就升咗做經理，因為全間公司得佢打呔。',
+ '白手套一塵不染。因為碗永遠都係你洗。',
+ '每道菜都配一杯水。上菜之前會親手推跌杯水。',
+ '船長堅持晚宴要着正裝。結果成艘船得佢有飯食。',
+ '負責保護公主對玻璃鞋。夜晚十二點準時推落樓梯。',
+ '表演大變活兔，變咗隻拖鞋。全場最開心係隻狗。',
+ '收到舞會請帖，行咗三千年，去到啱啱好食散席糖。',
+ '參加銀河晚宴，條煲呔飄咗去土星做光環。'
+ ],
+ point:[
+ '話自己係咖啡拉花師傅，證據就印咗喺塊面度。',
+ '去茶餐廳叫凍鴛鴦，侍應問佢點解自己帶埋飲管。',
+ '只肯踩暖地板，去到雪櫃門口要人抱過去。',
+ '嘗試發明無咖啡因咖啡。端咗杯暖水出嚟。',
+ '攞咗個椰殼做船。航行紀錄由浴缸左邊去到右邊。',
+ '戴住面罩潛入皇宮，除低面罩都仲係戴住面罩。',
+ '沖咗杯隱形藥水。搵唔返隻杯，暫時未知成唔成功。',
+ '日日去獅身人面像下面等。佢以為嗰隻係佢爸爸。',
+ '火箭剩返一格油，佢話落下一個站飲杯奶茶先。'
+ ],
+ calico:[
+ '揀毛色嗰日，佢喺每張色辦都蓋咗個腳印。',
+ '去畫班做模特兒，畫到一半轉身，成班要重新畫過。',
+ '四隻襪摺成兩對。點解仲係有一隻多出嚟？',
+ '三色雪糕專家。三球都係吞拿魚味。',
+ '眼罩跌咗落海，船員過咗半年先發現。',
+ '帶咗三支旗去比武，唔記得自己代表邊一國。',
+ '想將彩虹收埋喺袋，收得三隻色就夠鐘食飯。',
+ '幫神殿幅壁畫補色，瞓醒發現自己畀人裱咗起身。',
+ '外星人收到第一張地球相。係佢貼住鏡頭嘅半邊面。'
+ ],
+ black:[
+ '夜晚最鍾意玩捉迷藏，一眨眼就變成兩粒燈膽。',
+ '話身上啲間條係限量版。要開閃光燈先驗到貨。',
+ '熄咗燈，走廊有四粒棉花糖自己行緊路。',
+ '炭燒專家。每次開爐，都有人想夾佢落去。',
+ '趁月黑風高偷走一條魚。魚缸嗰條係膠做嘅。',
+ '守城第一晚捉咗個可疑黑影。天光先肯放開自己條尾。',
+ '掃把考牌肥咗三次。一見到支掃把就忍唔住撲埋去。',
+ '神殿門口寫住嚴禁餵食。背面用貓爪加咗「除咗我」。',
+ '太空站影到一個細黑洞，仲識得食罐頭同打嗝。'
+ ],
+ cream:[
+ '好似舊啱啱出爐嘅麵包。搓兩搓，仲會搓返你。',
+ '去麵包舖行一轉，背脊畀人夾多咗兩條腸仔。',
+ '踩完麵粉就匿埋。跟住四行腳印搵到佢喺梳化底。',
+ '發明咗會自己踩嘅麵糰。其實係佢瞓咗喺個盆度。',
+ '唯一一個暈船嘅船長。依家專門打劫岸邊嘅魚柳包。',
+ '保護城堡嘅方法係瞓喺吊橋中間，兩邊都過唔到。',
+ '唸完咒語，全屋都變成甜品。瞓醒發現咬緊個枕頭。',
+ '等咗三千年，終於有人打開個罐。原來係粟米。',
+ '失重之後最唔慣嘅事，係反肚都要搵人幫手固定。'
+ ]
+};
+function albumLore(c){
+ return albumStories[c.coat][albumStyles.indexOf(c.role&&c.role!=='plain'?c.role:c.pattern)]
+}
+
+;
 // Logical coordinates are independent of screen density.
 function makeWorld(canvas,S,ui){
  const ctx=canvas.getContext('2d'),PI=Math.PI;
@@ -2089,7 +2439,8 @@ function makeWorld(canvas,S,ui){
  function oval(x,y,w,h,c){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,w,h,0,0,2*PI);ctx.fill()}
  const spot=()=>[144,190];
  function add(c,i){
-  const places=[[102,477,'idle',false],[...S.housePos,'sleep',false],[...spot(),'drowsy',false],[277,342,'watch',true],[298,535,'idle',false],[191,413,'idle',true]];
+  const places=[[102,477,'idle',false],[...S.housePos,'sleep',false],[...spot(),'drowsy',false],[277,342,'watch',true],[298,535,'idle',false],[191,413,'idle',true],
+    [168,311,'loaf',true],[76,406,'idle',true],[296,421,'idle',false],[198,513,'loaf',false],[86,560,'idle',true],[349,477,'loaf',false]];
   const [x,y,pose,flip]=places[i],saved=S.positions[c.id],t=performance.now()/1000;
   const den=saved?Math.hypot(saved[0]-S.housePos[0],saved[1]-S.housePos[1])<2:i===1;
   const ledge=saved?saved[1]<260:i===2;
@@ -2105,6 +2456,8 @@ function makeWorld(canvas,S,ui){
   for(const [id] of cache)if(!S.cats.some(c=>c.id===id))cache.delete(id);
   const t=performance.now()/1000;
   if(placed!==S.toy){
+   if(reel.ptr!==undefined)endPull(t,true);
+   if(drag?.k===placed)drag=null;
    placed=S.toy;playing=null;reel=newReel();toy=S.toy==='pom'?[reel.x,reel.y]:[330,335];ballSpeed=ballDrift=ballSpin=0;
    for(const a of old)if(a.game||a.chasePom||a.target?.chasePom||a.aim==='toy'||a.target?.invite||a.target?.after?.what==='toy')at(a,'idle',t,between(10,22))
   }
@@ -2113,7 +2466,7 @@ function makeWorld(canvas,S,ui){
    cache.set(id,a);
    return a
   });
-  // Keep the five other cats exactly where they were. A returning cat gets
+  // Keep other residents exactly where they were. A returning cat gets
   // its saved spot if it is still free, otherwise only that cat moves.
   const rank=a=>old.includes(a)?2:S.positions[a.c.id]?1:0;
   const taken=[];
@@ -2132,12 +2485,13 @@ function makeWorld(canvas,S,ui){
    if(a.target?.finish==='den')[a.target.x,a.target.y]=S.housePos;
    const blocked=taken.some(b=>Math.hypot(b.x-a.x,b.y-a.y)<52||
      b.target&&Math.hypot(b.target.x-a.x,b.target.y-a.y)<52);
-   if(!old.includes(a)&&((arriving&&!saved)||blocked)){
+   if(!old.includes(a)&&((arriving&&!saved&&actors.length<=6)||blocked)){
     a.den=a.ledge=false;[a.x,a.y]=free(a,195,417);at(a,'idle',t,between(18,31))
    }
    taken.push(a)
   }
   if(shot?.cat&&!actors.includes(shot.cat))shot=null;
+  if(reel.live&&!actors.includes(reel.live.a))endPull(t,true);
   if(playing?.a&&!actors.includes(playing.a))playing=null;
   if(beacon&&!actors.includes(beacon.a))beacon=null;
   redraw=true
@@ -2147,18 +2501,22 @@ function makeWorld(canvas,S,ui){
  function free(a,x,y,near=false){
   let best,score=-Infinity;
   const others=actors.filter(b=>a!==b&&S.inRoom.includes(b.c.id));
-  for(let i=0;i<62;i++){
+  const crowded=actors.length>6;
+  // A crowded house may have only a narrow patch of floor available. If
+  // the nearby spiral is full, also check an evenly spaced set of spots.
+  for(let i=0;i<(crowded?62+16*15:62);i++){
    const r=19*Math.sqrt(i),theta=i*2.4;
-   const X=clamp(i?(near?x+Math.cos(theta)*r:51+Math.random()*298):x,49,351),
-         Y=clamp(i?(near?y+Math.sin(theta)*r*.72:295+Math.random()*274):y,291,572);
+   const X=i>=62?50+(i-62)%16*20:clamp(i?(near?x+Math.cos(theta)*r:51+Math.random()*298):x,49,351),
+         Y=i>=62?291+Math.floor((i-62)/16)*20:clamp(i?(near?y+Math.sin(theta)*r*.72:295+Math.random()*274):y,291,572);
    const gap=Math.min(1.04,
      ...others.map(b=>Math.hypot((X-(b.target?.x??b.x))/(near?76:95),(Y-(b.target?.y??b.y))/(near?54:68))),
      Math.hypot((X-S.housePos[0])/98,(Y-S.housePos[1]+26)/79),
      Math.hypot((X-bowl[0])/56,(Y-bowl[1])/35),
      Math.hypot((X-toy[0])/66,(Y-toy[1]-20)/50));
-   const value=gap-Math.hypot(x-X,y-Y)*(near? .005:.001);
+   const occupied=crowded&&others.some(b=>Math.hypot(X-b.x,Y-b.y)<52||b.target&&Math.hypot(X-b.target.x,Y-b.target.y)<52);
+   const value=gap-Math.hypot(x-X,y-Y)*(near? .005:.001)-(occupied?3:0);
    if(value>score){best=[X,Y];score=value}
-   if(gap>=1)break
+   if(!occupied&&gap>=1)break
   }return best
  }
  function at(a,pose,t,d){
@@ -2292,7 +2650,7 @@ function makeWorld(canvas,S,ui){
   }
   if(a.aim==='sky'||a.anchor>t){rest(a,t);return}
   // Stagger decisions even after the tab has been hidden for a while.
-  if(t<nextOuting||busy()||finger||drag){a.until=Math.max(t,nextOuting)+between(4,13);return}
+  if(t<nextOuting||busy()||finger||drag||reel.live){a.until=Math.max(t,nextOuting)+between(4,13);return}
   if(a.first){nextOuting=t+between(15,23);stroll(a,true);return}
   if(a.ledge||a.den){
    if(r<.55){rest(a,t);return}
@@ -2313,7 +2671,7 @@ function makeWorld(canvas,S,ui){
   stroll(a,false)
  }
  function step(a,t,dt){
-  if(finger?.a===a||mode==='position')return;
+  if(finger?.a===a||mode==='position'||reel.live?.a===a)return;
   if(a.land){settle(a,t);return}
   if(a.chasePom){tug(a,t);return}
   if(a.c.nap>Date.now()){if(a.pose!=='sleep')at(a,'sleep',t,.2);return}
@@ -2332,17 +2690,8 @@ function makeWorld(canvas,S,ui){
   // Vary the pace through a stroll, keeping endpoints fixed and footfalls tied to distance.
   const u=smooth===1||v===1?1:smooth+d.hesitate*Math.sin(2*PI*smooth)/(2*PI);
   const q=1-u,x=q*q*d.ox+2*q*u*d.cx+u*u*d.x,y=q*q*d.oy+2*q*u*d.cy+u*u*d.y;
-  const dx=x-a.x,dy=y-a.y,dist=Math.hypot(dx,dy)/(.94*zoom(a));
-  a.speed=dist/Math.max(dt,.001);a.distance+=dist;a.ease=clamp(Math.min(v,1-v)/r,0,1);
-  // The illustrated floor recedes in depth. Measure paws in floor space so
-  // that a planted paw also stays put during an approach towards the camera.
-  const ground=Math.hypot(dx,dy*2.65);
-  a.travel+=ground/(.94*zoom(a));
-  if(ground>.01)a.direction=dy*2.65/ground;
-  if(Math.abs(dx)>Math.max(.07,Math.abs(dy)*.13))a.flip=dx>0;
-  a.tilt=-.065*dy/Math.max(.1,Math.hypot(dx,dy));
+  footfall(a,x,y,dt,clamp(Math.min(v,1-v)/r,0,1));
   a.hop=d.jump?Math.sin(PI*clamp((d.jump===1?1-v:v)*d.duration/.59,0,1))*34:0;
-  a.x=x;a.y=y;
   if(v>=1){
    if(d.finish==='den'){a.den=true;[a.x,a.y]=S.housePos}
    if(d.finish==='ledge'){a.ledge=true;[a.x,a.y]=spot()}
@@ -2353,6 +2702,18 @@ function makeWorld(canvas,S,ui){
    else if(d.invite)invitation(a,d.invite,t);
    else if(d.reward)completeCare(a,d.reward,t)
   }
+ }
+ function footfall(a,x,y,dt,ease){
+  const dx=x-a.x,dy=y-a.y,dist=Math.hypot(dx,dy)/(.94*zoom(a));
+  a.speed=dist/Math.max(dt,.001);a.distance+=dist;a.ease=ease;
+  // The illustrated floor recedes in depth. Measure paws in floor space so
+  // that a planted paw also stays put during an approach towards the camera.
+  const ground=Math.hypot(dx,dy*2.65);
+  a.travel+=ground/(.94*zoom(a));
+  if(ground>.01)a.direction=dy*2.65/ground;
+  if(Math.abs(dx)>Math.max(.07,Math.abs(dy)*.13))a.flip=dx>0;
+  a.tilt=-.065*dy/Math.max(.1,Math.hypot(dx,dy));
+  a.x=x;a.y=y
  }
  function pop(x,y,kind,t,count=1){
   for(let i=0;i<count;i++)fx.push({x:x+(Math.random()-.5)*30,y,kind,t:t+.16*i,vx:Math.random()*28-14})
@@ -2423,7 +2784,7 @@ function makeWorld(canvas,S,ui){
    const touch=lift||d?null:touchPoint(a,t,x,y,scale,flip);
    const tempo=a.game||a.pose==='bat'?playRate:1;
    drawCat(ctx,a.c,nextPose,t+a.c.id*.17,{style:f?.style||d?.style,swing:f?.swing||d?.swing||0,lift:d?d.lift+t-d.t:elapsed,
-    progress:d?p:a.chasePom?.progress,fromHug:d?.fromHug,hugAge:d?.hugAge,pat:touch,
+    progress:d?p:reel.live?.a===a?reel.live.rise:a.chasePom?.progress,fromHug:d?.fromHug,hugAge:d?.hugAge,pat:touch,
     focusY:a.focusY,distance:a.distance,travel:a.travel,direction:a.direction,speed:a.speed,ease:a.ease,tilt:a.tilt,hop:a.hop,age:age*tempo});
    ctx.restore();
    if(touch&&!touch.brush&&a.pose!=='scratch')palm={touch,scale};
@@ -2527,10 +2888,10 @@ function makeWorld(canvas,S,ui){
   return actors.filter(b=>!b.c.nap&&!b.land&&!b.target?.reward&&b.stop<performance.now()/1000)
    .sort((a,b)=>Math.hypot(a.x-x,a.y-y-50)-Math.hypot(b.x-x,b.y-y-50))[0]
  }
- function amuse(a,t,point=null,auto=false){
+ function amuse(a,t,point=null,auto=false,started=false){
   if(!a||a.land||a.c.nap||a.target?.reward)return;
   for(const b of actors)if(b.chasePom||b.target?.chasePom)at(b,'idle',t,between(15,25));
-  if(!auto){S.active=a.c.id;ui.choose(a.c.id);catSound.play('pom',a.c,0)}
+  if(!auto){S.active=a.c.id;ui.choose(a.c.id);if(!started)catSound.play('pom',a.c,0)}
   const reachable=!a.ledge&&!a.den&&a.y>=288;
   const roam=point||!reachable;
   let tx=a.x,ty=a.y;
@@ -2553,6 +2914,13 @@ function makeWorld(canvas,S,ui){
  }
  function tug(a,t){
   const p=a.chasePom;
+  if(p.landing){
+   // The player released the cord at the top of a live jump.
+   const v=1-soft((t-p.start)/.43);
+   p.progress=v*p.landing;a.hop=v*p.jump;
+   if(!v)at(a,'idle',t,14);
+   return
+  }
   const u=t-p.start-p.delay;
   if(u<0)return;
   if(u>2.85){at(a,'idle',t,between(12,28));return}
@@ -2567,16 +2935,20 @@ function makeWorld(canvas,S,ui){
  }
  function wind(t,dt){
   if(S.toy!=='pom')return;
+  if(reel.ptr!==undefined){
+   toy=[reel.x,reel.y];
+   if(reel.moved)tease(t,dt);
+   return
+  }
   const h=actors.find(a=>a.chasePom||a.target?.chasePom);
   const p=h&&(h.chasePom||h.target.chasePom),line=reel;
-  if(line.ptr!==undefined){toy=[line.x,line.y];return}
   if(!h&&!busy()&&t>line.auto&&!finger&&!drag&&!brushOn&&!mode){
    line.auto=t+between(14,30);
    const next=nearest(270,316);
    if(next)amuse(next,t,null,true)
   }
   let x=mount[0]+Math.sin(t*.85)*16,y=259+Math.sin(t*1.14)*21;
-  if(p){
+  if(p&&!p.landing){
    const scale=.94*zoom(h),u=p.start==null?-1.8:t-p.start-p.delay;
    const pawX=p.tx+p.sign*18*scale,pawY=p.ty-84*scale-h.hop;
    const raise=soft((u-1.56)/.76);
@@ -2627,6 +2999,10 @@ function makeWorld(canvas,S,ui){
   ball(0,-12,5.75,'#ffa65a');ball(0,-4.2,6.5,'#75cbb2');ball(0,4,6,'#ffd75b');ball(0,10.8,5,'#fb8b84');
   ctx.restore()
  }
+ function beginPull(id,x,y,t){
+  for(const a of actors)if(a.chasePom||a.target?.chasePom)at(a,'idle',t,between(13,24));
+  Object.assign(reel,{ptr:id,ox:x,oy:y,moved:false,last:t,sounded:false,live:null})
+ }
  function pull(id,x,y,t){
   if(reel.ptr!==id)return false;
   reel.moved||=Math.hypot(x-reel.ox,y-reel.oy)>6;
@@ -2635,10 +3011,93 @@ function makeWorld(canvas,S,ui){
   reel.x=clamp(x,27,373);reel.y=clamp(y,161,540);reel.last=t;
   toy=[reel.x,reel.y];return true
  }
+ // While the player owns the string, the motor never moves it to a cat.
+ // Look, run and reach use its real position on every animation frame.
+ function tease(t,dt){
+   const [x,y]=toy;
+   const gap=a=>Math.hypot(a.x-x,a.y-y-51*zoom(a));
+   const available=a=>!a.den&&!a.ledge&&!a.land&&!a.c.nap&&a.stop<t&&!a.target?.reward&&!a.target?.jump;
+   let p=reel.live;
+   const next=actors.filter(available).sort((a,b)=>gap(a)-gap(b))[0];
+   // Stick to the hunter during a swipe, but let another cat take its turn
+   // when the tassel is deliberately waved under its nose.
+   if(p&&(!available(p.a)||next&&next!==p.a&&t>p.start+.36&&!p.swipe&&gap(next)<85&&gap(next)+64<gap(p.a))){
+     at(p.a,'idle',t,10);p=reel.live=null
+   }
+   if(!p){
+     if(!next)return;
+     p=reel.live={a:next,start:t,ready:t+.18,vx:0,vy:0};
+     at(next,'watch',t,5);next.aim='pom';next.travel=0
+   }
+   const a=p.a,z=.94*zoom(a),dx=(x-a.x)/z,height=(a.y-y)/z;
+   if(!reel.sounded){reel.sounded=true;catSound.play('pom',a.c,0)}
+   if(!p.swipe&&Math.abs(dx)>8)a.flip=dx>0;
+   const sign=a.flip?1:-1;
+   a.focusY=clamp((30-height)/20,-1,1);
+   const near=Math.abs(dx)<50&&height>=-5&&height<=125;
+   if(t>=p.ready&&!p.swipe&&near){
+     p.swipe=t;p.high=height>43;p.jump=clamp(height-80,0,33)*z;
+     p.vx=p.vy=0;a.age=t;a.pose=p.high?'catch':'bat';a.speed=a.tilt=a.ease=0
+   }
+   if(p.swipe){
+     const u=(t-p.swipe)/(p.high?1.08:1.54);
+     p.rise=p.high?soft(u/.44)*(1-soft((u-.53)/.47)):0;
+     a.hop=p.jump*Math.sin(PI*clamp((u-.12)/.74,0,1));
+     const close=p.high?Math.hypot(sign*dx-18,height-84-a.hop/z)<28:
+                         Math.hypot(sign*dx-50,height-14)<30;
+     if(!p.hit&&close&&u>.35&&u<.84){
+       p.hit=true;catSound.play('pom',a.c,1)
+     }
+     if(u<1)return;
+     p.swipe=0;p.ready=t+(t-reel.last>.8?between(1.45,2.9):between(.24,.59));
+     a.pose='watch';a.age=t;a.hop=0
+   }
+   if(t<p.start+.09||near&&a.pose==='watch')return;
+   // Steer rather than restarting a walk on every pointer event. Feet stay
+   // tied to distance and the body takes a moment to turn around.
+   const low=height<43,tx=clamp(x-sign*(low?39:18)*z,46,354);
+   const ty=clamp(y+(low?23:77)*z,291,565);
+   const vx=tx-a.x,vy=ty-a.y,len=Math.hypot(vx,vy);
+   const speed=Math.min(92*zoom(a),Math.max(0,len-11)*4.2);
+   const ease=1-Math.exp(-dt*10);
+   p.vx+=(speed*vx/(len||1)-p.vx)*ease;p.vy+=(speed*vy/(len||1)-p.vy)*ease;
+   const rate=Math.hypot(p.vx,p.vy);
+   if(rate<4){a.pose='watch';a.speed=a.tilt=a.ease=0;return}
+   let nx=a.x+dt*p.vx,ny=a.y+dt*p.vy;
+   // Slide around the bed and resting cats instead of crossing their bodies.
+   const avoid=(cx,cy,rx,ry)=>{
+     const kx=(nx-cx)/rx,ky=(ny-cy)/ry,gap=Math.hypot(kx,ky);
+     if(gap>=1||gap<.001)return;
+     const delta=Math.min(1-gap,dt*100/rx);
+     nx+=kx/gap*delta*rx;ny+=ky/gap*delta*ry
+   };
+   avoid(S.housePos[0],S.housePos[1]-22,75,52);
+   for(const b of actors)if(b!==a&&!b.den&&!b.ledge)avoid(b.x,b.y,59,43);
+   a.pose='walk';footfall(a,clamp(nx,46,354),clamp(ny,291,565),dt,Math.min(1,rate/45))
+ }
+ function endPull(t,cancel){
+   const p=reel.live;
+   reel.ptr=undefined;reel.live=null;reel.auto=t+between(18,35);
+   if(p?.hit&&p.swipe&&!cancel){
+     const a=p.a;
+     if(p.high&&p.rise)a.chasePom={landing:p.rise,start:t,progress:p.rise,jump:a.hop};
+     else if(!p.high){a.until=p.swipe+1.54;a.struck=true}
+     else at(a,'idle',t,12)
+   }else if(p)at(p.a,'idle',t,12);
+   if(cancel)return;
+   // A catch during the swing counts once on release. A miss continues
+   // with the hands-free jump, so a quick flick still gets a response.
+   if(p?.hit){
+     S.active=p.a.c.id;ui.choose(S.active);completeCare(p.a,'pom',t)
+   }else{
+     amuse(nearest(...toy),t,reel.moved?[...toy]:null,false,reel.sounded);
+     ui.save()
+   }
+ }
  // Keep the hand/brush contact in cat-local space, even when the cat faces right.
  function touchPoint(a,t,x,y,scale,sign){
   let b=stroke?.cat===a?stroke:null;
-  const f=finger?.a===a&&!finger.held&&!finger.relocate&&!finger.declined?finger:null;
+  const f=finger?.a===a&&!finger.held&&!finger.relocate&&!finger.declined&&!finger.away?finger:null;
   const pat=a.palm;
   if(!b&&!f&&(!pat||t>pat.t+pat.life))return;
   const live=b||f;
@@ -2797,7 +3256,7 @@ function makeWorld(canvas,S,ui){
    drawBeacon(t,lifted);
    if(lifted)renderCat(lifted,t,true);
    drawEffects(t);
-   if(drag?.moved&&drag.k!=='brush')stamp(drag.k,drag.x,drag.y-15,58,-.24)
+   if(drag?.moved&&drag.k!=='brush'&&drag.k!=='pom')stamp(drag.k,drag.x,drag.y-15,58,-.24)
  }
  function loop(ms){
   requestAnimationFrame(loop);
@@ -2806,7 +3265,7 @@ function makeWorld(canvas,S,ui){
   if(paused&&!redraw){last=t;return}
   const dt=clamp(t-last,0,.09);last=t;redraw=false;
   if(!paused){
-   if(finger&&!finger.held&&!finger.declined&&!finger.relocate&&!finger.rub&&t-finger.time>.39)pickUp(finger,t);
+    if(finger&&readyToLift(finger,t))pickUp(finger,t);
    rollBall(dt);wind(t,dt);
    if(finger?.held)sway(finger,t,dt);
    for(const a of actors)step(a,t,dt)
@@ -2943,8 +3402,7 @@ function makeWorld(canvas,S,ui){
   if(brushOn){startBrush(e.pointerId,x,y,t);return}
   if(S.toy==='pom'){
    if(Math.hypot(x-toy[0],y-toy[1])<30){
-    for(const a of actors)if(a.chasePom||a.target?.chasePom)at(a,'idle',t,between(13,24));
-    Object.assign(reel,{ptr:e.pointerId,ox:x,oy:y,moved:false,last:t});return
+    beginPull(e.pointerId,x,y,t);return
    }
    if(Math.hypot(x-mount[0],y-mount[1])<22){care('pom');return}
   }
@@ -2956,7 +3414,11 @@ function makeWorld(canvas,S,ui){
   if(a){
    if(a.chasePom)at(a,'idle',t,9);a.palm=null;
    S.active=a.c.id;ui.choose(a.c.id);
-   finger={a,id:e.pointerId,time:t,px:x,py:y,x,y,rub:false,held:false,relocate:false,
+   // A quick return between strokes is still stroking. Leave a longer grace
+   // period for the next press on this cat only, never change an active rub.
+   const continuing=t-(a.rubEnd??-10)<.7;
+   finger={a,id:e.pointerId,time:t,liftAfter:t+(continuing?.92:.39),continuing,
+     px:x,py:y,x,y,rub:false,held:false,relocate:false,path:0,unswept:0,
      original:{x:a.x,y:a.y,den:a.den,ledge:a.ledge},head:(x-a.x)*(a.flip?1:-1)>10||a.y-y>42};
   }else if(Math.hypot(x-toy[0],y-toy[1])<35)care(S.toy,...toy);
   else if(Math.hypot(x-bowl[0],y-bowl[1])<35)care('food',...bowl);
@@ -2970,6 +3432,28 @@ function makeWorld(canvas,S,ui){
  function moveHome(x,y){
   home=[clamp(x,62,338),clamp(y+50,322,559)];
   for(const a of actors)if(a.den)[a.x,a.y]=home
+ }
+ const readyToLift=(f,t)=>!f.held&&!f.declined&&!f.relocate&&!f.rub&&t>f.liftAfter;
+ // Track the full path, not just the distance from the first point. A tiny
+ // back-and-forth movement rules out a lift, even if it ends where it began.
+ function strokeOrDrag(f,x,y,t){
+   const a=f.a,step=Math.hypot(x-f.x,y-f.y);
+   if(step<1.2)return;
+   f.path+=step;f.unswept+=step;
+   const displacement=Math.hypot(x-f.px,y-f.py);
+   const across=Math.abs(x-a.x),above=Math.abs(y-a.y+27);
+   const onFur=across<62&&above<48;
+   // Only a direct movement out of the cat's silhouette can become a drag.
+   // Once the hand turns, lingers or starts another stroke, it stays a hand,
+   // even if it slips off the edge of the cat and comes back.
+   if(f.rub&&(t-f.time>.16||f.path-displacement>4||f.continuing))f.petOnly=true;
+   if(!f.petOnly&&!onFur&&displacement>31){follow(f,x,y,t);return}
+   f.x=x;f.y=y;f.away=!onFur;
+   if(!f.rub&&(displacement>=4||f.path>=7)){f.rub=true;f.stroke=t-.95}
+   if(f.rub&&onFur&&f.unswept>=7&&t-f.time>.16&&t-f.stroke>.89){
+     f.petOnly=true;contact(a,t,false,true);
+     f.stroke=t;f.stroked=true;f.unswept=0
+   }
  }
  function follow(f,x,y,t){
   const a=f.a;
@@ -2995,21 +3479,14 @@ function makeWorld(canvas,S,ui){
    return
   }
   let f=finger;if(!f||e.pointerId!==f.id||f.declined)return;
-  if(!f.held&&!f.relocate&&!f.rub&&t-f.time>.39)pickUp(f,t);
+  if(readyToLift(f,t))pickUp(f,t);
   if(f.declined)return;
-  const displacement=Math.hypot(x-f.px,y-f.py);
-  if(f.held||f.relocate||displacement>(f.rub?57:29)||Math.abs(y-f.py)>(f.rub?40:21)){follow(f,x,y,t);return}
-  if(!f.declined&&Math.hypot(x-f.x,y-f.y)>8){
-    if(!f.rub){f.rub=true;f.stroke=t-.95}
-    if(t-f.time>.11&&t-f.stroke>.89){contact(f.a,t,false,true);f.stroke=t;f.stroked=true}
-    f.x=x;f.y=y
-  }
+  if(f.held||f.relocate)follow(f,x,y,t);
+  else strokeOrDrag(f,x,y,t)
  }
  function release(e,cancel=false){
   if(reel.ptr===e.pointerId){
-   const t=performance.now()/1000;
-   reel.ptr=undefined;
-   if(!cancel){const a=nearest(...toy);amuse(a,t,reel.moved?[...toy]:null);ui.save()}
+   endPull(performance.now()/1000,cancel);
    return
   }
   if(stroke?.id===e.pointerId&&!drag){
@@ -3018,8 +3495,8 @@ function makeWorld(canvas,S,ui){
   }
   const f=finger;if(!f||e.pointerId!==f.id)return;
   const t=performance.now()/1000,a=f.a,[x,y]=point(e);
-  if(!cancel&&!f.held&&!f.rub&&!f.relocate&&!f.declined&&t-f.time>.39)pickUp(f,t);
-  if(!cancel&&!f.rub&&!f.held&&!f.relocate&&!f.declined&&Math.hypot(x-f.px,y-f.py)>29)follow(f,x,y,t);
+  if(!cancel&&readyToLift(f,t))pickUp(f,t);
+  if(!cancel&&!f.held&&!f.relocate&&!f.declined)strokeOrDrag(f,x,y,t);
   finger=null;
   if(f.held||f.relocate){
     const src={x:a.x,y:a.y};
@@ -3042,8 +3519,9 @@ function makeWorld(canvas,S,ui){
     }
     at(a,a.den||a.ledge?'loaf':'idle',t,5)
   }else if(!cancel&&!f.declined){
-    if(!f.stroked)contact(a,t,false,f.rub,f.head);
-    if(a.pose!=='scratch'&&a.pose!=='warn')a.palm={dx:f.x-a.x,dy:f.y-a.y,t,life:f.rub?.41:.79}
+    if(f.rub)a.rubEnd=t;
+    if(!f.stroked&&!f.away)contact(a,t,false,f.rub,f.head);
+    if(!f.away&&a.pose!=='scratch'&&a.pose!=='warn')a.palm={dx:f.x-a.x,dy:f.y-a.y,t,life:f.rub?.41:.79}
   }
   ui.save()
  }
@@ -3155,6 +3633,11 @@ function makeWorld(canvas,S,ui){
    function moveTool(ev){
     if(!drag||drag.id!==ev.pointerId)return;
     const d=drag;[d.x,d.y]=point(ev);d.moved=d.y<601;
+     if(k==='pom'&&(d.moved||d.used)){
+      const t=performance.now()/1000;
+      if(!d.used){beginPull(d.id,srcX,srcY,t);d.used=true}
+      pull(d.id,d.x,d.y,t);return
+     }
     if(k==='brush'&&d.moved){
      const t=performance.now()/1000;
      if(!stroke){
@@ -3170,6 +3653,10 @@ function makeWorld(canvas,S,ui){
    function finish(ev){
     if(!drag||ev.pointerId!==drag.id)return;
     const d=drag;drag=null;btn.onpointermove=btn.onpointerup=btn.onpointercancel=btn.onlostpointercapture=null;
+     if(k==='pom'&&d.used){
+      if(reel.ptr===d.id)endPull(performance.now()/1000,ev.type!=='pointerup');
+      return
+     }
     if(k==='brush'){
      finishBrush(performance.now()/1000,ev.type==='pointerup');
      if(ev.type==='pointerup'&&!d.used)armBrush(!brushOn);
@@ -3193,7 +3680,7 @@ function makeWorld(canvas,S,ui){
  }
  if(S.toy==='pom')toy=[reel.x,reel.y];
  sync();requestAnimationFrame(loop);
- return {sync,care,tool,position,focus,reveal,drawScene,pause(v){if(v){drag=null;if(brushOn)armBrush(false);reel.ptr=undefined;if(finger)release({pointerId:finger.id,clientX:NaN,clientY:NaN},true)}paused=v;redraw=true},
+  return {sync,care,tool,position,focus,reveal,drawScene,pause(v){if(v){drag=null;if(brushOn)armBrush(false);if(reel.ptr!==undefined)endPull(performance.now()/1000,true);if(finger)release({pointerId:finger.id,clientX:NaN,clientY:NaN},true)}paused=v;redraw=true},
   preview(p){preview=p;sync()},pet(id){let a=actors.find(a=>a.c.id===id);if(a){const t=performance.now()/1000;contact(a,t);a.palm={dx:0,dy:-35,t,life:.8}}},
   reset(){if(brushOn)armBrush(false);reel=newReel();cache.clear();actors=[];finger=drag=shot=home=bird=playing=beacon=null;placed=S.toy;lastCall=-20;toy=[330,335];nextOuting=ballSpeed=ballDrift=ballSpin=0;fx=[];sync()},
   get busy(){return !!(drag||finger||stroke||reel.ptr!==undefined||actors.some(a=>a.land))},
@@ -3209,7 +3696,7 @@ function makeWorld(canvas,S,ui){
  try{let raw=localStorage.getItem(storageKey);if(raw){let val=upgradeSave(JSON.parse(raw));if(validSave(val))applySave(val);else loadError=true}}catch{safe=false}
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const cat=id=>S.cats.find(c=>c.id===Number(id)),active=()=>cat(S.active);
- let view='',page='toy',item='',selectedPair=[],dexTab='roles',dexEntry,listingId,queuedId,brushing=false,msgTimer,guideTimer,positioning=false,restore=null,guest=null;
+ let view='',page='toy',item='',selectedPair=[],dexTab='ginger',dexEntry,stallIndex=0,listingId,queuedId,brushing=false,msgTimer,guideTimer,positioning=false,restore=null,guest=null;
  let unlocked=false,chime=null,pickSlot=0,pickPage=0,pairStamp='';
  // Prices, rewards and existing saves all keep exact integer amounts in silver.
  const silverPerGold=1000;
@@ -3231,7 +3718,7 @@ function makeWorld(canvas,S,ui){
  const trait=c=>legNames[c.legs]+' · '+(c.fluffy?'長毛':'短毛')+' · '+eyeNames[c.eyes]+'眼';
  const kind=c=>coatNames[c.coat]+(c.pattern==='plain'?'':patternNames[c.pattern]);
  const form=c=>c.role&&c.role!=='plain'?roles[c.role].name:kind(c)+'貓';
- const lore=c=>c.role&&c.role!=='plain'?roles[c.role].desc:coatLore[c.coat];
+ const lore=albumLore;
  const catClock=c=>isKitten(c)?'幼貓 · '+secondsLeft(c.adult)+' 秒後揭曉':secondsLeft(c.nap)?'小睡 '+secondsLeft(c.nap)+' 秒':secondsLeft(c.cool)?'休息 '+secondsLeft(c.cool)+' 秒':c.mood;
  const sample=(c,pose='idle',cls='')=>{
   const k=people.push([c,pose])-1;
@@ -3259,12 +3746,17 @@ function makeWorld(canvas,S,ui){
   if($('balance'))$('balance').innerHTML=amount;
   const score=sheet.querySelector('.score');
   if(score)score.innerHTML=amount;
+  if($('money'))$('money').classList.toggle('long',S.coins>=1000000);
+  if($('spaceCount'))$('spaceCount').textContent=S.inRoom.length+'/'+capacity(S);
+  if($('spacePlus'))$('spacePlus').hidden=!expandCost(S);
+  if($('nav-book'))$('nav-book').classList.toggle('unread',!!S.unread.length);
   if($('gift'))$('gift').classList.toggle('dot',S.daily!==daystamp());
   if($('nav-adopt'))$('nav-adopt').classList.toggle('dot',!!S.sold.length||S.cats.some(c=>c.listing));
   if($('nav-pair'))$('nav-pair').classList.toggle('dot',!!S.nursery);
  }
  function drawHud(){
   $('hud').innerHTML='<button id="money" data-action="shop" title="商店 · '+coinRate+'"><span id="balance"></span></button>'+
+    '<button id="space" data-action="expand" title="貓屋 · 擴屋">'+icon('paw')+'<span id="spaceCount"></span><i id="spacePlus">+</i></button>'+
     round('gift','gift','每日禮物')+round('settings','settings','設定與玩法')+round('chair','decor','更換貓窩');
   $('dock').innerHTML=[['home','貓屋'],['adopt','貓星'],['pair','配對'],['book','圖鑑'],['shop','商店']].map(([k,label])=>'<button data-action="'+k+'" id="nav-'+k+'" class="'+(k==='home'?'current':'')+'">'+icon(k==='adopt'?'star':k)+label+'</button>').join('');
   wallet()
@@ -3337,7 +3829,7 @@ function makeWorld(canvas,S,ui){
    let chosen=isEquipped(page,k);
    let target=page==='hat'?'幫 '+esc(active().name)+' 換裝':page==='house'?'放置貓窩':'換上'+name;
    let buttons=big('buy',owned?(chosen&&page!=='house'?'使用中':target):'購買並換上 '+coins(cost),'','',owned&&chosen&&page!=='house');
-   if(k==='pom')cards+=note('輕撳毛球或者拉住玩，等貓咪撲上去！');
+
    if(page==='hat'&&isKitten(active()))buttons=note('等小貓長大先再試戴帽仔啦！');
    if(page==='hat'&&!isKitten(active()))cards+=note('幫 '+who(active())+' 試戴')+ '<div style="width:26%;margin:auto">'+sample({...active(),hat:k==='none'?'':k},'idle','sample')+'</div>';
    if(page==='menu'){
@@ -3358,12 +3850,12 @@ function makeWorld(canvas,S,ui){
    const resting=S.cats.filter(c=>!S.inRoom.includes(c.id)).reverse();
    const title=(pic,txt)=>'<h3 class="rosterTitle">'+icon(pic)+txt+'</h3>';
    const visible=catGrid(S.inRoom.map(cat));
-   const list=resting.length?title('paw','喺屋企')+visible+title('bed','休息緊')+catGrid(resting):visible;
-   const links='<div class="split houseLinks">'+big('adopt','去貓星','star','mint')+big('market','寵物店擺檔','market',full()?'':'soft')+'</div>';
-   return ['貓屋　'+S.cats.length+' / '+maxCats,'home',links+list]
+   const list=resting.length?title('paw','喺屋企')+visible+title('bed','暫託 · '+resting.length)+catGrid(resting):visible;
+   const links='<div class="split houseLinks">'+big('market','寵物店擺檔','market')+(expandLink()||big('adopt','去貓星','star','mint'))+'</div>';
+   return ['貓屋　'+spaces(),'home',links+list]
  }
  function swapPanel(){
-   const intro='<div class="arrival">'+sample(guest)+'<div><strong>'+esc(guest.name)+' 想出嚟玩</strong>揀一隻貓咪抖一陣</div></div>';
+   const intro='<div class="arrival">'+sample(guest)+'<div><strong>'+esc(guest.name)+' 想出嚟玩</strong>揀一隻去暫託</div></div>';
    return ['換貓咪','paw',intro+catGrid(S.inRoom.map(cat),'rest')+big('close','遲啲先','','soft')]
  }
  function selectCat(c){
@@ -3380,52 +3872,68 @@ function makeWorld(canvas,S,ui){
    return ['貓咪小檔案','paw',forms+meter('信任','trust',c,'#ff857c')+meter('飽足','food',c,'#eeba50')+meter('體力','energy',c,'#7bbb96')+
    (ps?note('父母　'+ps):'')+note((isKitten(c)?'':'毛色基因　'+c.genes.coat.map(k=>coatNames[k]).join(' × ')+'　·　')+'<span id="pet-time">'+catClock(c)+'</span>')+
    '<div class="split">'+big('closet','換裝','bucket','soft',isKitten(c))+big('nap',c.nap?'小睡中':'小睡 20 秒','bed','soft',!!c.nap)+'</div><div class="split">'+big('home','揀另一隻','','soft')+big('visit','去摸貓','heart')+'</div>'+
-   (isKitten(c)?'':c.listing?big('market','掛牌中 · 去擺檔','market','soft'):saleIssue(S,c)?'':big('offer:'+c.id,'去擺檔 · 睇吓價錢','market','soft'))]
+   (isKitten(c)?'':c.listing?big('market','掛牌中 · 去擺檔','market','soft'):saleIssue(S,c)?'':big('offer:'+c.id,'去擺檔','market','soft'))]
  }
  const headcount=()=>S.cats.length+Number(!!S.nursery);
- const full=()=>headcount()>=maxCats;
+ const full=()=>!canWelcome(S);
  const listings=()=>S.cats.filter(c=>c.listing);
+ const spaces=()=>S.inRoom.length+' / '+capacity(S);
+ const spareStall=()=>Array.from({length:marketSlots},(_,i)=>i).find(i=>!listings().some(c=>c.listing.slot===i));
+ const expandLink=()=>expandCost(S)?big('expand','擴屋','home','mint'):'';
+ function expandPanel(){
+   const cost=expandCost(S),n=capacity(S);
+   const spacesVisual='<div class="paws">'+Array.from({length:n+Number(!!cost)},(_,i)=>'<span class="'+(i===n?'gain':i<S.inRoom.length?'filled':'')+'">'+(i===n?'+':icon('paw'))+'</span>').join('')+'</div>';
+   const next=S.cats.find(c=>!S.inRoom.includes(c.id));
+   const headline=cost?n+' 個位　→　'+(n+1)+' 個位':'已經擴到最大喇';
+   const hero='<div class="extension">'+icon('home')+'<b>'+headline+'</b>'+spacesVisual+'</div>';
+   const foster=next&&cost?'<div class="where">'+icon('bed')+'接 '+esc(next.name)+' 返屋企</div>':'';
+   return ['擴建貓屋','home',hero+foster+(cost?'<div class="split">'+big('home','返貓屋','','soft')+
+     big('growHome','擴屋 '+coins(cost),'','',S.coins<cost)+'</div>'+(cost>S.coins?note('貓幣未夠')+marketLink():''):big('home','返貓屋'))]
+ }
  function marketLink(){
    const n=listings().length;
-   return big('market','寵物店擺檔'+(n?' · '+n+' 隻掛牌中':''),'market',full()?'mint':'soft')
+   return big('market','寵物店擺檔'+(n?' · '+n+' 隻掛牌中':''),'market',full()?'':'soft')
  }
  function adoption(){
    const limit=full(),lack=S.coins<100;
    const sky='<div class="cosmos"><i></i><i></i><i></i><i></i>'+icon('star')+
       '<h3>貓星孕育緊小貓…</h3><p>60 秒後揭曉真身</p></div>';
-   const status=limit?note('屋企滿座喇，去寵物店幫成貓搵新屋企啦！'):
-    lack&&!S.tickets?note('銀貓幣未夠，撳禮物可以拎補給。'):'';
-   return ['貓星　'+headcount()+' / '+maxCats,'star',sky+status+
+   const status=limit?note('屋企滿座 · 暫託已滿'):headcount()>=capacity(S)?note('屋企滿座，暫託住先'):lack&&!S.tickets?note('貓幣未夠'):'';
+   return ['貓星　'+spaces(),'star',sky+status+
     big('star','接一隻神秘幼貓 '+coins(100),'','',limit||lack)+
-    (S.tickets?big('ticket','用 1 張貓貓券接貓（有 '+S.tickets+' 張）','star','mint',limit):'')+marketLink()]
+    (S.tickets?big('ticket','用 1 張貓貓券接貓（有 '+S.tickets+' 張）','star','mint',limit):'')+
+    '<div class="split">'+marketLink()+(headcount()>=capacity(S)?expandLink():'')+'</div>']
  }
  function waitText(c){
    const t=secondsLeft(c.listing.due);
    return Math.floor(t/60)+' 分 '+String(t%60).padStart(2,'0')+' 秒'
  }
  function market(){
-   const pending=listings();
-   const sign='<div class="marketSign">'+icon('market')+'<div><b>幫成貓搵新屋企</b><small>街坊 NPC 隨時會嚟，最耐等一個鐘</small></div></div>';
-   const face=c=>'<div class="miniPet">'+sample(c)+'</div>';
-   const live=pending.map(c=>'<div class="fact stall">'+face(c)+'<div><b>'+esc(c.name)+'</b><small id="wait-'+c.id+'">'+waitText(c)+'</small></div>'+
-     coins(c.listing.price)+cta('cancel:'+c.id,'撤牌')+'</div>').join('');
-   const adults=S.cats.filter(c=>!isKitten(c)&&!c.listing).sort((a,b)=>Number(S.inRoom.includes(a.id))-Number(S.inRoom.includes(b.id)));
-   const stock=adults.map(c=>{
-     const reason=saleIssue(S,c);
-     return '<button data-action="offer:'+c.id+'" class="card" '+(reason?'disabled':'')+'>'+sample(c)+'<span>'+who(c)+'</span>'+
-       (reason?'<small>'+esc(reason)+'</small>':coins(salePrice(c)))+'</button>'
+   const pending=listings(),canAdd=pending.length<marketSlots;
+   const slots=Math.max(marketSlots,...pending.map(c=>c.listing.slot+1));
+   const displays=Array.from({length:slots},(_,i)=>{
+     const c=pending.find(c=>c.listing.slot===i);
+     if(!c)return '<button class="booth vacant" aria-label="第 '+(i+1)+' 格，揀成貓" data-action="booth:'+i+'" '+(i>=marketSlots||!canAdd?'disabled':'')+'><i>+</i></button>';
+     return '<div class="booth busy">'+sample(c)+'<b class="truncate">'+esc(c.name)+'</b>'+coins(c.listing.price)+
+       '<small id="wait-'+c.id+'">'+waitText(c)+'</small>'+cta('cancel:'+c.id,'撤牌')+'</div>'
    }).join('');
-   const slots='<div class="marketTools">'+cta('adopt','去貓星')+'<b>屋企　'+headcount()+' / '+maxCats+'</b></div>';
-   const hint=adults.length?'揀成貓睇詳情，確認後先會掛牌':'未有可掛牌嘅成貓';
-   return ['寵物店擺檔','market',sign+slots+live+note(hint)+'<div class="grid">'+stock+'</div>']
+   const awning='<div class="canopy" aria-hidden="true">'+'<i></i>'.repeat(11)+'</div>';
+   const floor='<div class="storefront">'+awning+'<div class="stalls">'+displays+'</div></div>';
+   return ['寵物店擺檔','market',floor+'<div class="split">'+big('home','貓屋 '+spaces(),'home','soft')+big('adopt','去貓星','star','mint')+'</div>']
+ }
+ function boothPicker(){
+   const adults=S.inRoom.map(cat).filter(c=>!saleIssue(S,c));
+   const cards=adults.map(c=>'<button data-action="offer:'+c.id+'" class="card">'+sample(c)+'<span>'+who(c)+'</span>'+
+       coins(salePrice(c))+'</button>').join('');
+   return ['揀成貓　#'+(stallIndex+1),'paw',(cards?'<div class="grid">'+cards+'</div>':note('暫時冇可以掛牌嘅成貓'))+
+      big('market','返去擺檔','back','soft')]
  }
  function saleCheck(){
    const c=cat(listingId),reason=saleIssue(S,c);
    const hero='<div class="welcome"><div class="portrait">'+icon('heart')+sample(c)+icon('heart')+'</div>'+
      '<h3>'+who(c)+'</h3><p>'+esc(form(c))+'</p><div class="price">賣出可得 '+coins(salePrice(c))+'</div></div>';
-   const alert=reason?note(esc(reason)):note('掛牌後 NPC 可能即刻買走，成交前可以撤牌。<br>成交後貓咪會永久離開，圖鑑照樣保留。');
    const actions=big('market','再諗吓','','soft')+big('list:'+c.id,'確認掛牌','','',!!reason);
-   return ['確認掛牌','market',hero+alert+'<div class="split">'+actions+'</div>']
+   return ['掛牌　#'+(stallIndex+1),'market',hero+note(reason?esc(reason):'成交後會永久離開')+'<div class="split">'+actions+'</div>']
  }
  function salesPanel(){
    const income=S.sold.reduce((sum,r)=>sum+r.price,0);
@@ -3435,11 +3943,11 @@ function makeWorld(canvas,S,ui){
      '<div><b>'+esc(r.name)+'</b><small>'+esc(r.buyer)+' 接咗佢返屋企</small></div>'+coins(r.price)+'</div>'
    }).join('');
    const head='<div class="marketSign paid">'+icon('market')+'<div><b>貓幣已經入袋</b><div class="price">+'+coins(income)+'</div></div></div>';
-   return ['搵到新屋企喇！','home',head+list+note('圖鑑照樣保留　·　屋企仲有 '+(maxCats-headcount())+' 個位')+
+   return ['搵到新屋企喇！','home',head+list+note('貓屋　'+spaces()+(S.cats.length>S.inRoom.length?'　暫託 '+(S.cats.length-S.inRoom.length):''))+
     '<div class="split">'+big('receipt:market','返去擺檔','','soft')+big('receipt:adopt','去貓星','star')+'</div>']
  }
  function locationOf(c){
-   if(!S.inRoom.includes(c.id))return '屋企滿座 · 貓屋 › 休息緊';
+   if(!S.inRoom.includes(c.id))return '屋企滿座 · 暫託住先';
    const a=world.list.find(a=>a.c===c);
    if(!a)return '喺屋企';
    const region=a.den?'貓窩入面':a.ledge?'窗台上面':
@@ -3453,14 +3961,18 @@ function makeWorld(canvas,S,ui){
    const family=baby?'<p>父母　'+c.parents.map(id=>esc(familyCat(S,id)?.name||'')).join(' × ')+'</p>':'';
    const medal=bonus?'<span class="medal">新花色　+60 銀貓幣</span>':'';
    const subtitle=isKitten(c)?'<p id="reveal-clock">'+catClock(c)+'</p>':
-     '<p><b>'+esc(form(c))+'</b> · '+legNames[c.legs]+' · '+c.mood+'</p><p>'+esc(lore(c))+'</p>';
+     '<p><b>'+esc(form(c))+'</b></p>'+stars(c.coat+'-'+(c.role==='plain'?c.pattern:c.role))+'<p>'+esc(lore(c))+'</p>';
+   const burst='<div aria-hidden="true" class="burst">'+Array.from({length:32},(_,i)=>{
+     const side=i%2?-1:1;
+     return '<i style="--x:'+(50+side*39)+'%;--dx:'+(-side*(i*31%84))+'cqw;--dy:-'+(16+i*11%40)+'cqw;--turn:'+(side*(300+i*51%450))+'deg;--delay:'+(i*43%230)+'ms"></i>'
+   }).join('')+'</div>';
    const hero='<div class="welcome'+(grown?' grown':'')+'"><div class="portrait">'+icon(grown?'star':'heart')+sample(c,'idle')+icon('heart')+'</div>'+
      '<h3>'+who(c)+'</h3>'+family+subtitle+medal+'</div>';
    const place='<div class="where">'+icon(here?'home':'bed')+locationOf(c)+'</div>';
    const buttons=here?big('profile:'+id,'改名','','soft')+big('close','去搵佢','paw'):
      big('close','遲啲先','','soft')+big('profile:'+id,'叫佢出嚟玩','paw');
    const title=grown?'小貓長大喇！':baby?'小貓出世喇！':'新朋友加入喇！';
-   return [title,grown?'star':baby?'heart':'adopt',hero+place+'<div class="split">'+buttons+'</div>']
+   return [title,grown?'star':baby?'heart':'adopt',hero+burst+place+'<div class="split">'+buttons+'</div>']
  }
  // The two slots and the picker draw only from the player's own cats.
  const parentName=i=>i?'爸爸':'媽媽',matesPerPage=6;
@@ -3471,7 +3983,7 @@ function makeWorld(canvas,S,ui){
  }
  function blocked(i,other){
    const owned=S.cats.filter(c=>c.female===(i===0));
-   if(!owned.length)return '未有'+(i?'男仔':'女仔')+'，可以去領養';
+   if(!owned.length)return '未有'+(i?'男仔':'女仔')+'，可以去貓星';
    if(other&&eligible(i).length)return '同一家族唔可以配對，可以重新揀';
    return esc(catPairIssue(owned[0]))
  }
@@ -3489,7 +4001,8 @@ function makeWorld(canvas,S,ui){
    if(pending)return ['育幼室','heart',family+'<div id="countdown">仲有 '+secondsLeft(pending.due)+' 秒</div>'+big('close','返屋企等','home')];
    const issue=pairIssue(S,a,b),missing=a?1:0;
    const tip=(!a||!b)&&!eligible(missing,a||b).length?blocked(missing,a||b):esc(issue);
-   return ['我嘅貓咪配對','pair',family+note(tip||'30 秒後就會有小貓出世')+big('breed','開始配對 '+coins(80),'','',!!issue)]
+   const status=full()?'屋企滿座 · 暫託已滿':tip||(headcount()===capacity(S)?'滿座 · 出世後暫託':'30 秒後出世');
+   return ['我嘅貓咪配對','pair',family+note(status)+(full()?'<div class="split">'+marketLink()+expandLink()+'</div>':big('breed','開始配對 '+coins(80),'','',!!issue))]
  }
  function picker(){
    const other=cat(selectedPair[1-pickSlot]),pool=eligible(pickSlot,other);
@@ -3506,40 +4019,41 @@ function makeWorld(canvas,S,ui){
    const reset=other&&eligible(pickSlot).length>pool.length?big('clearPair','兩隻都重揀','','soft'):'';
    return ['揀'+parentName(pickSlot),'pair',choices+pagesBar+'<div class="split">'+back+reset+'</div>']
  }
- const hatLore={
-   bucket:'今日落雨，個頭冇濕，桶入面養到魚。',
-   bun:'熱辣辣出爐，牛油未溶，梳化就先畀佢霸咗。',
-   leaf:'一日淋三次水都唔長高，開個罐頭就即刻伸長條頸。',
-   berry:'假扮生果避沖涼，點知生果都要洗。'
+ const stars=key=>{
+   const level=rarity(key);
+   return '<span class="rating r'+level+'" aria-label="'+level+' 星">'+'<i></i>'.repeat(level)+'<i class="dim"></i>'.repeat(5-level)+'</span>'
  };
- const markLore={plain:'',socks:'　白襪著到出街都唔肯除。',stripes:'　身上啲間條未必掃到價錢。'};
+ const ping='<b class="newMark" aria-label="新發現">!</b>';
+ const newCoat=coat=>S.unread.some(key=>key.startsWith(coat+'-'));
  function looks(){
-   const base={coat:'cream',pattern:'plain',legs:'normal',eyes:'amber',hat:'',role:'plain',adult:0};
-   if(dexTab==='roles')return Object.entries(roles).map(([role,v],i)=>{
-     const exemplar=S.cats.find(c=>!isKitten(c)&&c.role===role);
-     const drawing=exemplar?{...exemplar,hat:''}:{...base,role,coat:coatKeys[i%coatKeys.length]};
-     return {drawing,name:v.name,desc:v.desc,ok:S.roles.includes(role)}
-   });
-   if(dexTab==='hat')return merchandise.hat.slice(1).map(([hat,name])=>({drawing:{...base,hat},name,desc:hatLore[hat],ok:S.owned.includes(hat)}));
-   return coatKeys.flatMap(coat=>markKeys.map(pattern=>{
-     const drawing={...base,coat,pattern,legs:coat==='point'?'long':'normal'};
-     return {drawing,name:kind(drawing),desc:coatLore[coat]+markLore[pattern],ok:S.seen.includes(coat+'-'+pattern)}
-   }))
+   return albumStyles.map((style,i)=>{
+     const coat=dexTab,role=i>=3?style:'plain',pattern=i>=3?'plain':style;
+     const key=coat+'-'+style;
+     const drawing={coat,pattern,role,eyes:coat==='point'?'blue':'amber',legs:coat==='point'?'long':'normal',hat:'',adult:0};
+     return {key,drawing,name:role==='plain'?kind(drawing):roles[role].name,desc:albumLore(drawing),ok:S.album.includes(key)}
+   })
  }
  function guidebook(){
    const list=looks(),n=list.filter(it=>it.ok).length;
-   const all=list.map(({drawing,name,ok},i)=>'<button class="card '+(ok?'':'locked')+'" data-action="entry:'+i+'" '+(ok?'':'disabled')+'>'+
-     sample(drawing)+'<span>'+(ok?esc(name):'？？？')+'</span></button>').join('');
-   const tabs='<div class="tabs">'+[['roles','貓咪真身'],['coats','毛色花紋'],['hat','趣怪裝扮']].map(([k,label])=>
-     '<button data-action="dex:'+k+'" class="'+(dexTab===k?'active':'')+'">'+label+'</button>').join('')+'</div>';
-   const help=dexTab==='roles'?'幼貓長大先揭曉，撳貓咪睇佢嘅秘密':dexTab==='hat'?'去商店收集新帽仔':'發現新花色可得 60 銀貓幣';
-   return ['圖鑑　'+n+' / '+list.length,'book',note(help)+'<div class="grid">'+all+'</div>',tabs]
+   const all=list.map(({drawing,key,name,ok},i)=>{
+     const label=ok?name:'未發現';
+     return '<button class="specimen '+(ok?'found':'mystery')+'" data-action="entry:'+i+'" aria-label="'+label+'，'+rarity(key)+' 星" '+(ok?'':'disabled')+'>'+
+       (S.unread.includes(key)?ping:'')+sample(drawing)+'<span class="label">'+(ok?esc(name):'？')+'</span>'+stars(key)+'</button>'
+   }).join('');
+   const tabs='<nav class="volumes" aria-label="按毛色揀圖鑑">'+coatKeys.map(k=>
+     '<button aria-label="'+coatNames[k]+'" aria-pressed="'+(dexTab===k)+'" data-action="dex:'+k+'">'+icon('coat-'+k)+(newCoat(k)?ping:'')+'</button>').join('')+'</nav>';
+   const pos=coatKeys.indexOf(dexTab);
+   const arrow=dir=>'<button aria-label="'+(dir>0?'下一頁':'上一頁')+'" data-action="dex:'+coatKeys[(pos+dir+coatKeys.length)%coatKeys.length]+'">'+icon('back')+'</button>';
+   const heading='<div class="volumeTop">'+arrow(-1)+'<strong>'+coatNames[dexTab]+'　'+n+' / '+list.length+'</strong>'+arrow(1)+'</div>';
+   return ['圖鑑　'+S.album.length+' / '+coatKeys.length*albumStyles.length,'book','<div class="storybook">'+heading+'<div class="specimens">'+all+'</div></div>'+tabs]
  }
  function entryPanel(){
-   const list=looks(),v=list[dexEntry];
+   const v=looks()[dexEntry];
+   const name=dexEntry>2?coatNames[dexTab]+' · '+v.name:v.name;
    const card='<div class="welcome grown"><div class="portrait">'+icon('star')+sample(v.drawing)+icon('heart')+'</div>'+
-     '<h3>'+esc(v.name)+'</h3><p>'+esc(v.desc)+'</p></div>';
-   return ['圖鑑　#'+String(dexEntry+1).padStart(2,'0'),'book',card+big('dex:'+dexTab,'返回圖鑑','back','soft')]
+     '<h3>'+esc(name)+'</h3>'+stars(v.key)+'<p>'+esc(v.desc)+'</p></div>';
+   const num=coatKeys.indexOf(dexTab)*albumStyles.length+dexEntry+1;
+   return ['圖鑑　#'+String(num).padStart(2,'0'),'book',card+big('dex:'+dexTab,'返回圖鑑','back','soft')]
  }
  function giftPanel(){
    const g=giftToday(S);
@@ -3560,15 +4074,15 @@ function makeWorld(canvas,S,ui){
    if(view==='gift')return giftPanel();
    if(view==='restore')return ['載入備份','home',note('以備份嘅 '+restore.cats.length+' 隻貓取代現有進度？')+big('load','確認取代存檔')+big('settings','取消','','soft')]
    return ['設定與玩法','settings','<div class="fact">貓叫同音效'+cta('audio',S.sound?'開啟中':'已關閉')+'</div><div class="fact">背景音樂'+cta('bgm',S.music?'開啟中':'已關閉')+'</div>'+
-    '<div class="fact">輕觸或小幅來回掃<span>摸貓</span></div><div class="fact">直接拖去地板或窗台<span>移位</span></div><div class="fact">按住半秒抱起<span>左右輕移可以攬手</span></div><div class="fact">拖道具到貓身上<span>餵食、玩玩具</span></div><div class="fact">撳梳仔再掃過貓咪<span>再撳放低</span></div><div class="fact">貓星<span>100 銀貓幣接幼貓</span></div><div class="fact">寵物店擺檔<span>賣成貓畀 NPC</span></div><div class="fact">商店 › 玩具<span>換第三格道具</span></div><div class="fact">貓屋<span>揀貓、改名、小睡</span></div>'+note('見到感嘆號就俾佢抖一抖。梳毛可以增加信任。<br>最多 '+roomSize+' 隻一齊玩，去「貓屋」可以換貓。<br>撳空地叫貓過嚟，撳窗睇雀仔。')+
-     '<div class="split">'+big('export','匯出存檔','book','soft')+big('import','匯入存檔','back','soft')+'</div>'+note(!safe||loadError?'未能自動儲存，請匯出進度':'進度自動儲存喺呢個瀏覽器 · 笑眼版 0.8')+big('close','返去玩','home')]
+    '<div class="fact">輕觸或小幅來回掃<span>摸貓</span></div><div class="fact">直接拖去地板或窗台<span>移位</span></div><div class="fact">按住半秒抱起<span>左右輕移可以攬手</span></div><div class="fact">拖道具到貓身上<span>餵食、玩玩具</span></div><div class="fact">撳梳仔再掃過貓咪<span>再撳放低</span></div><div class="fact">貓星<span>100 銀貓幣接幼貓</span></div><div class="fact">寵物店擺檔<span>賣成貓畀 NPC</span></div><div class="fact">商店 › 玩具<span>換第三格道具</span></div><div class="fact">貓屋<span>揀貓、改名、小睡</span></div>'+note('見到感嘆號就俾佢抖一抖。梳毛可以增加信任。<br>撳左上貓掌擴屋，最多 '+maxHomeSlots+' 隻。<br>撳空地叫貓過嚟，撳窗睇雀仔。')+
+     '<div class="split">'+big('export','匯出存檔','book','soft')+big('import','匯入存檔','back','soft')+'</div>'+note(!safe||loadError?'未能自動儲存，請匯出進度':'進度自動儲存喺呢個瀏覽器 · 笑眼版 0.9')+big('close','返去玩','home')]
  }
  function open(k,keep=false){
    let scroll=keep?sheet.querySelector('.body')?.scrollTop||0:0;
    view=k;people=[];world.pause(true);world.preview(null);
    veil.hidden=false;guide.hidden=true;game.classList.toggle('preview',view==='shop');
    if(view==='pair'||view==='picker')pairStamp=eligibilityStamp();
-   const [title,img,html,tabs='']=({shop:storePanel,home:roster,swap:swapPanel,profile,adopt:adoption,welcome:welcomePanel,pair:pairPanel,picker,book:guidebook,entry:entryPanel,market,offer:saleCheck,sold:salesPanel}[view]||extras)();
+   const [title,img,html,tabs='']=({shop:storePanel,home:roster,swap:swapPanel,profile,adopt:adoption,welcome:welcomePanel,pair:pairPanel,picker,book:guidebook,entry:entryPanel,market,booth:boothPicker,expand:expandPanel,offer:saleCheck,sold:salesPanel}[view]||extras)();
    sheet.innerHTML='<div class="bar"><h2 id="heading">'+icon(img)+title+'</h2><div class="score" title="'+coinRate+'">'+coins(S.coins,true)+'</div>'+round('close','close','關閉')+'</div>'+tabs+'<div class="body">'+html+'</div>';
    sheet.querySelector('.body').scrollTop=scroll;paintPics();
    for(const bar of [$('hud'),$('dock'),$('care'),room])bar.inert=true;
@@ -3600,9 +4114,15 @@ function makeWorld(canvas,S,ui){
    switch(k){
     case 'settings':case 'gift':case 'adopt':case 'home':open(k);break;
     case 'pair':pairStart();break;
-    case 'book':dexTab='roles';open(k);break;
-    case 'dex':dexTab=arg;open('book');break;
-    case 'entry':if(looks()[+arg]?.ok){dexEntry=+arg;open('entry')}break;
+    case 'book':dexTab=coatKeys.find(newCoat)||dexTab;open(k);break;
+    case 'dex':if(coatKeys.includes(arg)){dexTab=arg;open('book')}break;
+    case 'entry':{
+      const v=looks()[+arg];if(!v?.ok)break;
+      dexEntry=+arg;S.unread=S.unread.filter(k=>k!==v.key);wallet();save();open('entry');break
+    }
+    case 'expand':open('expand');break;
+    case 'growHome':
+     if(view==='expand'&&expandHome(S)){catSound.play('coins');updateView();open('home');say('貓屋多咗一個位！')}break;
     case 'shop':storePage('toy');break;
     case 'decor':storePage('house');break;
     case 'profile':
@@ -3618,11 +4138,19 @@ function makeWorld(canvas,S,ui){
       if(result){enqueue(result);close()}
     }break;
     case 'market':open('market');break;
-    case 'offer':if(cat(arg)&&!saleIssue(S,cat(arg))){listingId=+arg;open('offer')}break;
+    case 'booth':
+     if(view==='market'&&+arg>=0&&+arg<marketSlots&&!listings().some(c=>c.listing.slot===+arg)){
+       stallIndex=+arg;open('booth')
+     }break;
+    case 'offer':if(cat(arg)&&!saleIssue(S,cat(arg))){
+      if(view!=='booth')stallIndex=spareStall();
+      if(stallIndex===undefined){open('market');break}
+      listingId=+arg;open('offer')
+    }break;
     case 'list':if(view==='offer'&&listingId===+arg&&cat(arg)){
-      const listed=listCat(S,cat(arg));
+      const listed=listCat(S,cat(arg),Date.now(),stallIndex);
       updateView();open('market');advance();
-      if(listed&&view==='market')say('掛好牌喇，等街坊嚟啦！')
+      if(listed&&view==='market')say('已掛牌')
     }break;
     case 'cancel':if(view==='market'&&cat(arg)?.listing){
       const cancelled=cancelSale(S,cat(arg));advance();
@@ -3711,11 +4239,17 @@ function makeWorld(canvas,S,ui){
        (view==='swap'&&!S.cats.includes(guest))||(view==='welcome'&&!cat(queuedId))){
        close();return
      }
-     if(view==='welcome'&&wasLittle&&!isKitten(waiting)){
+     if(view==='profile'&&grew&&S.grown.some(e=>e.id===S.active)){
+       const input=$('nickname'),typing=input?.value,focused=document.activeElement===input;
+       const pos=focused?[input.selectionStart,input.selectionEnd]:null;
+       open('profile',true);
+       if(typing!==undefined)$('nickname').value=typing;
+       if(focused){$('nickname').focus({preventScroll:true});$('nickname').setSelectionRange(...pos)}
+     }else if(view==='welcome'&&wasLittle&&!isKitten(waiting)){
        open('welcome',true);chime={key:'birth',cat:waiting};playChime()
-     }else if(['home','adopt','book','shop','market','sold','offer','swap','pair','picker'].includes(view)||view==='welcome'&&sold)open(view,true);
+     }else if(['home','adopt','book','shop','market','booth','sold','offer','expand','swap','pair','picker'].includes(view)||view==='welcome'&&sold)open(view,true);
      if((view&&view!=='welcome'&&view!=='sold')||positioning){
-       if(sold)say('街坊接咗貓咪返屋企，貓幣已入袋！');
+       if(sold)say('成交喇！');
        else if(b)say('小貓 '+b.cat.name+' 出世喇！');
        else if(grew)say('小貓長大喇！')
      }

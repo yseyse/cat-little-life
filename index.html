@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffebcd">
-<title>貓咪小日子 · 笑眼小屋 0.11</title>
+<title>貓咪小日子 · 笑眼小屋 0.12</title>
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{color-scheme:light;--ink:#553522;--paper:#fff7e6;--edge:#784c32;--peach:#ffd3ad}
 body,html{margin:0;width:100%;height:100%;overflow:hidden}
@@ -135,16 +135,31 @@ svg{width:100%;height:100%;display:block;pointer-events:none}svg *{pointer-event
 #care .round.equipped:after{content:'✓';position:absolute;right:-1.3cqw;bottom:-.9cqw;background:#338062;color:white;font:800 4cqw/5.5cqw system-ui;width:5.5cqw;height:5.5cqw;border-radius:100%}
 .houseLinks{margin-bottom:3.2cqw}
 .houseLinks .big{margin-top:0}
-.cosmos{position:relative;isolation:isolate;overflow:hidden;text-align:center;border-radius:4.6cqw;background:radial-gradient(ellipse at 50% 24%,#8f82c6 0%,#66568f 65%,#5a487b);color:#fff7dd;padding:1.5cqw 0 3.5cqw}
-.cosmos:before,.cosmos:after{content:'';position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#fffbec 0 .39cqw,transparent .52cqw);background-size:27cqw 19cqw;background-position:-6cqw -6cqw;mask-image:linear-gradient(#000 55%,transparent 87%)}
-.cosmos:after{background-position:9cqw -2cqw;background-size:17.2cqw 13.8cqw;opacity:.5}
-.cosmos>svg{width:43cqw;height:43cqw;max-height:26cqh;margin:auto;filter:drop-shadow(0 .95cqw 0 #392d566e)}
-.cosmos h3{font-size:5.1cqw;margin:0 0 .7cqw}
-.cosmos p{margin:0;font-size:3.65cqw;color:#ffebcc}
-.cosmos i{width:4cqw;height:5.3cqw;background:#ffdc79;position:absolute;top:12%;left:22%;clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%);transform:rotate(-10deg)}
-.cosmos i+i{top:45%;left:80%;rotate:18deg}
-.cosmos i:nth-child(3){top:62%;left:13%;scale:.62}
-.cosmos i:nth-child(4){top:22%;left:75%;scale:.64}
+/* Cat planets are large single-tap targets. Keep their prices in silver. */
+.starChoices{display:grid;gap:3cqw;padding:.8cqw .45cqw 1.2cqw}
+.starChoice{--rail:#d99a62;--ribbon:#abdcd5;--base:linear-gradient(155deg,#fffefa,#fff4dd);display:grid;position:relative;isolation:isolate;align-items:center;grid-template-columns:21cqw minmax(0,1fr) 23.7cqw;column-gap:1.2cqw;padding:.65cqw 2.7cqw .65cqw .9cqw;min-height:22.5cqw;border:.56cqw solid #7e4d36;border-radius:5.4cqw;background:var(--base);box-shadow:0 .95cqw var(--rail),0 1.35cqw #835637,inset 0 .82cqw #ffffff9e,inset 0 -.95cqw #d988381f;text-align:left}
+.starChoice.tierA{--rail:#cb8eae;--ribbon:#ffa9bf;--base:linear-gradient(123deg,#ffe0f1 6%,#fff6ce 31%,#e6f9e5 62%,#dbf0ff 78%,#e6dcff)}
+.starChoice.tierB{--rail:#d59136;--ribbon:#ffcf58;--base:linear-gradient(155deg,#fffabd 8%,#ffed9f 45%,#ffdd7c 93%)}
+.starChoice.tierC{--rail:#83b6ad;--base:linear-gradient(155deg,#edfbff,#d8f5ef 54%,#c8ece1)}
+.starChoice:disabled{opacity:.66;filter:saturate(.54)}
+.starChoice:not(:disabled):active{transform:translateY(.86cqw);box-shadow:0 .55cqw #835637,inset 0 .55cqw #d988381f}
+.planet{display:block;position:relative;width:21cqw;height:21cqw;filter:drop-shadow(0 .55cqw 0 #97593535)}
+.planetLabel{display:grid;gap:1.45cqw;min-width:0;line-height:1.24;justify-items:start}
+.planetLabel strong,.starBand,.starPrice{display:flex;align-items:center;white-space:nowrap}
+.planetLabel strong{gap:1.6cqw;font-size:4.58cqw;font-weight:850}
+.planetLabel b{display:block;font-size:3.82cqw;padding:.73cqw 1.33cqw;border-radius:2.2cqw;background:var(--ribbon);border:.36cqw solid #925636;color:#573422;box-shadow:inset 0 .57cqw #ffffff70}
+.starBand{gap:.83cqw;font-size:3.72cqw;font-weight:700;color:#704429}
+.starBand svg{width:4.65cqw;height:4.65cqw}
+.starPrice{width:100%;min-height:10.8cqw;justify-content:center;background:#fffdf0;border-radius:6cqw;padding:0 .8cqw;font-size:4cqw;border:.45cqw solid #976039;box-shadow:0 .65cqw #ba824c49}
+.starPrice .denom{gap:.72cqw}
+.starPrice .denom svg{width:6cqw;height:6cqw}
+#sheet[data-view=adopt] .big[data-action=ticket]{border:.5cqw dashed #4d8678;background:#ecfff3;color:#295845;box-shadow:none}
+@media(prefers-reduced-motion:no-preference){
+ .starChoice:not(:disabled) .planet svg{animation:orbit 4s ease-in-out infinite}
+ .tierB:not(:disabled) .planet svg{animation-delay:-1.4s}
+ .tierC:not(:disabled) .planet svg{animation-delay:-2.8s}
+ @keyframes orbit{0%,100%{transform:translateY(.38cqw) rotate(-3deg)}50%{transform:translateY(-.48cqw) rotate(3deg)}}
+}
 .welcome.grown{background:radial-gradient(circle at 50% 32%,#fffdf2 0 19cqw,transparent 19.15cqw),linear-gradient(#dcd5ff,#fce6d9)}
 .grown p{max-width:70cqw;margin:.85cqw auto}
 .marketSign,.marketTools,.price{display:flex;align-items:center}
@@ -168,11 +183,6 @@ svg{width:100%;height:100%;display:block;pointer-events:none}svg *{pointer-event
 .locked:disabled canvas{filter:brightness(0) sepia(.8);opacity:.18}
 .card small{text-align:center}
 @media (prefers-reduced-motion:no-preference){
- .cosmos>svg{animation:orbit 4.4s ease-in-out infinite}
- .cosmos i{animation:twinkle 2.8s ease-in-out infinite alternate}
- .cosmos i:nth-child(even){animation-delay:-2s}
- @keyframes orbit{50%{transform:translateY(-1cqw) rotate(4deg)}}
- @keyframes twinkle{0%{opacity:.36}88%,100%{opacity:1}}
 }
 
 .week{display:flex;flex-wrap:wrap;justify-content:center;gap:2.1cqw;margin:1.6cqw auto 3cqw}
@@ -516,6 +526,34 @@ function icon(name) {
     art.tree=P('M15 17 V31 Q15 35 19 35 H45 Q49 35 49 31 V17 M32 35 V49','none',ink,4)+
       R(4,4,22,20,7,peach)+R(38,4,22,20,7,mint)+R(20,42,24,19,7,butter)+
       E(15,14,4,4,milk)+E(49,14,4,4,milk)+P('M32 57 Q19 47 28 46 Q31 46 32 49 Q35 44 39 48 Q42 51 32 57Z',cherry,'none');
+    // Three illustrated cat planets. Ring, face and trim keep the same
+    // silhouette so the button silhouettes line up, even at narrow widths.
+    const planet=(grade,paint,ring,shade)=>{
+      const key='planetCoat'+grade;
+      const palette='<defs><linearGradient id="'+key+'" x1="18%" y1="8%" x2="82%" y2="92%">'+
+        paint.map((v,i)=>'<stop offset="'+Math.round(i*100/(paint.length-1))+'%" stop-color="'+v+'"/>').join('')+
+        '</linearGradient></defs>';
+      const face=E(22,34.5,3.3,1.55,'#fa8a83')+E(43,34.5,3.3,1.55,'#fa8a83')+
+        [23.2,41.6].map(x=>grade==='B'?line('M'+(x-2.4)+' 30.5q2 -5 4.8 0',ink,2.2):
+          E(x,29.5,2.35,2.9,ink)+E(x-.69,28.4,.82,.85,milk)).join('')+
+        (grade==='C'?'':P('M29 33Q32 42 35 33Z','#ff8f93',ink,1.5))+
+        line('M28 32.4 Q29 35.6 32 32.6 Q35 35.6 36 32.4',ink,1.6);
+      const trim=grade==='A'?sparkle(32,20,.68)+sparkle(10,13,.54)+sparkle(51,49,.82):
+        grade==='B'?P('M24 16L23 7L29 11L32 4L36 11L42 7L40 16Z','#ffc333',ink,1.8)+E(32,12,1.6,1.7,'#ff775c')+sparkle(54,45,.83):
+        P('M25 16Q27 21 29 16 M31 15Q32 23 34 15 M37 16Q38 21 40 16',shade,shade,1.8);
+      return palette+
+        P('M10 39Q3 36 9 32Q14 28 54 22Q60 21 61 25Q64 29 55 37L53 30Q38 29 11 43Z',ring,ink,1.9)+
+        P('M13 26L12 13Q12 8 17 11L25 16Q32 13.8 39 16L47 11Q53 8 52 15L51 26C59 42 48 53 32 53C16 53 5 41 13 26Z','url(#'+key+')',ink,2.15)+
+        fill('M15.6 14.4L22 18.2L16.3 22.5Z M48.7 14.4L42 18.2L47.8 22.5Z','#fb988a')+
+        fill('M12 35Q19 50 39 47Q48 45 52 35Q51 51 32 52Q14 51 12 35',shade)+
+        glint('M17 26Q18 23 20 22')+face+
+        P('M11 35Q1 41 4 47C10 58 64 39 61 25C63 30 55 34 48 37Q29 45 13 45Q6 45 11 40Z',ring,ink,1.9)+
+        line('M14 47Q27 47 40 42','#fff9dc',1.4)+trim+sparkle(6,24,.54)+sparkle(56,14,.55)
+    };
+    art.planetA=planet('A',['#ff9ab7','#ffcea7','#fff4ac','#a1e6cd','#96dcff','#c5b3fa'],'#fea1bd','#ad9aef');
+    art.planetB=planet('B',['#fff7c0','#ffdf75','#ffb63d'],'#fff2aa','#e59236');
+    art.planetC=planet('C',['#ffeed2','#ffdbab','#ffc280'],'#89d8d3','#e9a064');
+    art.tinyStar=P('M32 5 L41 22 L60 25 L46 39 L49 58 L32 49 L15 58 L18 39 L4 25 L23 22Z','#ffcd47','#875325',4)+glint('M30 16L25 26L16 28');
     icon.gallery=Object.create(null);
     for (const [key,drawing] of Object.entries(art))
       icon.gallery[key]='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round">'+drawing+'</svg>';
@@ -2313,7 +2351,13 @@ const starsByForm={
 };
 function rarity(key){return starsByForm[key.split('-')[1]]}
 const albumKeys=coatKeys.flatMap(coat=>markKeys.concat(costumes).map(k=>coat+'-'+k));
-const costumeDraw=costumes.flatMap(k=>Array([0,0,0,6,3,1][starsByForm[k]]).fill(k));
+// Costs use the same silver balance as the rest of the household.
+const starGrades={
+ A:{name:'彩色貓星',cost:1000,min:3,max:5,weights:[60,30,10]},
+ B:{name:'金色貓星',cost:500,min:2,max:4,weights:[60,30,10]},
+ C:{name:'普通貓星',cost:100,min:1,max:3,weights:[60,30,10]}
+};
+const formsByStars=Array.from({length:6},(_,n)=>Object.keys(starsByForm).filter(k=>starsByForm[k]===n));
 const isKitten=c=>c.adult>0;
 const buyers=['花店阿晴','茶餐廳波叔','插畫師阿澄','麵包師傅小麥','電車迷阿樂','圖書館慧姨','花農冬冬','攝影師小瞳'];
 const merchandise={
@@ -2398,13 +2442,23 @@ function pairedKitten(s,a,b){
  }
  return child
 }
-// Star kittens keep a surprise costume pool independent of breeding.
-function surprise(s){
+// Pick the main adult form once at adoption. The genes and role in the
+// existing save format preserve the result through reloads and growth.
+function starAppearance(s,grade){
  const first=s.roles.length===1&&!s.cats.some(c=>c.role!=='plain')&&!s.nursery?.cat?.role;
- // A first costume is guaranteed. Later draws have a 35%
- // costume chance. Within the costume pool 3, 4 and 5 stars weigh 6:3:1.
- if(!first&&Math.random()<.65)return 'plain';
- return roll(costumeDraw)
+ // The first costume bonus only applies within the chosen grade.
+ const low=first?Math.max(3,grade.min):grade.min;
+ const weights=grade.weights.slice(low-grade.min);
+ let draw=Math.random()*weights.reduce((sum,w)=>sum+w,0);
+ let level=low;
+ while(level<grade.max&&draw>=weights[level-low]){
+   draw-=weights[level-low];level++
+ }
+ const form=roll(formsByStars[level]);
+ if(markKeys.includes(form))return {role:'plain',pattern:form};
+ // Costume cats also inherit a base pattern for their separate colour card.
+ const r=Math.random();
+ return {role:form,pattern:r<.6?'plain':r<.8?'stripes':'socks'}
 }
 // Local calendar dates, converted to day numbers without 23/25-hour DST errors.
 const dailyGifts=[150,180,0,200,220,250,0],makeupCost=300;
@@ -2605,12 +2659,16 @@ function upgradeSave(s){
  Object.assign(s,next);
  return s
 }
-function drawStar(s,now=Date.now(),useTicket=false){
- if(!canWelcome(s)||(useTicket?!s.tickets:s.coins<100))return null;
- const r=Math.random(),pattern=r<.6?'plain':r<.8?'stripes':'socks';
- const c=makeCat(s,{trust:40,role:surprise(s),pattern});
+function drawStar(s,now=Date.now(),useTicket=false,grade='C'){
+ if(typeof grade!=='string'||!Object.hasOwn(starGrades,grade)||typeof useTicket!=='boolean')return null;
+ if(!canWelcome(s)||s.seq>=1e8-1||!Number.isFinite(now)||now<0||now+growthTime>1e14)return null;
+ const pool=starGrades[grade];
+ if(useTicket){
+   if(grade!=='C'||!Number.isSafeInteger(s.tickets)||s.tickets<1)return null
+ }else if(!Number.isSafeInteger(s.coins)||s.coins<pool.cost)return null;
+ const c=makeCat(s,{trust:40,...starAppearance(s,pool)});
  c.adult=now+growthTime;
- if(useTicket)s.tickets--;else s.coins-=100;
+ if(useTicket)s.tickets--;else s.coins-=pool.cost;
  s.cats.push(c);focusCat(s,c);
  return {cat:c,bonus:false}
 }
@@ -3073,17 +3131,17 @@ function albumLore(c){
 // A keepsake portrait. The cat and their new companion stay still while streamers unfold.
 function drawFarewell(ctx,cat,buyer,t,shopName='寵物店'){
  const pi=Math.PI,tau=2*pi,{sin,cos}=Math;
- const ink='#603927',milk='#fff9e7',pink='#ff837b',honey='#ffca57',leaf='#8fc795';
+ const ink='#62392f',milk='#fffdf1',pink='#ff958f',honey='#ffd572',leaf='#96c9aa';
  const id=Math.max(0,buyers.indexOf(buyer))%8;
- const [hair,shine,shirt,shade,skin]=[
-   ['#975036','#d37d50','#79ccb3','#4b9c92','#ffddbd'],
-   ['#624237','#916653','#78b9dc','#4c8caf','#f5bc8b'],
-   ['#603c3a','#9e6660','#f49388','#d46a62','#ffdab2'],
-   ['#c47a45','#f3ac6e','#ffa16a','#d76d48','#ffdfbc'],
-   ['#483634','#775150','#70c3bb','#438c91','#f2c196'],
-   ['#846059','#bd8b7b','#be9fd4','#977ab0','#ffe3c7'],
-   ['#784737','#ae7050','#6bb39a','#458475','#e9b181'],
-   ['#483437','#775051','#f5b550','#d38846','#ffdab2']
+ const [hair,shine,deep,shirt,shade,skin,blush]=[
+   ['#9f5943','#f4aa73','#683b34','#92d6be','#57aa98','#ffe4d0','#f58877'],
+   ['#605050','#bd9174','#4e3941','#91c9d8','#538cac','#f9cea4','#ed8973'],
+   ['#674044','#ca786f','#482d3a','#ffa8a3','#d77376','#ffdfc6','#ff8170'],
+   ['#c07850','#ffcb91','#89503d','#ffb090','#e77d5d','#ffe4d0','#f69074'],
+   ['#494054','#977789','#3d3045','#8abdcf','#3b8398','#ffd7b3','#f28b6a'],
+   ['#855967','#db9695','#623f51','#c0ade7','#907cb9','#ffe6d0','#ee8781'],
+   ['#995033','#efa866','#633230','#a9d6a3','#60a994','#f1be93','#e87967'],
+   ['#51404c','#ad7867','#412f42','#ffcb77','#d58849','#ffdfc5','#f79078']
  ][id];
  function fill(p,f,s,w){
    if(f){ctx.fillStyle=f;p?ctx.fill(p):ctx.fill()}
@@ -3111,29 +3169,44 @@ function drawFarewell(ctx,cat,buyer,t,shopName='寵物店'){
  const spark=(x,y,k,r=0)=>local(x,y,k,r,()=>{
    path('M0 -14 Q2 -2 11 0 Q2 2 0 14 Q-2 2 -11 0 Q-2 -2 0 -14Z','#fffef0','#e29629',1.7)
  });
- const flower=(x,y,k,r,c)=>local(x,y,k,r,()=>{
-   for(let n=0;n<5;n++)local(0,0,1,n*tau/5,()=>oval(0,-7,5,6,c,ink,1.6));
-   oval(0,0,5.2,5.2,honey,ink,1.6);oval(-1.5,-1.2,1.5,1.5,milk)
- });
  ctx.save();ctx.scale(2,2);ctx.lineJoin='round';ctx.lineCap='round';
- box(0,0,396,250,0,gradient(0,250,'#ffd9af','#fff2b3','#ffc391'));
- // A halo of scalloped sunbeams printed behind the portrait.
- local(199,141,1,0,()=>{
-   for(let i=0;i<22;i++){
-     ctx.rotate(tau/22);
-     path('M0 0 L-22 -290 L22 -290Z','#fff7d25e',null)
-   }
- });
- for(const [x,y,r] of [[72,55,22],[126,32,11],[22,184,31],[363,157,37],[318,29,12],[59,186,23],[360,125,9]]){
-   oval(x,y,r,r,'#fffaf35c')
+ box(0,0,396,250,0,gradient(0,250,'#fbbba6','#ffe5bd','#fff1d0','#ffccb6'));
+
+ // Painted cream light, little sugar flowers and glints around the frame.
+ function glow(x,y,w,h,color,alpha=1){
+   ctx.save();ctx.translate(x,y);ctx.scale(w,h);ctx.globalAlpha=alpha;
+   const g=ctx.createRadialGradient(0,0,.02,0,0,1);
+   g.addColorStop(0,color);g.addColorStop(.5,color+'98');g.addColorStop(1,color+'00');
+   ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore()
  }
+ const pen=(d,c=ink,w=1.3)=>path(d,null,c,w);
+ const wash=(d,c)=>path(d,c,null);
+ const daisy=(x,y,k,r,c)=>local(x,y,k,r,()=>{
+    for(let j=0;j<7;j++)local(0,0,1,j*tau/7,()=>oval(0,-7.3,3.75,6.2,c,'#ab6a48',.95));
+    oval(0,0,5.2,5.2,honey,'#ab6a48',1.1);oval(-1.65,-1.4,1.35,1.35,milk)
+ });
+ glow(182,107,209,195,'#fff9e0');
+ for(let j=0;j<32;j++){
+   const x=j*87%403,y=(j*j*19+41)%277,r=2+(j*7)%19;
+   oval(x,y,r,r,j%2?'#fff9ec51':'#fffef663')
+ }
+ // A slim line and soft floral corners give the picture a printed edge.
+ box(7,7,382,236,16,null,'#fffbeaaf',2);
+ for(let n=0;n<2;n++)local(n?396:0,250,1,0,()=>{
+   if(n)ctx.scale(-1,1);
+   wash('M0 0V-57 Q11 -74 27 -46 Q44 -58 59 -29 Q75 -38 91 -21 L97 0Z','#ffeed5');
+   pen('M15 0 Q22 -18 9 -59 M24 -2 Q55 -38 99 -38','#7ea374',2);
+   for(const [x,y,r] of [[13,-52,-.52],[28,-36,.6],[53,-28,-.53],[73,-42,.87],[9,-24,-1],[39,-13,.85]])
+     oval(x,y,5,11,leaf,'#678f70',1.3,r);
+   daisy(20,-14,1.27,n?-.4:.3,milk);daisy(43,-32,.76,.22,'#ffaca0');daisy(89,-8,.8,.2,milk)
+ });
  // A scatter of tiny cut-paper pieces remains in the still, even with reduced motion.
- const palette=['#f76464','#efac25','#2bb39d','#fb7fa2','#a486d6'];
+ const palette=['#fa746f','#ffc247','#55c4af','#ff90a2','#be9fe4'];
  for(const [j,[x,y]] of [[56,19],[18,47],[9,92],[126,55],[335,26],[313,10],[377,50],[71,120],[364,107],[138,11],[32,170],[351,198]].entries()){
    local(x,y,.9,.4+j*.91,()=>box(-2,-4,4,8,1,palette[j%5]))
  }
  // Loose strips float behind the subjects so they never obscure either face.
- for(let j=0;j<57;j++){
+ for(let j=0;j<43;j++){
    const side=j%2?-1:1;
    const q=(j*.618034)%1,w=(j*.4142)%1,z=(j*.3281)%1;
    const age=t-(j%5)*.079-(j>34?.8:0);
@@ -3147,119 +3220,182 @@ function drawFarewell(ctx,cat,buyer,t,shopName='寵物店'){
      box(-a,-4.4,2*a,8.8,1.3,palette[j%5])
    })
  }
- // Soft banks of flowers at the lower corners.
- for(let n=0;n<2;n++)local(n?396:0,250,1,0,()=>{
-   if(n)ctx.scale(-1,1);
-   path('M-5 -69 Q20 -81 36 -51 Q61 -66 78 -34 Q91 -44 113 -21 L115 4 L-5 4Z','#ffe8c8',milk,4);
-   path('M19 5 Q35 -11 18 -39 M35 0 Q58 -23 88 -23',null,'#6d9964',2.6);
-   for(const [x,y,r] of [[15,-34,-.6],[30,-22,.6],[52,-17,-.4],[77,-23,1.1],[84,-8,1.7],[7,-12,-1]])
-     oval(x,y,5.7,10,leaf,'#698458',1.7,r);
-   flower(37,-11,1.03,n?-.4:.3,n?milk:'#ff9b8c');
-   flower(57,-24,.72,.22,n?'#ff9b8c':milk)
- });
- // A little rise of the portrait with the first notes, no limb-by-limb posing.
- local(200,250,1-.035*(1-ease(t/.36)),0,()=>{
+ // Keep the embrace still. Only the paper and light move around the portrait.
+ local(200,250,1-.019*(1-ease(t/.38)),0,()=>{
    ctx.translate(-200,-250);
-   const formal=id===1||id===4;
-   const glasses=id===1||id===5||id===7;
-   const longHair=[0,2,3,6,7].includes(id);
-   const seat=gradient(132,121,shirt,shirt,shade);
-   const head=(fn)=>local(glasses?251:245,94,1,-.155,fn);
+   const short=id===1||id===4, glasses=id===1||id===5||id===7;
+   const bright=[0,2,4,7].includes(id);
+   const head=draw=>local(short?245:240,94,1,short?-.153:-.221,draw);
+   const fabric=gradient(151,92,shirt,shirt,shade);
+   const locks=gradient(-68,115,hair,hair,deep);
+   const rim='#633836',lineColor='#543334';
+   // The far layer of hair floats behind the shoulders.
    head(()=>{
-     if(id===0||id===5){
-       oval(55,-44,30,28,hair,ink,3);
-       path('M55 -63 Q71 -64 76 -50 M76 -44 L76 -42',null,shine,4.4);
-       path('M45 -72 C31 -78 26 -70 29 -57',null,ink,2.6)
+     if(id===0||id===5||id===6){
+       local(53,-28,1,.35,()=>{
+         path('M-26 9 Q-35 -12 -21 -26 C0 -50 37 -31 37 -8 Q39 22 16 28 L-12 25Z',gradient(-37,50,hair,deep),rim,2.4);
+         pen('M-9 -32 Q26 -37 33 -6 Q25 -26 11 -24 M30 -12 Q17 -31 -11 -20',shine,1.45);
+         pen('M8 -33 Q34 -34 37 -6 M29 18 Q46 11 43 -4',rim,1.3)
+       })
      }
-     if(longHair){
-       path('M-69 -8 C-83 54 -50 71 -77 78 Q-63 91 -48 80 Q-39 106 5 86 Q38 97 50 81 Q66 94 82 74 C60 75 93 42 64 -19Z',gradient(-35,115,hair,'#593528'),ink,3);
-       path('M59 36 Q66 63 57 68 M70 51 Q68 60 73 66',null,shine,2.8)
+     if(!short){
+       path('M-72 -6 C-80 23 -61 48 -84 63 Q-71 72 -62 67 Q-55 85 -36 82 L10 85 C39 92 85 108 101 74 C80 88 62 65 77 46 Q88 35 87 4 C95 -19 78 -38 49 -43Z',gradient(-29,115,hair,deep,hair),rim,2.55);
+       path('M63 -36 C122 -9 72 46 110 67 Q98 72 90 64 C82 79 95 95 110 83 Q105 107 79 96 C66 114 38 105 30 71Z',locks,rim,2.35);
+       pen('M82 20 C88 42 63 70 95 88 M70 36 Q55 74 73 86 M101 60Q90 57 91 41',hair,2.5);
+       pen('M88 5 Q95 14 89 37 M87 43 Q82 56 86 62 M66 70 Q67 84 81 87',shine,1.2);
+       pen('M92 26 C98 40 88 45 113 58 Q126 69 108 78 M106 102 Q86 113 72 97',rim,1.25)
      }
    });
-   // Sweater and the arm tucked underneath the cat.
-   path('M86 240 C67 216 86 184 136 170 L203 141 Q224 135 248 137 C302 142 321 171 314 210 Q312 251 282 260Z',seat,ink,3.6);
-   path('M222 142 Q259 122 280 158 Q270 185 242 177 Q211 187 208 158Z',milk,ink,2.5);
-   path('M243 174 L243 164 M275 158 Q292 164 295 173',null,shade,3);
-   // Hair, ears and face are drawn separately to let the cheek nestle into the cat.
+   // A tucked neck and a scalloped collar, with tiny stitched details.
+   path('M83 242 Q67 187 136 172 L212 144 Q236 134 258 140 Q287 145 302 164 Q324 196 310 234 L293 265 H99Z',fabric,rim,2.7);
+   path('M201 151 Q217 146 220 133 L252 126 Q250 144 261 155 L237 182Z',gradient(135,33,'#da866d',skin),rim,1.8);
+   path('M213 148 Q223 160 236 171 Q220 186 203 170 Q197 160 198 154Z M236 171 Q253 158 257 147 L273 153 Q269 178 254 179 Q244 179 236 171Z',milk,rim,1.85);
+   pen('M208 169 Q223 178 231 172 M243 172 Q258 181 268 157','#deaf87',1.2);
+   if(short){
+      const tie=id===1?'#be5d51':'#395c89';
+      path('M231 174 L241 174 L246 203 L229 204Z',tie,rim,1.8);
+      pen('M232 188L242 183 M231 199L244 192','#ffda8d',2.1);
+      path('M229 168 L241 168 L244 171 L239 178 H233 L228 171Z',tie,rim,1.65)
+   }else local(235,172,.81,-.09,()=>{
+     path('M-1 0 Q-21 -16 -20 -2 L-18 7 Q-16 13 0 3 Q12 11 17 9 Q24 -3 18 -8 Q15 -11 0 0Z',id===2?'#e5666e':'#f59886',rim,1.95);
+     path('M-1 2 L-12 15 L-4 13 L-1 18 L2 3 L9 18 L12 12 L18 12 L4 1',pink,rim,1.6);
+     oval(0,1,4.5,4.5,honey,rim,1.6);oval(-1,0,1.4,1.4,milk)
+   });
    head(()=>{
-     oval(0,-5,72,71,hair,ink,3.5);
-     oval(62,18,14,16,skin,ink,3.1);
-     path('M65 14 Q73 10 69 22',null,'#ce7c5a',2.5);
-     if(id===0||id===5||id===7)oval(67,31,4,4,milk,ink,1.6);
-     path('M-62 -16 C-73 17 -63 52 -22 60 C2 67 52 57 57 19 Q65 -18 29 -39 Q-32 -62 -62 -16Z',gradient(-30,92,'#f3ac79',skin,skin,'#ffd1aa'),ink,3.2);
-     // Baby bangs, a curved forelock and a couple of reflected highlights.
-     if(formal||id===7){
-       path('M-68 1 C-91 -30 -60 -62 -31 -63 L-37 -75 Q-25 -77 -14 -67 C6 -94 78 -65 71 -4 Q72 8 56 20 Q48 14 47 -4 Q20 -10 9 -24 L12 -11 Q-11 -11 -25 -28 Q-35 -16 -63 -12Z',hair,ink,3.1);
-       path('M-44 -43 Q-34 -48 -24 -48 M-15 -50 L-11 -50 M34 -42 Q44 -37 49 -29',null,shine,5.6)
+     // Broad tapered locks, a round cheek, and fine highlights.
+     path('M-67 31 C-89 -15 -76 -68 -18 -76 C39 -84 82 -60 77 -5 Q78 50 45 62 L-32 60Z',locks,rim,2.72);
+     oval(57,18,13.3,16.3,skin,rim,2.1,.2);
+     pen('M61 23 Q69 8 58 13 M60 14 Q67 16 59 22','#d78674',1.5);
+     path('M-61 -19 C-66 -2 -66 18 -54 37 C-45 51 -28 59 -10 62 C2 65 32 56 46 39 Q56 26 55 5 C50 -52 -20 -63 -61 -19Z',gradient(-32,92,'#efaa87',skin,'#ffead7',skin),rim,2.28);
+     // Feathered blush, light rim and a delicate little nose.
+     wash('M-56 31 Q-44 51 -8 58 Q36 54 51 27 Q39 53 1 61 Q-32 65 -56 31','#ea9d7d4d');
+     for(const x of [-38,26]){
+       glow(x,23,17,10,blush,short?.57:.84);
+       for(let a=-1;a<=1;a++)pen('M'+(x+a*4)+' 23l-1.7 2.6','#d96461a6',1.05);
+       oval(x-2,19.7,1.9,1.1,'#fff1d6',null,1,-.28)
+     }
+     pen('M-11 21.5Q-9 23 -7.8 21.8','#db9076',1.35);
+     oval(-7,32,10.8,5.5,'#f8a48734');
+     if(id===1){
+       path('M-9 26 Q-14 22 -18 27 Q-22 31 -26 28 Q-20 37 -9 30 Q2 37 9 27 Q6 30 1 26 Q-5 22 -9 26Z',hair,rim,1.4);
+       pen('M-14 35 Q-9 39 -4 35',lineColor,1.85)
+     }else if(id===2||id===6){
+       path('M-18 30 Q-10 34 0 29 Q-6 45 -18 30Z','#9f4547',lineColor,1.65);
+       wash('M-14 34 Q-11 32 -5 34 Q-9 39 -14 34Z','#ffab90')
      }else{
-       path('M-65 10 C-88 -9 -69 -68 -20 -73 Q54 -88 70 -30 Q76 -10 61 15 Q43 14 40 -18 Q34 -9 20 -8 Q23 -18 17 -26 Q10 -13 -10 -8 L-11 -18 Q-30 -6 -42 -11 L-37 -21 Q-50 -13 -61 -13Z',hair,ink,3);
-       path('M-53 -36 Q-44 -48 -30 -50 M-20 -53 L-14 -53 M43 -27 Q43 -20 47 -12',null,shine,5.3)
+       pen('M-17.2 30.1 Q-10 37.2 -1 29.7','#743839',2.17);
+       pen('M-12.2 36.4 Q-10 37.4 -7.4 36.4','#d98073',.84)
+     }
+     // Varied expressions: reflective eyes glancing towards the cat or closed lashes.
+     for(const [x,side] of [[-32,-1],[16,1]]){
+       local(x,8,1,0,()=>{
+         pen('M-8 -12 Q-1 -17 7 -13',deep,short?2.65:1.55);
+         if(bright){
+           const sideShift=short?-2:-2.35;
+           oval(-.7,1,10.2,11.3,'#fffdfa');
+           local(sideShift,.9,1,0,()=>{
+             oval(0,0,8.55,10.72,gradient(-10,20,'#402933','#663536',id===4?'#73ad9a':'#d98d4d'),lineColor,1.46);
+             oval(0,-1.5,5.35,7.6,'#412730');
+             pen('M-5 5.5 Q-1 10 5 5','#ffd785',1.6);
+             oval(-3.65,-4.5,3.45,3.5,'#fffdf4');
+             oval(3.65,2.2,1.7,1.85,'#fffef9');
+             oval(2,6.15,1.1,1.2,'#fff2ce')
+           });
+           ctx.scale(side,1);
+           if(short)pen('M-10 -4 Q0 -16 10 -3',lineColor,2.52);
+           else wash('M-11 -1 C-10 -12 1 -16 10 -8 L14 -10 Q14 -7 11 -5 L14 -5 Q13 -3 10 -3 Q10 -1 9 1 C7 -10 -5 -13 -11 -1Z',lineColor);
+           pen('M-3 12 Q2 12.7 5 10.5',lineColor,1)
+         }else{
+           ctx.scale(side,1);
+           if(short)pen('M-9 6 Q0 -5 9 6',lineColor,3.2);
+           else wash('M-10 7 C-7 -1 5 -5 10 2 L14 0 Q14 4 11 5 Q13 5 14 4 Q14 7 10 7 C5 2 -1 1 -9 9 Q-11 10 -10 7Z',lineColor)
+         }
+       });
+       if(glasses){
+         oval(x,10,19,17,'#fff5e81c',id===5?'#95524b':deep,1.85);
+         pen('M'+(x-14)+' 7q2 -6 7 -8','#fffaf2b0',1.72)
+       }
+     }
+     if(glasses)pen('M-13 10 Q-8 6 -3 10 M35 9L56 5',deep,1.84);
+     // The fringe leaves both irises clear even under a hat.
+     if(short){
+       path('M-64 17 C-74 4 -86 -29 -66 -50 Q-71 -64 -59 -65 Q-46 -64 -38 -69 Q-42 -76 -52 -74 Q-40 -87 -25 -76 C-12 -89 13 -81 23 -78 C48 -82 92 -44 67 -1 L55 15 Q42 5 40 -12 Q22 -9 4 -30 L7 -18 Q-14 -20 -22 -31 Q-32 -15 -57 -13Z',locks,rim,2.44);
+       pen('M-58 -37 Q-50 -59 -30 -61 M-51 -36 Q-37 -49 -24 -49 M-15 -54 C0 -46 6 -30 34 -28 M25 -56Q55 -37 57 -14',shine,1.9);
+       pen('M-62 -26 Q-44 -18 -23 -35 Q-15 -43 -16 -47 M-6 -53Q7 -23 35 -21 M39 -33 Q42 -9 55 -2',deep,1.25)
+     }else{
+       wash('M-57 -20Q-39 -17 -28 -26 Q-34 -18 -40 -15 Q-9 -10 9 -26 Q5 -20 -3 -14 Q23 -14 27 -27 Q34 -1 48 -2 Q45 -7 47 -12 L57 5 L54 -42 L-40 -39Z','#de95775e');
+       path('M-64 23 Q-81 -2 -72 -34 C-63 -66 -37 -75 -15 -76 Q2 -82 17 -76 C53 -78 84 -55 74 -18 Q71 -3 59 9 Q57 24 69 31 Q53 35 49 10 Q45 17 46 30 Q39 21 43 1 Q48 -21 30 -29 Q33 -20 30 -14 Q24 -25 18 -25 Q10 -14 -8 -13 Q-2 -17 0 -23 Q-21 -12 -39 -15 Q-33 -19 -29 -26 Q-42 -16 -55 -17 C-64 1 -53 17 -56 29 Q-58 37 -63 38 Q-59 34 -64 23Z',gradient(-74,97,deep,hair,hair,deep),rim,2.34);
+       pen('M-68 9 Q-74 -31 -48 -48 M-64 -10 Q-57 -27 -44 -32 Q-13 -41 0 -64 M-36 -27 Q-13 -30 0 -50 M-16 -17 C-2 -23 12 -34 9 -55 M6 -21 Q15 -34 13 -44 M20 -63 Q20 -48 44 -35 Q65 -22 54 14 M43 -51 Q62 -42 67 -23',deep,1.24);
+       wash('M-61 -38 Q-50 -57 -30 -59 L-33 -54 Q-19 -57 -10 -61 Q-13 -56 -15 -54 L-10 -55 Q-23 -42 -32 -42 L-29 -46 Q-45 -44 -49 -40 L-48 -44Z',shine+'9e');
+       wash('M28 -61 Q41 -61 55 -49 L51 -48 L60 -38 Q48 -46 45 -46 L46 -43 Q31 -51 28 -61Z',shine+'ae');
+       pen('M-47 -48 L-36 -53 M-30 -55 L-28 -56 M35 -55 L43 -51 M49 -10 Q51 -5 50 -2','#ffe2bba8',1.95);
+       pen('M-43 -20 Q-29 -24 -19 -38 M-28 -18 Q-7 -23 5 -40 M18 -50 Q26 -35 38 -33 Q51 -30 56 -18 M16 -22 Q21 -28 18 -41',shine,1);
+       pen('M-56 -53 Q-43 -76 -18 -74 M-12 -74 Q-2 -86 18 -78 M-9 -75 Q-11 -83 -19 -85 M-61 28 Q-67 41 -58 44',rim,1.28)
      }
      if(id===0||id===6){
-       oval(46,-34,6,13,leaf,ink,1.9,-.65);
-       oval(64,-17,6,11,leaf,ink,1.9,1.2);
-       flower(50,-19,1.05,.34,milk);
-       flower(65,-32,.66,.08,'#ff9882')
-     }else if(id===2||id===4||id===3){
-       local(-3,-46,.91,-.07,()=>{
+       oval(50,-31,5,13,leaf,'#6d7857',1.15,-.68);
+       oval(66,-12,4.6,10.4,leaf,'#6d7857',1.2,1.19);
+       daisy(51,-18,1.16,.34,milk);
+       daisy(65,-31,.76,.24,id===6?'#ffcb78':'#ff9280');
+       daisy(69,-18,.46,.08,'#fff8dc')
+     }else if([2,3,4].includes(id)){
+       local(-2,id===3?-47:-52,.95,-.06,()=>{
          if(id===3){
-           path('M-59 2 Q-86 -21 -53 -28 Q-28 -55 -4 -32 Q24 -53 42 -27 Q73 -28 64 4 L56 20 Q-6 5 -56 20Z',milk,ink,3.2);
-           path('M-31 -25 Q-36 -20 -35 -13 M21 -27 Q27 -23 28 -13',null,'#d9a079',3)
+           path('M-55 6 C-82 -20 -62 -36 -43 -32 Q-9 -56 7 -33 C27 -49 54 -38 55 -25 Q82 -18 64 7 L56 18 Q-6 6 -52 21Z',milk,rim,2.25);
+           pen('M-30 -29 Q-38 -21 -33 -10 M21 -32 Q31 -22 27 -12 M-55 12 Q-3 -3 60 9','#e4b291',2)
          }else{
-           const hue=id===2?'#dd6351':'#4e738e';
-           oval(-5,-29,7,8,hue,ink,3);
-           path('M-60 18 Q-89 13 -72 -7 C-39 -35 35 -40 70 -11 Q87 3 58 20 Q-5 2 -60 18Z',hue,ink,3.2);
-           path('M-40 -6 Q-30 -12 -17 -12 M-10 -13 L-7 -13',null,'#ffffff63',5.7);
-           if(id===4)path('M-68 17 Q-38 9 10 12 Q-36 30 -68 27Z','#3e5666',ink,2.6)
+           const hue=id===2?'#ce595d':'#456188';
+           oval(8,-30,6,7,hue,rim,2.2);
+           path('M-60 18 Q-95 10 -68 -12 C-35 -37 37 -39 67 -12 Q87 3 58 20 Q-6 1 -60 18Z',gradient(-35,58,id===2?'#ff9880':'#759fba',hue),rim,2.36);
+           pen('M-63 12 Q0 -5 66 14 M-44 -10 Q-22 -23 10 -23','#fff9db93',2.22);
+           if(id===4)path('M-67 16 Q-37 7 16 11 Q-21 30 -63 24Z','#354565',rim,2);
+           if(id===4){
+             oval(33,1,8.5,7.9,honey,rim,1.35);
+             oval(33,3.6,3.8,2.8,rim);
+             for(let i=-1;i<=1;i++)oval(33+i*3.3,-1.5+i*i,1.38,1.7,rim)
+           }else daisy(44,4,.79,.17,milk)
          }
        })
-     }else if(id===5){
-       path('M39 -25 Q31 -46 42 -39 L52 -28 Q62 -41 67 -35 Q71 -26 62 -20Z','#ee8d93',ink,2);
-       oval(52,-24,5,5,honey,ink,2)
+     }else if(id===5||id===7){
+       local(54,-22,1,.71,()=>{
+          path('M0 -2 Q-19 -19 -19 -8 L-18 6 Q-16 14 0 3 Q17 15 18 7 L18 -7 Q18 -18 0 -2Z','#f59092',rim,1.65);
+          pen('M-5 -3 L-12 -6 M4 1 L14 4','#d46966',1.4);
+          oval(0,0,4.85,5.1,honey,rim,1.47);oval(-1.3,-1.6,1.3,1.3,milk)
+       })
      }
-     for(const x of [-31,18]){
-       oval(x+(x<0?-7:7),26,12.6,7.1,'#fa9483');
-       oval(x+(x<0?-10:4),24,2.2,1.3,'#ffd8bd');
-       path('M'+(x-8)+' 14 q7 -13 16 0',null,'#492a21',4.4);
-       if(glasses)oval(x,11,19.4,17.7,'#fff9e822',ink,2.3);
-       if(!formal&&!glasses)path('M'+(x-5)+' -1 q5 -4 10 -1',null,hair,2.3)
-     }
-     if(glasses)path('M-12 11 Q-7 7 -2 11 M37 11 L57 4',null,ink,2.6);
-     if(id===1){
-       path('M-7 24 Q-19 18 -25 30 Q-12 36 -7 30 Q-1 35 11 29 Q5 19 -7 24Z',hair,ink,1.6);
-       path('M-14 35 Q-5 41 2 35',null,ink,3)
-     }else{
-       path('M-18 26 Q-7 30 4 26 C3 43 -15 45 -18 26Z','#884033',ink,2.4);
-       path('M-14 34 Q-7 30 0 35 Q-7 42 -14 34Z','#fa9989',null)
+     if(!short){
+       oval(61,29,2.65,2.65,honey,rim,1.2);
+       pen('M61 32L62 35',rim,1.3);
+       oval(62,37,3.5,4,milk,'#a66741',1.05)
      }
    });
-   // Freeze a contented pose at the same age for every view of the photograph.
-   // A slight adjustment keeps tall headwear away from the top edge.
+   // The original cat illustration carries its own headwear, fur and markings.
    const tall=!!cat.hat||['witch','wizard','astronaut','royal','bunny','hero','dragon'].includes(cat.role);
-   local(114,221,tall?1.84:1.895,.059,()=>{
+   local(tall?105:109,217,tall?1.75:1.87,.055,()=>{
      ctx.scale(-1,1);drawCat(ctx,cat,'nuzzle',.29,{age:.29})
    });
-   // The nearer hand comes across the kitten's lap; a matching cuff finishes
-   // each sleeve. Both hands stay below the cheeks, leaving the face in view.
-   path('M88 224 Q65 196 87 182 Q97 175 104 182 Q109 187 99 191 Q114 192 114 199 Q115 206 110 207 Q112 216 105 218 Q102 228 88 224Z',skin,ink,3);
-   path('M99 191 L90 193 M110 207 Q108 202 96 202 M105 218 Q104 212 94 212',null,'#bd714d',2);
-   path('M77 219 Q77 213 89 215 L105 222 Q110 224 103 241 L72 233Z',milk,ink,2.3);
-   path('M80 220 L77 228 M87 222 L82 232 M94 224 L91 233',null,'#ecbb8e',2.4);
-   path('M72 229 Q93 232 106 236 Q135 228 169 229 L194 262 L92 264 Q69 255 72 228Z',seat,ink,3.1);
-   path('M99 244 L104 245 M114 244 L156 238',null,'#ffffff4d',4);
-   path('M188 205 Q158 181 148 187 Q139 190 149 199 Q132 199 128 207 Q125 212 129 216 Q125 222 133 226 Q145 239 183 232Z',skin,ink,3.1);
-   path('M149 199 L157 202 M129 216 Q133 211 143 211 M133 226 Q136 220 146 221',null,'#bd714d',2);
-   path('M283 166 Q318 155 317 201 C316 252 260 263 181 248 L175 198 Q247 216 271 187',seat,ink,3.3);
-   path('M279 190 Q292 187 297 180 M280 169 Q301 165 304 188',null,'#ffffff65',4);
-   path('M206 216 C239 219 261 212 278 202 M206 228 Q255 237 282 217',null,'#ffffff47',4);
-   path('M166 198 C164 192 188 191 192 198 L201 241 Q204 251 177 245Z',milk,ink,3);
-   path('M174 205 L180 234 M182 204 L189 237',null,'#ecbb8e',2.4)
+   // The rear hand supports the body while a curved sleeve cradles both paws.
+   path('M77 219 C66 205 72 190 82 184 Q95 176 97 183 Q99 186 93 189 Q107 185 108 192 Q108 196 101 197 Q111 196 110 202 Q110 205 104 206 Q112 205 111 210 Q104 220 96 221Z',gradient(179,42,'#fff0dd',skin),rim,2.15);
+   pen('M93 189 Q87 190 83 194 M101 197 Q92 197 88 200 M104 206Q97 205 92 209','#c9856b',1.35);
+   path('M72 207 Q93 216 104 218 L102 231 L69 227Z',milk,rim,2);
+   pen('M79 215L77 220 M84 217L82 223 M90 218L88 223 M96 220L94 225','#deb088',1.5);
+   path('M89 258 Q58 245 68 218 Q101 229 143 222 L246 228 L258 265Z',fabric,rim,2.6);
+   pen('M79 232 Q96 238 124 236','#fffdf397',3.6);
+   path('M198 222 C178 217 173 204 158 201 C150 200 142 191 139 196 Q136 201 145 206 Q123 202 120 210 Q118 213 123 214 Q118 219 126 222 Q126 229 146 231 Q158 235 179 233Z',gradient(197,41,'#fff0dc',skin),rim,2.25);
+   pen('M145 206L152 209 M123 214Q132 211 143 215 M126 222Q132 220 143 223','#cb8069',1.42);
+   path('M283 164 C315 153 329 189 316 218 C296 257 233 253 184 239 L188 205 Q240 212 266 187',fabric,rim,2.75);
+   wash('M209 233 Q284 251 314 213 Q299 247 243 247 Q215 246 193 240Z',shade+'ab');
+   pen('M210 229 Q263 236 285 212 M286 174 Q300 170 307 184','#fffded91',3.4);
+   pen('M215 222 Q251 224 268 208 M287 188 Q299 183 304 189',shade,1.7);
+   path('M168 204 Q170 199 193 201 Q197 216 189 244 Q175 245 164 237 Q170 221 168 204Z',milk,rim,2.28);
+   pen('M175 208 Q177 219 172 234 M181 207 Q184 220 179 236 M187 208 Q190 217 185 237','#e5b697',1.5);
+   if(!short)daisy(298,190,.69,.26,milk)
  });
  // Little pops of light outside the central faces.
- for(const [x,y,k,a] of [[41,117,.8,.4],[90,36,.79,.64],[342,46,.8,1.9],[333,170,.86,1.1],[36,47,.46,.9],[164,35,.5,2.1]]){
+ for(const [x,y,k,a] of [[41,117,.8,.4],[90,36,.79,.64],[361,41,.68,1.9],[364,173,.8,1.1],[36,47,.46,.9],[142,49,.68,2.1]]){
    spark(x,y,k*(1+.22*sin(7*t+a*6)*ease((3.6-t)/.5)),a*.16)
  }
- for(const [x,y,k,r] of [[54,81,1.23,-.31],[342,97,1.25,.22],[367,77,.71,.39],[110,32,.65,-.1]]){
+ for(const [x,y,k,r] of [[62,77,1.18,-.31],[354,88,1.04,.17],[370,65,.54,.29],[115,51,.6,.22]]){
    const b=ease(t/.4);
    heart(x,y+6*(1-b),k*(.7+.3*b),r)
  }
@@ -3267,7 +3403,7 @@ function drawFarewell(ctx,cat,buyer,t,shopName='寵物店'){
  for(let i=0;i<2;i++)local(i?396:0,0,1,0,()=>{
    if(i)ctx.scale(-1,1);
    const r=ease((t-i*.06)/.52);
-   local(-21+27*r,168-7*r,.90,.08*i,()=>{
+   local(-21+27*r,166-7*r,.71,.08*i,()=>{
      const spiral='M-13 26 C27 11 -12 -18 15 -35 C39 -52 46 -16 23 -20 C5 -25 -3 -51 13 -63';
      path(spiral,null,i?'#a8533f':'#397d70',6.1);
      path(spiral,null,i?pink:'#5ed1bd',4.2);
@@ -3275,7 +3411,7 @@ function drawFarewell(ctx,cat,buyer,t,shopName='寵物店'){
    })
  });
  // A souvenir label carrying the name shown on the actual shop sign.
- local(331,226,1,-.046,()=>{
+ local(331,226,1,-.040,()=>{
    box(-53,-13,106,27,11,'#ad614f70');
    box(-53,-15,106,27,11,milk,'#a55b42',1.9);
    oval(-39,1,5.5,4,'#e07656');
@@ -5011,12 +5147,13 @@ function makeWorld(canvas,S,ui){
  // Prices, rewards and existing saves all keep exact integer amounts in silver.
  const silverPerGold=1000;
  const coinRate=silverPerGold.toLocaleString('en-US')+' 銀貓幣 ＝ 1 金貓幣';
- function coins(total,balance=false){
+ function coins(total,balance=false,asSilver=false){
    const gold=Math.floor(total/silverPerGold),silver=total%silverPerGold;
    const part=(k,n,unit)=>{
      const number=n.toLocaleString('en-US'),text=number+' '+unit+'貓幣';
      return '<span class="denom '+k+'" role="img" aria-label="'+text+'" title="'+text+'">'+icon(k)+number+'</span>'
    };
+   if(asSilver)return '<span class="mini">'+part('coin',total,'銀')+'</span>';
    return '<span class="'+(balance?'purse':'mini')+'">'+
      (balance||gold?part('gold',gold,'金'):'')+
      (balance||silver||!gold?part('coin',silver,'銀'):'')+'</span>'
@@ -5213,14 +5350,21 @@ function makeWorld(canvas,S,ui){
  function marketLink(){
    return big('market',shopLink(),'market',full()?'':'soft')
  }
+ const gradeActions={rainbowStar:'A',goldStar:'B',star:'C',ticket:'C'};
  function adoption(){
-   const limit=full(),lack=S.coins<100;
-   const sky='<div class="cosmos"><i></i><i></i><i></i><i></i>'+icon('star')+
-      '<h3>貓星孕育緊小貓…</h3></div>';
+   const limit=full(),lack=S.coins<starGrades.C.cost;
    const status=limit?note('暫託已滿'):headcount()>=capacity(S)?note('屋企滿座，暫託住先'):lack&&!S.tickets?note('貓幣未夠'):'';
-   return ['貓星　'+spaces(),'star',sky+status+
-    big('star','接一隻神秘幼貓 '+coins(100),'','',limit||lack)+
-    (S.tickets?big('ticket','用 1 張貓貓券接貓（有 '+S.tickets+' 張）','star','mint',limit):'')+
+   const choices=['rainbowStar','goldStar','star'].map(id=>{
+     const grade=gradeActions[id],{min,max,name,cost}=starGrades[grade],off=limit||S.coins<cost;
+     const label=grade+' 級'+name+'，'+min+' 至 '+max+' 星，'+cost+' 銀貓幣';
+     return '<button class="starChoice tier'+grade+'" type="button" aria-label="'+label+'" data-action="'+id+'" '+(off?'disabled':'')+'>'+
+      '<span class="planet">'+icon('planet'+grade)+'</span>'+
+      '<span class="planetLabel"><strong><b>'+grade+' 級</b>'+name+'</strong>'+
+      '<span class="starBand">'+icon('tinyStar')+min+'～'+max+' 星</span></span>'+
+      '<span class="starPrice">'+coins(cost,false,true)+'</span></button>'
+   }).join('');
+   const ticket=S.tickets?big('ticket','C 級 · 貓貓券 × '+S.tickets,'star','mint',limit):'';
+   return ['貓星　'+spaces(),'star','<div class="starChoices">'+choices+'</div>'+status+ticket+
     '<div class="split">'+marketLink()+(limit||headcount()>=capacity(S)?expandLink():'')+'</div>']
  }
  function market(){
@@ -5451,7 +5595,7 @@ function makeWorld(canvas,S,ui){
     '<button data-action="light:'+key+'" aria-pressed="'+(S.lighting===key)+'">'+lab+'</button>').join('')+'</div>';
    return ['設定','settings','<div class="fact">貓叫同音效'+cta('audio',S.sound?'開啟中':'已關閉')+'</div><div class="fact">背景音樂'+cta('bgm',S.music?'開啟中':'已關閉')+'</div>'+
      '<div class="fact">日夜'+lights+'</div><div class="split">'+big('export','匯出存檔','book','soft')+big('import','匯入存檔','back','soft')+'</div>'+
-     note(!safe||loadError?'未能自動儲存，請匯出進度':'自動儲存 · 0.11')+big('close','返去玩','home')]
+     note(!safe||loadError?'未能自動儲存，請匯出進度':'自動儲存 · 0.12')+big('close','返去玩','home')]
  }
  function open(k,keep=false){
    let scroll=keep?sheet.querySelector('.body')?.scrollTop||0:0;
@@ -5550,8 +5694,8 @@ function makeWorld(canvas,S,ui){
     case 'hatPicker':open('hatPicker');break;
     case 'fitBack':open('shop');break;
     case 'hatCat':if(models().some(m=>m.id===+arg)){hatId=+arg;open('shop')}break;
-    case 'ticket':case 'star':if(view==='adopt'){
-      const result=drawStar(S,Date.now(),k==='ticket');
+    case 'ticket':case 'star':case 'goldStar':case 'rainbowStar':if(view==='adopt'){
+      const result=drawStar(S,Date.now(),k==='ticket',gradeActions[k]);
       if(result){enqueue(result);close()}
     }break;
     case 'market':open('market');break;

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffebcd">
-<title>貓咪小日子 · 笑眼小屋 0.18</title>
+<title>貓咪小日子 · 笑眼小屋 0.19</title>
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{color-scheme:light;--ink:#553522;--paper:#fff7e6;--edge:#784c32;--peach:#ffd3ad}
 body,html{margin:0;width:100%;height:100%;overflow:hidden}
@@ -713,7 +713,7 @@ function icon(name) {
   const lengths={purr:4.3,meow:.92,chirp:.342,scratch:.34,nibble:.96,lap:.93,chew:.94,stamp:.44,homecoming:3.6,bell:.64,coins:.62,starGlow:1.18,
     adopt:1.35,birth:1.60,growth:1.88,tap:.155,ball:.85,box:.87,wand:.54,fish:.76,drop:.22,scoop:.42,medicine:.55,wellAgain:.94,brush:.354,pom:.64};
   const volumes={purr:.126,meow:.134,chirp:.116,tap:.094,drop:.105,wand:.10,stamp:.155,nibble:.13,lap:.098,chew:.117,box:.138,starGlow:.107,
-    pom:.071,fish:.132,scoop:.074,brush:.122,ball:.130,scratch:.103,adopt:.148,birth:.154,growth:.16,homecoming:.19};
+    pom:.071,fish:.132,scoop:.042,brush:.122,ball:.130,scratch:.103,adopt:.148,birth:.154,growth:.16,homecoming:.19};
   const toys=['ball','wand','box','fish','pom'];
   // Short, original phrases played on round wooden keys with a glimmer of glass.
   // Seconds, MIDI note, velocity. The last notes of each welcome land as a chord.
@@ -756,6 +756,12 @@ function icon(name) {
   for(const [id,n] of ['popStar','bloom','nova'].entries()){
     lengths[n]=1.32;volumes[n]=.16;
     tunes[n]=[[0,48,1],[.03,60,.92],[.08,67,.8],[.15,72,.69],[.24,76,.58],[.43,79,.52],[.51,84,.39],...[79,84,88,91].slice(0,id*2).map((v,i)=>[.64+.081*i,v,.44])]
+  }
+  lengths.charge=3.22;volumes.charge=.13;tunes.charge=[];
+  for(const [i,key] of ['dingLow','dingMid','dingHigh'].entries()){
+    const note=[60,67,72][i];
+    lengths[key]=.73;volumes[key]=.154;
+    tunes[key]=[[0,note,1],[.008,note+12,.78],[.023,note+19,.45],[.05,note+24,.29]]
   }
   const cache=new Map(), voices=new Map(), repeats=new Map();
   let ctx, unlocked=false, enabled=true, musical=true, visible=true, musicBuffer, musicVoice, score, pending=false, offset=0;
@@ -884,6 +890,17 @@ function icon(name) {
     }
   }
   function effect(data,name,contact) {
+    if(name==='charge'){
+      let phase=0,wind=0;
+      for(let i=0;i<data.length;i++){
+        const t=i/rate,q=min(1,t/2.46);
+        phase+=(100+195*q*q+6*sin(4*t))/rate;
+        wind+=.14*(rnd()-wind);
+        data[i]=ease(t/.35)*ease((2.57-t)/.18)*(.27+.73*q)*(.72+.28*sin(3*t+1.6*t*t))*
+          (.63*sin(phase)+.31*sin(2.01*phase)+.18*sin(3*phase)+.83*wind)
+      }
+      return
+    }
     if(tunes[name]){jingle(data,name);return}
     const len=data.length/rate, timbre=1+.072*rnd(), pace=1+.09*rnd();
     let bass=0,low=0,mid=0,high=0,dust=0,crinkle=0,phase=0,flutter=0;
@@ -1220,7 +1237,7 @@ function icon(name) {
     if(!ctx||ctx.state==='closed')return;
     try{
       const id=cat?.id||0;
-      const lane=['popStar','bloom','nova'].includes(name)?'firework':name==='starGlow'?'glow':tunes[name]?'reward':name==='tap'?'buttons':name==='drop'?'floor':
+      const lane=name==='charge'?'charge':name.startsWith('ding')?'chord':['popStar','bloom','nova'].includes(name)?'firework':name==='starGlow'?'glow':tunes[name]?'reward':name==='tap'?'buttons':name==='drop'?'floor':
         toys.includes(name)?'toy':['scoop','brush','nibble','lap','chew'].includes(name)?'care':name==='stamp'?'buttons':
         name==='purr'?'purr':'voice';
       const old=voices.get(lane);
@@ -1238,11 +1255,11 @@ function icon(name) {
       const lock=lane==='purr'?buffer.duration*.82:lane==='buttons'?.032:
         name==='brush'?.11:lane==='voice'?.145:.087;
       const when=ctx.currentTime+(name==='stamp'&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches? .30:.008);
-      src.start(when);
+      src.start(when,name==='charge'?variant||0:0);
       voices.set(lane,{name,id,variant,src,gain,when,lock});
     }catch(_){/* A disconnected speaker should never interrupt play. */}
   }
-  return {unlock,play,set,music,visible:setVisible,stopPurr};
+  return {stopCharge(){fade(voices.get("charge"));voices.delete("charge")},unlock,play,set,music,visible:setVisible,stopPurr};
 })();
 
 ;
@@ -6244,8 +6261,9 @@ function playTreat(canvas,actor,done,active){
 // Coordinates are 360 × 280. Nothing here draws from the game's random stream.
 const arrivalArt=(()=>{
  const {sin,cos,PI,min,max,pow}=Math,TAU=2*PI;
- const times=[1.68,2.28,2.94,3.83,4.96];
- const finish=level=>times[level-1]+.48;
+ const times=[1.68,2.28,2.94,5.76,6.16];
+ const impactTime=level=>level>=3?times[4]:times[level-1];
+ const finish=level=>impactTime(level)+.48;
  const end=level=>finish(level)+2.19;
  const unit=x=>min(1,max(0,x)),ease=x=>unit(x)**2*(3-2*unit(x));
  const starInk=['#c27922','#bd6e23','#c64a2b','#b53866','#7741ad'];
@@ -6257,7 +6275,7 @@ const arrivalArt=(()=>{
    return paths.get(str)
  }
  function paint(g,c,level,t,still=false){
-   const final=times[level-1],after=t-final;
+   const final=impactTime(level),after=t-final;
    const step=times.filter(v=>v<=t).length,lit=min(level,step);
    const result=ease((after-.12)/.38);
    g.save();g.lineJoin='round';g.lineCap='round';
@@ -6310,7 +6328,10 @@ const arrivalArt=(()=>{
    const accents=['#ffdd56','#ff8470','#66e6d5','#ff97c9','#fffdea','#b583ff'];
    // A comet circles back from the previous star. All levels share the
    // same sky, star sockets and motion until the actual award lands.
-   const pressure=still||after>=0?0:ease((t-times[step]+.49)/.43);
+   const charging=level>=3&&!still&&t>=2.94&&t<6.16;
+   const q=charging?unit((t-2.94)/2.46):0;
+   const beats=charging?[5.4,5.76].reduce((v,b)=>v+sin(PI*unit((t-b)/.35)),0):0;
+   const pressure=still||after>=0?0:charging?ease(q)*(.93+.07*sin(t*17)):ease((t-times[step]+.49)/.43);
    const popAge=step?t-times[step-1]:t-.33;
    const shock=still?0:sin(PI*unit(popAge/.31));
    const high=level>=4,royal=level===5;
@@ -6448,7 +6469,39 @@ const arrivalArt=(()=>{
      g.save();g.globalAlpha=(.14+.071*step)*pressure;
      g.fillStyle='#47245f';g.fillRect(0,0,360,280);g.restore()
    }
-   charge();impact();
+   charge();
+   if(charging){
+     const phase=(t-2.94)*(.67+.32*q);
+     g.save();g.globalAlpha=ease(q*3);
+     light(177,100,100+45*q,'#50edffff');
+     for(let i=0;i<46;i++){
+       const p=(phase+i*.618)%1,a=TAU*i/46+.6*p;
+       const r=193-135*p;
+       const x=177+r*cos(a),y=99+.77*r*sin(a);
+       g.strokeStyle=i%3?'#fcfffb':'#fff494';g.lineWidth=(1+q)*(.4+p);
+       g.beginPath();g.moveTo(x,y);g.lineTo(x+cos(a)*q*23,y+sin(a)*q*17);g.stroke()
+     }
+     for(const side of [-1,1]){
+       for(let j=0;j<10;j++){
+         const p=(phase*1.38+j*.312)%1;
+         const x=174+side*(69+20*sin(j*13+phase*3)-19*p);
+         const y=150-p*(76+63*q);
+         g.globalAlpha=sin(p*PI)*q;
+         g.fillStyle=j%2?'#fffbb7':'#a9ffff';
+         g.beginPath();g.moveTo(x-9,155);g.quadraticCurveTo(x+13*side,y+26,x,y);
+         g.quadraticCurveTo(x+5,y+38,x+12,155);g.fill()
+       }
+       if(q>.5){
+         g.globalAlpha=(q-.5)*1.8;
+         g.beginPath();g.moveTo(178+side*58,13);
+         for(let i=1;i<=9;i++)g.lineTo(178+side*(66+18*sin(i*.38)+10*sin(37*i+Math.floor(t*11))),13+i*15);
+         g.lineWidth=4;g.strokeStyle='#53d9ff';g.stroke();g.lineWidth=1.85;g.strokeStyle='#fffef1';g.stroke()
+       }
+     }
+     g.globalAlpha=q;circle(176,94,83+beats*36,'#fffcb9',2+beats*3);
+     g.restore()
+   }
+   impact();
    if(force)light(180,94,197,'#fffcd6ed');
    souvenirs();
    // Wind up, turn to the player, then spring off the cloud. Rear paws
@@ -6471,7 +6524,7 @@ const arrivalArt=(()=>{
        drawCat(g,c,'cheer',still?2.35:t+.36,{age:still?2.3:after,rise:air,settle:land,crown,
          smile:!still&&((after>.12&&after<.91)||(after>1.08&&after<1.62))})
      }else{
-       g.translate(173+4*pressure,151-bob+(1-pop)*12+1.4*pressure-2*shock);
+       g.translate(173+4*pressure+q*q*sin(52*t)*1.4,151-bob+q*4-6*beats+(1-pop)*12+1.4*pressure-2*shock);
        const z=1.77*(.27+.73*pop)*(1+.048*bob/6);
        g.scale(z,z);
        const look=t>1;
@@ -6480,11 +6533,11 @@ const arrivalArt=(()=>{
      g.restore()
    }
    if(pressure>.05){
-     const px=lookStarX(),py=77+pressure*2;
+     const px=lookStarX(),py=64+pressure*2+q*4-6*beats;
      light(px,py,10+26*pressure,'#fff184cb');
-     gleam(px,py,13*pressure,'#fffdf1')
+     gleam(px,py,(13+q*12)*pressure,'#fffdf1')
    }
-   function lookStarX(){return 150+5*pressure}
+   function lookStarX(){return 148+5*pressure}
    if(blast>0&&after<.28)light(180,95,130,'#fff2a949');
    if(turned)streaks();
    for(let i=0;i<6;i++){
@@ -6512,7 +6565,7 @@ const arrivalArt=(()=>{
    const tray=still?1:ease((t-.94)/.39);
    if(tray>0){
      g.save();g.globalAlpha=tray;g.translate(180,236+9*(1-tray));
-     const kick=1+.02*shock+.024*blast;
+     const kick=1+.046*beats+.02*shock+.024*blast;
      g.scale(kick,kick);
      g.beginPath();g.roundRect(-129,-26,258,52,26);g.fillStyle='#de9864';g.fill();
      g.translate(0,-2.7);g.beginPath();g.roundRect(-129,-26,258,52,26);
@@ -6541,7 +6594,7 @@ const arrivalArt=(()=>{
          }
        }
      }
-     if(lit<level){
+     if(lit<level&&!charging){
        const left=times[lit]-t,phase=1-unit(left/(lit?.5:.63));
        const xx=x(lit),h=sin(phase*PI);
        if(phase>0){
@@ -6574,7 +6627,7 @@ const arrivalArt=(()=>{
    }
    g.restore()
  }
- return {paint,times,finish,end}
+ return {paint,times,finish,end,impactTime}
 })();
 
 ;
@@ -6840,7 +6893,7 @@ const arrivalArt=(()=>{
  }
  function acknowledge(){
    if(view!=='welcome')return;
-   drawSession=null;chime=null;
+   catSound.stopCharge();drawSession=null;chime=null;
    // A kitten can be fully grown by the time its first welcome is opened.
    const event=S.arrivals.find(it=>it.id===queuedId)||S.grown.find(it=>it.id===queuedId);
    S.arrivals=S.arrivals.filter(it=>it.id!==queuedId);
@@ -7019,7 +7072,7 @@ const arrivalArt=(()=>{
  function controlDraw(){
    const d=drawSession;if(!d||view!=='welcome'||d.still)return;
    if(!d.done){
-     d.time=arrivalArt.end(d.level);
+     catSound.stopCharge();d.time=arrivalArt.end(d.level);
      if(d.lit<d.level)catSound.play('starGlow');
      d.lit=d.level;d.frame(false)
    }else{
@@ -7042,7 +7095,15 @@ const arrivalArt=(()=>{
      const current=Math.min(level,lit);
      if(play&&current>d.lit){
        catSound.play('star'+current);
-       if(current===level){catSound.play('starGlow');catSound.play(level===5?'nova':level===4?'bloom':'popStar');sheet.classList.remove('celebrate');void sheet.offsetWidth;sheet.classList.add('celebrate')}
+     }
+     if(play&&level>=3){
+       if(d.painted<2.94&&d.time>=2.94&&d.time<5.4)catSound.play('charge',null,d.time-2.94);
+       [5.4,5.76,6.16].forEach((at,i)=>{
+         if(d.painted<at&&d.time>=at&&d.time-at<.32)catSound.play(['dingLow','dingMid','dingHigh'][i])
+       })
+     }
+     if(play&&d.painted<arrivalArt.impactTime(level)&&d.time>=arrivalArt.impactTime(level)){
+       {catSound.play('starGlow');catSound.play(level===5?'nova':level===4?'bloom':'popStar');sheet.classList.remove('celebrate');void sheet.offsetWidth;sheet.classList.add('celebrate')}
      }
      d.lit=current;
      if(!d.done&&d.time>=arrivalArt.finish(level)){
@@ -7065,6 +7126,7 @@ const arrivalArt=(()=>{
    d.resume=()=>{
      if(d.raf&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(d.raf);
      d.last=performance.now();
+     if(!document.hidden&&level>=3&&d.time>=2.94&&d.time<5.4)catSound.play("charge",null,d.time-2.94);
      if(!document.hidden&&d.time<end)d.raf=requestAnimationFrame(step)
    };
    d.frame(false);d.resume()
@@ -7261,7 +7323,7 @@ const arrivalArt=(()=>{
     '<button data-action="light:'+key+'" aria-pressed="'+(S.lighting===key)+'">'+lab+'</button>').join('')+'</div>';
    return ['設定','settings','<div class="fact">貓叫同音效'+cta('audio',S.sound?'開啟中':'已關閉')+'</div><div class="fact">背景音樂'+cta('bgm',S.music?'開啟中':'已關閉')+'</div>'+
      '<div class="fact">日夜'+lights+'</div><div class="split">'+big('export','匯出存檔','book','soft')+big('import','匯入存檔','back','soft')+'</div>'+
-     note(!safe||loadError?'未能自動儲存，請匯出進度':'自動儲存 · 0.18')+big('close','返去玩','home')]
+     note(!safe||loadError?'未能自動儲存，請匯出進度':'自動儲存 · 0.19')+big('close','返去玩','home')]
  }
  function open(k,keep=false){
    let scroll=keep?sheet.querySelector('.body')?.scrollTop||0:0;

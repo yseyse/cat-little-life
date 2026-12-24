@@ -1,4 +1,4 @@
-貓咪小日子 0.22 ｜ 笑眼小屋
+貓咪小日子 0.23 ｜ 笑眼小屋
 
 直接玩　https://yseyse.github.io/cat-little-life/
 經典版　https://yseyse.github.io/cat-little-life/classic.html
